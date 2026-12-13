@@ -1,0 +1,81 @@
+{
+  "D2": {
+    "WHAT": null,
+    "WHY": "The same book appears twice on the receipt.",
+    "UNCERTAINTY": [
+      "The desired response is unspecified.",
+      "It is unclear whether the entries represent an extra charge."
+    ]
+  },
+  "D-V2": {
+    "WHAT": "Show the last ferry departure beside each evening session on the retreat schedule.",
+    "WHY": "Attendees staying on the mainland depend on the ferry to return from the island.",
+    "UNCERTAINTY": []
+  },
+  "D-V3": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The orange dot and the significance of its return are unidentified.",
+      "No desired action is stated."
+    ]
+  },
+  "D-V4": {
+    "WHAT": "Determine whether the landlord met the repair deadline set by the order.",
+    "WHY": "The user needs to decide whether to file a complaint.",
+    "UNCERTAINTY": [
+      "The order and its deadline are unavailable.",
+      "Whether and when the repairs were completed is unknown."
+    ]
+  },
+  "V1": {
+    "WHAT": "Make the cello solo playable without a page turn, with a smaller font throughout the score as a possible option.",
+    "WHY": "The solo crosses pages 6 and 7 while both hands are busy.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Mark garden tour stops with continuous cover from the bus door to the entrance.",
+    "WHY": "Guests may encounter showers and strong sun on the walk from the bus.",
+    "UNCERTAINTY": [
+      "The specific weather concern is unclear."
+    ]
+  },
+  "V3": {
+    "WHAT": "Put a large photo of the corresponding toy on the front of each bin.",
+    "WHY": "Toddlers can match toys to pictures but currently need the teacher to read the bin labels during cleanup.",
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The notebook observation specifies no intended action."
+    ]
+  },
+  "V5": {
+    "WHAT": "Calculate total kiln firing expenses for July through September 2026.",
+    "WHY": "The user needs the total for the studio accounts.",
+    "UNCERTAINTY": [
+      "The separate firing charge records are missing."
+    ]
+  },
+  "V6": {
+    "WHAT": "Send the attached revised running order to the intended recipient.",
+    "WHY": "She needs to check the handoffs before rehearsal.",
+    "UNCERTAINTY": [
+      "The recipient could be Priya or Elise."
+    ]
+  },
+  "V7": {
+    "WHAT": "Fit the pottery class and fossil gallery into a single group itinerary that returns everyone to the coach by 2, with outdoor lunch if feasible.",
+    "WHY": "The school requires the group to stay together and the visit has a fixed return deadline.",
+    "UNCERTAINTY": [
+      "The arrival time, pottery class schedule and time needed for activities and transfers are unknown."
+    ]
+  },
+  "V8": {
+    "WHAT": "Translate the attached welcome note into Italian with an informal greeting.",
+    "WHY": "The partner’s grandparents read only Italian.",
+    "UNCERTAINTY": []
+  }
+}

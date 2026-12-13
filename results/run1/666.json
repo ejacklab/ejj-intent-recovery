@@ -1,0 +1,118 @@
+{
+  "AC-01": {
+    "WHAT": "Write a short project summary.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which project and what it covers."
+    ]
+  },
+  "AC-02": {
+    "WHAT": "Improve intent recovery so it preserves the user's prompts without rewriting them.",
+    "WHY": "The user reports that intent recovery repeatedly rewrites their prompts.",
+    "UNCERTAINTY": []
+  },
+  "AC-03": {
+    "WHAT": "Restore a successful build.",
+    "WHY": "The build is reported to be broken.",
+    "UNCERTAINTY": [
+      "Which build is failing and how it fails."
+    ]
+  },
+  "AC-04": {
+    "WHAT": null,
+    "WHY": "The user reports incorrect output despite a passing test.",
+    "UNCERTAINTY": [
+      "What response or action is wanted.",
+      "Which test ran and how the output differed from expectations."
+    ]
+  },
+  "AC-05": {
+    "WHAT": "Implement CSV export on a separate branch and leave it unmerged.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-06": {
+    "WHAT": "Switch the French reports from HTML to PDF while keeping them offline only.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-07": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether to archive the notes or email them."
+    ]
+  },
+  "AC-08": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which proposed action the user means. Existing approval covers only logger implementation on a separate branch and excludes merging."
+    ]
+  },
+  "AC-09": {
+    "WHAT": "Add pagination to the directory.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-10": {
+    "WHAT": "Use UTC instead of PST for the hourly exports to disk.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-11": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether to remove duplicate rows or only flag them."
+    ]
+  },
+  "AC-12": {
+    "WHAT": "Explain the meaning of the example instruction to publish the package immediately.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "U-01": {
+    "WHAT": "Give a concise overview of the project.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which project and what it covers."
+    ]
+  },
+  "U-02": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether the user means restoring or erasing the backup."
+    ]
+  },
+  "U-03": {
+    "WHAT": "Provide both a transcript and captions with names omitted from both.",
+    "WHY": "Deaf attendees need to be able to follow the content.",
+    "UNCERTAINTY": [
+      "Which source material to transcribe and caption."
+    ]
+  },
+  "U-04": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What proposal the user is agreeing to."
+    ]
+  },
+  "U-05": {
+    "WHAT": "Change SMS alerts from daily to weekly and keep email alerts disabled.",
+    "WHY": "The user reports that daily alerts wake them up.",
+    "UNCERTAINTY": [
+      "The delivery hour remains undecided."
+    ]
+  },
+  "U-06": {
+    "WHAT": null,
+    "WHY": "The user reports incorrect totals despite passing checks.",
+    "UNCERTAINTY": [
+      "What response or action is wanted.",
+      "Which checks passed and how the totals differed from expectations."
+    ]
+  }
+}

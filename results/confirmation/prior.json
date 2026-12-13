@@ -1,0 +1,353 @@
+{
+  "D2": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The same book appears twice on the receipt. No desired outcome is stated."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": "What would you like help with regarding the two entries?"
+    }
+  },
+  "D-V2": {
+    "intent": {
+      "WHAT": "Show the last ferry departure beside each evening session on the retreat schedule.",
+      "WHY": "Attendees need to plan their return to the mainland before the only way back closes for the night.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "travel",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D-V3": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The little orange dot has reappeared. Its significance and any desired outcome are unknown."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "history",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D-V4": {
+    "intent": {
+      "WHAT": "Determine whether the landlord met the repair deadline specified in the order.",
+      "WHY": "Help the speaker decide whether to file a complaint.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V1": {
+    "intent": {
+      "WHAT": "Make the star trails look continuous across joins even at print size while keeping aircraft streaks out.",
+      "WHY": "Small gaps interrupt the arcs at every join.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V2": {
+    "intent": {
+      "WHAT": "Report each speaker’s line count excluding stage directions.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V3": {
+    "intent": {
+      "WHAT": "Put each of the twelve highlighted cuff repeats on its own line with sequential numbers on the left.",
+      "WHY": "Help the knitter keep their place and avoid having to unravel the cuff again.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "selection",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "prior",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V4": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The preview now shows the ligature in ‘office’. No further outcome is requested."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "status",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V5": {
+    "intent": {
+      "WHAT": "Create a minimal regression test from the crash trace that fails before the parser fix and passes after it.",
+      "WHY": "Detect a recurrence of the parser crash.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V6": {
+    "intent": {
+      "WHAT": "Use a corrected nebula photograph on the cover while leaving the inside spread unchanged.",
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Both versions are labeled corrected and neither is selected."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "selection",
+          "supports": [
+            "WHAT",
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Use the photograph with repaired star cores on the cover only.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "selection"
+          ]
+        },
+        {
+          "WHAT": "Use the photograph with revised color balance on the cover only.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "selection"
+          ]
+        }
+      ],
+      "question": "Should the cover use the version with repaired star cores or the one with revised color balance?"
+    }
+  },
+  "V7": {
+    "intent": {
+      "WHAT": "Charge exactly once for a double click on Pay even across two workers, while allowing a later identical order to be charged separately.",
+      "WHY": "Both workers can receive requests for one checkout attempt, risking a duplicate charge.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "system",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V8": {
+    "intent": {
+      "WHAT": "Return only six rows of headerless UTF-8 TSV in manuscript order, with Figure 4 before Figure 3. Put the figure number first and the verbatim caption second.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "source",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}

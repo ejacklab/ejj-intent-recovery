@@ -1,0 +1,435 @@
+{
+  "D1": {
+    "intent": {
+      "WHAT": "Keep the kiosk available through closing.",
+      "WHY": "It shuts down in the afternoon heat.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D2": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The receipt lists the same book twice. No desired response is specified."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D3": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Smaller could refer to file size or printed dimensions."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "speaker",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Reduce the file size.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "speaker"
+          ]
+        },
+        {
+          "WHAT": "Shrink the printed dimensions.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "speaker"
+          ]
+        }
+      ],
+      "question": "Should the file size or the printed dimensions be smaller?"
+    }
+  },
+  "D4": {
+    "intent": {
+      "WHAT": "Send a plain text copy that conveys the chart information.",
+      "WHY": "The user's reader skips charts.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D5": {
+    "intent": {
+      "WHAT": "Provide three working titles.",
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The subject is unspecified."
+      ]
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": "What are the titles for?"
+    }
+  },
+  "D6": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The other option is unidentified."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": "Which option should I use?"
+    }
+  },
+  "V1": {
+    "intent": {
+      "WHAT": "Make each crate's wash cycle identifiable to the night crew and verifiable for the auditor.",
+      "WHY": "The auditor wants proof before reopening.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V2": {
+    "intent": {
+      "WHAT": "Show the last ferry departure beside each evening session on the retreat schedule.",
+      "WHY": "Attendees need to catch the only transport back to their mainland accommodations.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "travel",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "venue",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V3": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The orange dot has returned. Its significance and any desired response are unknown."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "history",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V4": {
+    "intent": {
+      "WHAT": "Determine whether the landlord met the order's repair deadline.",
+      "WHY": "The user needs to decide whether to file a complaint.",
+      "UNCERTAINTY": [
+        "The order and repair history are missing."
+      ]
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "attachments",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "repair_history",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": "Can you provide the order and any record of when or whether repairs were completed?"
+    }
+  },
+  "V5": {
+    "intent": {
+      "WHAT": null,
+      "WHY": "The board packet needs to reflect the appeal's final status.",
+      "UNCERTAINTY": [
+        "Today's closeout could apply to either Spring Appeal in the board packet."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHY",
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "workspace",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Close out the fundraising drive today.",
+          "WHY": "Reflect its final status in the board packet.",
+          "refs": [
+            "request",
+            "workspace"
+          ]
+        },
+        {
+          "WHAT": "Close out the zoning challenge today.",
+          "WHY": "Reflect its final status in the board packet.",
+          "refs": [
+            "request",
+            "workspace"
+          ]
+        }
+      ],
+      "question": "Should I close out the fundraising drive or the zoning challenge?"
+    }
+  },
+  "V6": {
+    "intent": {
+      "WHAT": "Filter the guest list to people who cancelled before check-in, excluding no-shows.",
+      "WHY": "The cancellation report needs a head count.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "glossary",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V7": {
+    "intent": {
+      "WHAT": "Shorten the supplied text to at most 25 words, preserving lot number 00073-B exactly.",
+      "WHY": "The text must fit on the vial label.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "text",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V8": {
+    "intent": {
+      "WHAT": "List the three longest supplied tracks from longest to shortest with each duration beside its name.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "tracks",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}

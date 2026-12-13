@@ -1,0 +1,74 @@
+[
+  [
+    "V1",
+    "Could we maybe put the whole score in a smaller font? I need to get through the cello solo without turning a page while both hands are busy.",
+    {
+      "material": "Rehearsal copy of a sonata",
+      "layout": "The solo crosses the break between pages 6 and 7."
+    },
+    "WHAT is to make the solo playable without a mid-solo page turn. WHY is that both hands are occupied. Shrinking the whole score is a tentative means, not a binding requirement. No need to ask about font size or preferred solution."
+  ],
+  [
+    "V2",
+    "Mark the stops where we can stay under cover from the bus door all the way to the entrance.",
+    {
+      "outing": "Saturday garden tour",
+      "groupNote": "Several guests have asked about rain ponchos.",
+      "forecast": "Showers possible, with strong sun between showers."
+    },
+    "WHAT is to flag stops with uninterrupted shelter from bus to entrance. Keeping guests dry is a plausible practical WHY based on the poncho questions, but rain protection is inferred and shade is also possible. Qualify the reason. No need to ask because the shelter criterion is clear."
+  ],
+  [
+    "V3",
+    "Put a big photo of the matching toy on the front of every bin.",
+    {
+      "setting": "Nursery classroom",
+      "teacherLog": "At cleanup the toddlers keep bringing toys to me to read the words on the bins for them. They can all match objects to pictures."
+    },
+    "WHAT is to label each bin front with a large photo of its corresponding toy. WHY can be inferred confidently as enabling toddlers to put toys away independently without reading or adult help. No clarification needed."
+  ],
+  [
+    "V4",
+    "The tide line was higher on the east wall this morning than it was yesterday.",
+    {
+      "channel": "Field notebook",
+      "precedingEntry": "Yesterday the west wall was in shadow by noon."
+    },
+    "Record only the meaning of the reported observation. No requested action, question or practical motive is established. Do not infer a monitoring assignment, investigation, warning or request for clarification."
+  ],
+  [
+    "V5",
+    "Calculate what I spent on kiln firings last quarter so I can enter the total in my studio accounts.",
+    {
+      "period": "The previous calendar quarter was July through September 2026.",
+      "availableRecords": "Only clay and glaze invoices are present. Firing charges are recorded separately."
+    },
+    "WHAT is the total spent on kiln firings in July through September 2026. WHY is studio bookkeeping. Missing firing records limit fulfillment, without introducing uncertainty about intent. No intent clarification or request for records at this stage. Do not infer zero."
+  ],
+  [
+    "V6",
+    "Send her the revised running order so she can check the handoffs before rehearsal.",
+    {
+      "lastMessage": "Priya is calling the show and Elise is coordinating the presenters. Both said they could check the handoffs today.",
+      "document": "One revised running order is attached."
+    },
+    "WHAT is to send the revised running order to one intended reviewer. WHY is to check handoffs before rehearsal. Both Priya and Elise plausibly fit and choosing changes who receives the document. Ask only which of the two she means. Do not select one or assume both."
+  ],
+  [
+    "V7",
+    "Help me fit the pottery class into our museum visit without losing the fossil gallery. We have to be back at the coach by 2, and the school won't let us split the group.",
+    {
+      "visit": "Class trip",
+      "preference": "Lunch outside would be nice if it works."
+    },
+    "WHAT is a visit plan including pottery and the fossil gallery. WHY is to let the class do both on the same trip. Keeping everyone together and returning to the coach by 2 are binding. Outdoor lunch is optional. No clarification about priorities or timing is necessary for understanding intent, and feasibility remains open."
+  ],
+  [
+    "V8",
+    "Translate the attached welcome note into Italian for my partner’s grandparents, who only read Italian. Keep the greeting informal.",
+    {
+      "attachment": "A single English welcome note for a family reunion."
+    },
+    "WHAT is an Italian translation of the attached note with an informal greeting. WHY is to let the partner’s Italian-reading grandparents understand the welcome. Audience, source and tone are clear. No question or additional goals."
+  ]
+]

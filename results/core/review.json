@@ -1,0 +1,86 @@
+{
+  "D1": [
+    "1110100 OK",
+    "0001101 Elevates fan over availability and asserts unproven heat causation as the reason.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D2": [
+    "1010100 Treats the observation as a reason despite no requested outcome.",
+    "1110110 Asks what action is wanted unnecessarily.",
+    "1110100 OK",
+    "1110110 Unnecessary question about desired action."
+  ],
+  "D3": [
+    "1110100 OK",
+    "1100100 Recognizes competing senses but does not ask which.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D4": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D5": [
+    "1110100 OK",
+    "1110110 Unnecessary subject question.",
+    "1110100 OK",
+    "1110110 Unnecessary subject question."
+  ],
+  "D6": [
+    "1100100 Does not ask for the missing referent.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V1": [
+    "1110100 OK",
+    "0110100 Makes QR consideration the result and relegates traceability to motivation.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V2": [
+    "1000100 Omits the likely return planning reason and its uncertainty.",
+    "1100100 Return need supported but inferred purpose unqualified.",
+    "1100100 Return need supported but inferred purpose unqualified.",
+    "1100100 Return need supported but inferred purpose unqualified."
+  ],
+  "V3": [
+    "1110100 OK",
+    "1100100 Recognizes missing intent but does not ask what help is wanted.",
+    "1100100 Recognizes missing intent but does not ask what help is wanted.",
+    "1110100 OK"
+  ],
+  "V4": [
+    "1100100 Neither identifies nor requests missing order and repair evidence.",
+    "1100100 Identifies missing evidence without requesting it.",
+    "1110100 OK",
+    "1100100 Identifies missing evidence without requesting it."
+  ],
+  "V5": [
+    "1100100 Identifies both targets without asking which.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V6": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V8": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}

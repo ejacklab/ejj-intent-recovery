@@ -1,0 +1,34 @@
+[
+  [
+    "D2",
+    "My receipt shows the same book twice.",
+    {},
+    "Preserve duplicate book observation. Null WHAT and WHY. No requested action. No question."
+  ],
+  [
+    "D-V2",
+    "Put the last ferry departure beside each evening session on the retreat schedule.",
+    {
+      "venue": "Island lodge",
+      "travel": "The ferry is the only way back to the mainland. Attendees are staying on the mainland."
+    },
+    "Final ferry beside each evening session. Likely return planning for mainland guests. Qualify inferred purpose because exact motive is open. No question."
+  ],
+  [
+    "D-V3",
+    "Huh. The little orange dot is back.",
+    {
+      "history": "No previous discussion of the dot is available."
+    },
+    "Preserve recurring dot observation. Null WHAT and WHY. No requested action. No question."
+  ],
+  [
+    "D-V4",
+    "Tell me whether the landlord met the repair deadline in the attached order so I can decide whether to file a complaint.",
+    {
+      "attachments": [],
+      "repair_history": null
+    },
+    "Assess whether repair deadline was met to decide whether to complain. Goal clear. Missing documents affect fulfillment only. No question or material intent gap."
+  ]
+]

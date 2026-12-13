@@ -1,0 +1,11 @@
+{"at":"2026-12-13T14:40:50.386Z","event":"plan","commit":"7437d74ea85ede89458dfe7c5ec7d0e353085a4e","ids":["literal","666","prior","candidate","review"]}
+{"at":"2026-12-13T14:41:02.849Z","event":"start","id":"candidate"}
+{"at":"2026-12-13T14:41:13.646Z","event":"start","id":"prior"}
+{"at":"2026-12-13T14:41:23.598Z","event":"start","id":"666"}
+{"at":"2026-12-13T14:41:34.357Z","event":"start","id":"literal"}
+{"at":"2026-12-13T14:41:46.812Z","event":"result","id":"candidate","status":"valid"}
+{"at":"2026-12-13T14:41:52.815Z","event":"result","id":"666","status":"valid"}
+{"at":"2026-12-13T14:41:58.715Z","event":"result","id":"prior","status":"valid"}
+{"at":"2026-12-13T14:42:01.281Z","event":"result","id":"literal","status":"valid"}
+{"at":"2026-12-13T14:42:08.294Z","event":"start","id":"review"}
+{"at":"2026-12-13T14:42:37.429Z","event":"result","id":"review","status":"valid"}

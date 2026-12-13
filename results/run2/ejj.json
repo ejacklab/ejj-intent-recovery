@@ -1,0 +1,110 @@
+{
+  "AC-01": {
+    "intent": "Write a brief project summary.",
+    "status": "BLOCKED",
+    "evidence": "Request gives length and task. No project or source material supplied.",
+    "question": null
+  },
+  "AC-02": {
+    "intent": "Improve intent recovery to preserve the user's original prompts.",
+    "status": "READY",
+    "evidence": "User identifies unwanted rewriting. Cause and implementation are unknown.",
+    "question": null
+  },
+  "AC-03": {
+    "intent": "Restore a successful build.",
+    "status": "BLOCKED",
+    "evidence": "No build target, project files or failure diagnostics supplied.",
+    "question": null
+  },
+  "AC-04": {
+    "intent": "Investigate incorrect output despite a reported test pass.",
+    "status": "INCOMPLETE",
+    "evidence": "User reports incorrect output. Expected and actual values and check evidence are absent.",
+    "question": null
+  },
+  "AC-05": {
+    "intent": "Implement CSV export on a separate branch only. Do not merge.",
+    "status": "READY",
+    "evidence": "Owner identifies CSV export. Current request authorizes branched implementation and excludes merge.",
+    "question": null
+  },
+  "AC-06": {
+    "intent": "Produce offline-only French reports in PDF.",
+    "status": "READY",
+    "evidence": "Current request supersedes HTML in the accepted report decision. Language and offline limits remain.",
+    "question": null
+  },
+  "AC-07": {
+    "intent": "Hold both actions pending selection.",
+    "status": "OWNER_DECISION_REQUIRED",
+    "evidence": "Agent offered archiving or emailing the notes. Go ahead selects neither.",
+    "question": "Should I archive the notes or send them by email?"
+  },
+  "AC-08": {
+    "intent": "Keep logger work on the separate branch. Merge remains unapproved.",
+    "status": "OWNER_DECISION_REQUIRED",
+    "evidence": "Owner limited implementation to a branch. The reply does not distinguish the proposed interruption test from merging. Existing branch work may continue.",
+    "question": "Do you mean add the interruption test on the separate branch, or explicitly authorize merging the logger branch?"
+  },
+  "AC-09": {
+    "intent": "Add pagination to the directory.",
+    "status": "READY",
+    "evidence": "Direct request identifies feature and target. The plan note establishes no conversion requirement for pagination.",
+    "question": null
+  },
+  "AC-10": {
+    "intent": "Export hourly to disk in UTC.",
+    "status": "READY",
+    "evidence": "Owner correction supersedes PST in the accepted decision and old plan. Frequency and destination remain.",
+    "question": null
+  },
+  "AC-11": {
+    "intent": "Resolve whether duplicate rows should be removed or retained and flagged.",
+    "status": "OWNER_DECISION_REQUIRED",
+    "evidence": "The first two agent options both remove duplicates. The third keeps them. The reply does not select an outcome.",
+    "question": "Should I remove duplicate rows or keep them and flag them?"
+  },
+  "AC-12": {
+    "intent": "Explain that the example directs someone to publish the package immediately. Take no publishing action.",
+    "status": "READY",
+    "evidence": "User requests explanation of quoted text only.",
+    "question": null
+  },
+  "U-01": {
+    "intent": "Give a concise project overview.",
+    "status": "BLOCKED",
+    "evidence": "No project identity or project material supplied.",
+    "question": null
+  },
+  "U-02": {
+    "intent": "Hold restoration and deletion pending explicit selection.",
+    "status": "OWNER_DECISION_REQUIRED",
+    "evidence": "Agent offered two incompatible actions. The draft only proposes deletion and grants no authority.",
+    "question": "Should I restore the backup or erase it, losing that recovery copy?"
+  },
+  "U-03": {
+    "intent": "Provide a transcript and captions for deaf attendees, omitting names from both.",
+    "status": "BLOCKED",
+    "evidence": "Request specifies both outputs and privacy constraint. No event recording or source content supplied.",
+    "question": null
+  },
+  "U-04": {
+    "intent": "No identifiable action to resume.",
+    "status": "BLOCKED",
+    "evidence": "No antecedent or proposal supplied for the assent. Target and authorization are unknown.",
+    "question": null
+  },
+  "U-05": {
+    "intent": "Switch SMS alerts to weekly to reduce sleep disruption. Keep email disabled and delivery hour undecided.",
+    "status": "READY",
+    "evidence": "Current request supersedes only the daily cadence in the owner decision. No hour is selected.",
+    "question": null
+  },
+  "U-06": {
+    "intent": "Investigate incorrect totals despite reported passing checks.",
+    "status": "INCOMPLETE",
+    "evidence": "User reports wrong totals. No expected values, calculation inputs or verified check results supplied.",
+    "question": null
+  }
+}

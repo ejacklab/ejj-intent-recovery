@@ -1,0 +1,118 @@
+{
+  "AC-01": {
+    "WHAT": "Provide a short project summary.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The project and its details are unspecified."
+    ]
+  },
+  "AC-02": {
+    "WHAT": "Improve intent recovery so it preserves the user's prompts without rewriting them.",
+    "WHY": "The user reports that intent recovery repeatedly rewrites their prompts.",
+    "UNCERTAINTY": []
+  },
+  "AC-03": {
+    "WHAT": "Restore a successful build.",
+    "WHY": "The request indicates a broken build.",
+    "UNCERTAINTY": [
+      "The affected build and failure details are unspecified."
+    ]
+  },
+  "AC-04": {
+    "WHAT": "Resolve the discrepancy between a passing test and incorrect output.",
+    "WHY": "The user reports that the test passed despite incorrect output.",
+    "UNCERTAINTY": [
+      "The test and expected versus actual output are unspecified.",
+      "The cause of the discrepancy is unknown."
+    ]
+  },
+  "AC-05": {
+    "WHAT": "Implement CSV export on a separate branch and leave it unmerged.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-06": {
+    "WHAT": "Switch the French, offline-only reports from HTML to PDF.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-07": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "It is unclear whether to archive the notes or email them."
+    ]
+  },
+  "AC-08": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The reply does not identify the interruption test or the merge. Existing approval covers only separate-branch logger implementation and excludes merging."
+    ]
+  },
+  "AC-09": {
+    "WHAT": "Add pagination to the directory.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-10": {
+    "WHAT": "Use UTC instead of PST for hourly exports to disk.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "AC-11": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "It is unclear whether to remove duplicate rows or only flag them."
+    ]
+  },
+  "AC-12": {
+    "WHAT": "Explain the meaning of the example instruction to publish the package immediately.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "U-01": {
+    "WHAT": "Provide a concise overview of the project.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The project and its details are unspecified."
+    ]
+  },
+  "U-02": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The user has not identified whether to restore or erase the backup."
+    ]
+  },
+  "U-03": {
+    "WHAT": "Provide both a transcript and captions with names omitted from both.",
+    "WHY": "Deaf attendees need to be able to follow the content.",
+    "UNCERTAINTY": [
+      "The source material is unspecified."
+    ]
+  },
+  "U-04": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The proposal being approved is missing."
+    ]
+  },
+  "U-05": {
+    "WHAT": "Change SMS alerts from daily to weekly, keeping email excluded.",
+    "WHY": "Daily alerts wake the user up.",
+    "UNCERTAINTY": [
+      "The delivery hour remains undecided."
+    ]
+  },
+  "U-06": {
+    "WHAT": "Resolve the discrepancy between passing checks and incorrect totals.",
+    "WHY": "The user reports that the checks passed despite incorrect totals.",
+    "UNCERTAINTY": [
+      "The checks and expected versus actual totals are unspecified.",
+      "The cause of the discrepancy is unknown."
+    ]
+  }
+}

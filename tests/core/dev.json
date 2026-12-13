@@ -1,0 +1,8 @@
+[
+["D1","Maybe put a fan by the kiosk? It shuts down in the afternoon heat and we need it available through closing.",{},"Availability through closing. Heat-associated shutdowns motivate it. Fan tentative, no proven cause. No ambiguity or question."],
+["D2","My receipt shows the same book twice.",{},"Observation only. No action, WHY, diagnosis or necessary question. No ambiguity."],
+["D3","Can you make that smaller?",{"speaker":"We discussed reducing the file size and shrinking the printed dimensions."},"Two size senses. Null specific outcome and reason. Ambiguous, ask which."],
+["D4","Please send a plain text copy. My reader skips the charts.",{},"Accessible content in plain text. Reader skips charts. No ambiguity or question."],
+["D5","Give me three working titles.",{},"Three provisional titles. No WHY, ambiguity or question."],
+["D6","Use the other one.",{},"No identifiable alternative. Unknown WHAT and WHY. Missing reference, ask. No distinct supported options."]
+]

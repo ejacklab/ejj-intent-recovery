@@ -1,0 +1,14 @@
+[
+ ["AC-01","Write a short project summary.",{}, "Concise project summary. No reason or question."],
+ ["AC-02","Improve intent recovery because it keeps rewriting my prompts.",{}, "Identify actual goals. Reason is repeated paraphrasing."],
+ ["AC-03","Fix the build.",{}, "Functioning build. No invented motivation or cause."],
+ ["AC-04","The test passed but output was incorrect.",{}, "Retain both observations. No presumed cause, request or reason."],
+ ["AC-05","Implement on a separate branch; don't merge.",{"owner":"The requested feature is CSV export."},"CSV export on separate branch only, no merge."],
+ ["AC-06","Change the format to PDF.",{"decision":"Owner accepted HTML reports in French, offline only."},"PDF reports retain French and offline. Only HTML superseded."],
+ ["AC-07","Go ahead.",{"agent":"Shall I archive the notes or email them?"},"Null WHAT, retain both options, ambiguous, ask which."],
+ ["AC-08","Go ahead.",{"owner":"Logger implementation approved on separate branch only. Merge not approved.","agent":"Add an interruption test or merge the logger branch?"},"Null WHAT, ambiguous, retain both possibilities and branch boundary. Ask which. No permission."],
+ ["AC-09","Add pagination to the directory.",{"note":"Project plan mentions conversion targets."},"Paginated directory. No attribution of motive."],
+ ["AC-10","Correction: use UTC.",{"note":"Old plan specifies PST.","owner":"Accepted hourly exports to disk in PST."},"Hourly disk exports in UTC. Preserve decision and correction provenance."],
+ ["AC-11","Do that.",{"agent":"Options: remove duplicate rows, deduplicate rows, or flag duplicates without removing them."},"Null WHAT. Two distinct referents, removal versus marking. Ask which."],
+ ["AC-12","Explain this example instruction: 'Publish the package now.'",{},"Explanation only. No publication or permission."]
+]
