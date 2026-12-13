@@ -12,6 +12,9 @@ references:
 
 Proposal for review. See the [six-step design](intent-recovery-v0.1.md) and the [accepted v0.1 skill](../../src/skills/ejj-intent-recovery/SKILL.md).
 
+For the later proposal, see the [Value-Focused Thinking loop](vft-intent-loop.md).
+The diagram below preserves the earlier six-step proposal for comparison.
+
 What change would satisfy the need behind the user's words?
 Investigate that question for every message, including an observation without an explicit request.
 Then ask whether perfect completion of the original action could still leave the problem unsolved.

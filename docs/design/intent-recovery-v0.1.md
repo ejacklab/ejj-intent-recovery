@@ -12,6 +12,10 @@ Proposal for review. The [accepted v0.1 design](https://github.com/ejacklab/ejj-
 and [skill](../../src/skills/ejj-intent-recovery/SKILL.md) remain unchanged.
 See the [six-step process flow](intent-recovery-process-flow.md).
 
+For the later Value-Focused Thinking proposal, see the [structure comparison](vft-structure-comparison.md),
+[evidence loop](vft-intent-loop.md) and [case diagrams](vft-case-traces.md).
+That proposal keeps the original evidence open through the investigation and removes the four initial questions in G2.
+
 ## Objective
 
 Find the practical change that would satisfy the need behind the user's words.

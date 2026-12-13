@@ -1,0 +1,185 @@
+---
+format_version: 1
+id: ejj.intent-recovery.vft-loop
+kind: principle
+category: architecture-and-design
+severity: consider
+checks: []
+references:
+  - ejj.intent-recovery.design
+  - ejj.intent-recovery.vft-structures
+  - ejj.intent-recovery.vft-traces
+---
+# Recover intent with Value-Focused Thinking
+
+Proposal for design review. See the [comparison](vft-structure-comparison.md) and [worked cases](vft-case-traces.md).
+The [accepted v0.1 skill](../../src/skills/ejj-intent-recovery/SKILL.md) is unchanged.
+
+## Start with the evidence
+
+Keep each statement in its original form. Include corrections, examples, failed attempts and conditions for success.
+Preserve the speaker and the order of the statements. Keep hypothetical conditions separate from reported facts.
+
+```mermaid
+flowchart TD
+    A["Read all supplied material in scope"] --> B["Keep the original statements and their sources"]
+    B --> C["Look for changes that would matter to the speaker"]
+    C --> D["Keep candidate objectives, reasons and open questions"]
+    B --> E["Retain unmatched evidence and binding requirements"]
+    D --> F["Examine the links between objectives"]
+    E --> F
+    F --> G["Challenge the result against the need"]
+    G --> H{"New evidence or reading?"}
+    H -->|Yes| C
+    H -->|No| I["Show the result and gaps"]
+    classDef input fill:#e3efff,stroke:#365d9c,color:#133462
+    classDef focus fill:#d9f3e9,stroke:#16715d,color:#103f35
+    class B,E input
+    class F,I focus
+```
+
+The earlier [G2 design](intent-recovery-v0.1.md#g2-investigate-the-motivating-need) uses four questions.
+This proposal removes that filter. A statement can support several conclusions or remain unassigned.
+A complaint can reveal a valued outcome. An instruction can leave that outcome open.
+
+An objective describes a change the speaker values. A means helps achieve another objective.
+A fundamental objective matters in its own right within the scope of this request.
+The same result can have both roles. A requirement stays binding in either role.
+
+## Follow each supported link
+
+```mermaid
+flowchart TD
+    A["Review all candidate readings"] --> W{"New or changed claim?"}
+    W -->|Yes| B["Check the claim and the link"]
+    B --> C{"Evidence?"}
+    C -->|Absent or contradicted| D["Set the claim aside"]
+    C -->|Statement or justified inference| E["Retain the link and its basis"]
+    E --> F["Trace purposes and parts"]
+    F --> G["Challenge each reading"]
+    D --> H["Recheck affected claims"]
+    G --> H
+    H --> W
+    W -->|No| I["Check overall success"]
+    classDef step fill:#e3efff,stroke:#365d9c,color:#133462
+    classDef gap fill:#fff1d6,stroke:#a16311,color:#603808
+    classDef goal fill:#d9f3e9,stroke:#16715d,color:#103f35
+    class E,F step
+    class D gap
+    class I goal
+```
+
+For an objective, look for evidence of what makes it important here.
+Follow every supported contribution that adds practical meaning.
+For a fundamental objective, identify its distinct parts. Keep those links separate from contributions.
+
+Keep the source, the claim and the connection between them. For an inference, explain how the facts support the connection.
+A plausible reading needs evidence. Keep it conditional while a material alternative remains.
+A circular explanation cannot establish an objective. Examine any independent link out of the cycle.
+
+A correction can withdraw a link. Recheck dependent claims and keep those that have independent support.
+Recheck a claim only when its meaning, evidence or dependencies change.
+Combine equivalent claims and keep all their sources. Keep conflicting readings separate.
+Stop when no new supported meaning or change remains. There is no fixed depth.
+
+## Check the condition for success
+
+```mermaid
+flowchart TD
+    B{"Valued in its own right?"}
+    B -->|Yes| C["Keep the goal and its parts"]
+    B -->|No or unclear| D["Keep known facts and gaps"]
+    C -->|Means specified| F{"Can perfect completion miss the goal?"}
+    C -->|No means specified| J
+    F -->|Counterexample| G["Insufficient"]
+    F -->|Full need covered| H["Sufficient in scope"]
+    F -->|Unclear| I["Open"]
+    D --> J["Check limits and alternatives"]
+    G --> J
+    H --> J
+    I --> J
+    J -->|New support or conflict| L["Return to the evidence loop"]
+    J -->|No change| M["Keep the result and gaps"]
+    classDef goal fill:#d9f3e9,stroke:#16715d,color:#103f35
+    classDef open fill:#fff1d6,stroke:#a16311,color:#603808
+    class C,M goal
+    class D,I open
+```
+
+Apply this check to each result in the evidence loop.
+For each means, assume that it works perfectly. Check the original action again after the goal becomes clear.
+If the user gave no means, check the evidence for the goal directly.
+Check whether the goal could hold without the specified means. Preserve any required method in all cases.
+This check does not select a solution.
+
+A counterexample can disprove sufficiency. It cannot establish a new motive.
+A path can end because evidence ran out. Require positive evidence before calling its last node fundamental.
+Keep an earlier objective if the evidence shows that it also matters in its own right.
+
+## Read the graph in two ways
+
+```mermaid
+flowchart TD
+    K["Requested steel bridge"] -->|Helps| X["Reliable crossing"]
+    X -->|Helps| H["Reach the hospital"]
+    H -->|Helps| T["Patients can obtain appropriate care"]
+    T -->|Includes| Q["Prompt treatment in emergencies"]
+    T -->|Includes| R["Reliable access whenever needed"]
+    U["Chief rejects a two-hour journey"] -.->|Challenges sufficiency| K
+    V["Hypothetical flooded road"] -.->|Challenges sufficiency| X
+    classDef goal fill:#d9f3e9,stroke:#16715d,color:#103f35
+    classDef means fill:#e3efff,stroke:#365d9c,color:#133462
+    classDef counter fill:#fff1d6,stroke:#a16311,color:#603808
+    class K,X,H means
+    class T,Q,R goal
+    class U,V counter
+```
+
+| Relation | Meaning | Evidence in the bridge story |
+| --- | --- | --- |
+| Helps | A means contributes to an end. | The hospital is across the river. |
+| Includes | A part specifies what the user values. | The chief states the need for prompt care. |
+| Inferred part | Supplied facts support an unstated condition. | Repeated failures and recurring need support reliability. |
+| Challenges | A condition can prevent success. | The chief says a two-hour trip leaves the problem unsolved. |
+
+Read forward to find the purpose. Read back from each goal to check the original request.
+Use a tree when each item belongs to one parent. Use a forest for separate objectives.
+Refer to the same ID when a means or a part is shared.
+The [display procedure](vft-structure-comparison.md#what-changed-on-the-second-run) preserves cycles without treating them as proof.
+
+## Express the result after review
+
+```mermaid
+flowchart TD
+    A["Review the supported readings"] --> B{"Incompatible results?"}
+    B -->|Yes| C["Keep common facts and alternatives"]
+    B -->|No| D["Keep joint goals and requests"]
+    C --> E{"Is clarification essential?"}
+    D --> E
+    E -->|Yes| F["Include one question"]
+    E -->|No| G["Keep gaps visible"]
+    F --> H["Report intent and evidence"]
+    G --> H
+    H -.->|If v0.1 output is required| I["Express WHAT, WHY and UNCERTAINTY"]
+    classDef result fill:#d9f3e9,stroke:#16715d,color:#103f35
+    class H result
+```
+
+The graph can replace WHAT and WHY as the starting point for reasoning.
+The existing fields can still summarize the result.
+Keep each source with the claim it supports. Distinguish explicit evidence from inference.
+
+| View | Content |
+| --- | --- |
+| WHAT | Supported ends, known requests and binding conditions. Label a known request when its purpose remains open. |
+| WHY | The supported reason, obstacle or purpose. Qualify a material inference. Use `null` if no reason has support. |
+| UNCERTAINTY | Missing meaning and unresolved alternatives. Keep the original observation if no intent is established. |
+
+Use `AMBIGUOUS` for incompatible supported results. Use `UNRESOLVED` when no result has support.
+Use `PARTIAL` for a known request with an unknown goal, a missing reason or a material gap.
+Use `RESOLVED` when the result and reason have support and no material gap remains.
+
+Ask only if the answer changes the intended result.
+A bare observation or a missing reason alone needs no question.
+A short summary can omit the exact links between several means and ends.
+Keep the graph for review. This proposal makes no change to the JSON contract.
