@@ -20,7 +20,11 @@ A user can also specify a remedy without explaining the problem.
 Investigate the need in both cases.
 
 The fundamental goal is the deepest practical result that the evidence supports.
+Describe who needs to achieve what and under which conditions.
 Keep each known request even if the evidence does not establish that goal.
+
+Trace the action to its purpose. Then check the original action against that purpose.
+This separates the condition for success from the assumption that the requested action will meet it.
 
 ## G1 Read the evidence without classifying the message
 
@@ -50,11 +54,11 @@ Start with the requested action or a possible result from G2.
 If neither is available after the inquiry, pass the gap to G4.
 For each meaningful result, apply the satisfaction test.
 
-Would achieving this result satisfy the underlying need while all binding requirements still hold?
+Assume that this step succeeds. Could the underlying need still be unmet?
 
-- Yes. Keep the result as a possible goal.
-- No. Identify the method or intermediate objective and what would still be missing.
-- Unclear. Keep the gap open. Completion alone does not establish success.
+- Yes. Treat the step as a means or an intermediate objective. Identify what would still be missing.
+- No. Keep the result as a possible goal if the evidence explains why it meets the need.
+- Unclear. Keep the gap open. A lack of evidence against the step does not establish success.
 
 In each case, look for a deeper practical purpose.
 Check both the proposed purpose and its connection to the current result.
@@ -72,7 +76,8 @@ Do not use keyword rules, a fixed depth or repeated questions to the user.
 
 Keep the known request, requirements and evidence separate from the possible goal and remaining gaps.
 Do not discard an explicit result when a deeper explanation fails.
-A required method can be intermediate and still be mandatory.
+A method can be mandatory and still be insufficient.
+Keep an explicit requirement even if another method could meet the same need.
 A specific deliverable can itself satisfy the user.
 
 Distinguish an unknown goal from an unknown reason for a clear goal.
@@ -95,6 +100,20 @@ Different reasons for the same result do not by themselves create competing goal
 - One supported interpretation. Keep the deepest practical goal and all requirements.
 - Several materially different interpretations. Preserve the common facts and each distinct condition for success.
 - No supported interpretation of the goal. Retain any known request and identify the gap.
+
+For each supported goal, go back to the original request.
+The purpose may now be clearer than it was on the first pass through G3.
+Assume perfect completion of the requested action. Look for a condition that would still prevent success.
+
+- If the evidence supports such a condition, completion alone does not establish success.
+- If the evidence shows that completion meets the full need, the action can be sufficient.
+- If the link is unclear, leave sufficiency open. Do not report a hypothetical failure as a fact.
+
+Check a second assumption. Could the user achieve the same result without this method?
+If so, the method is one possible means. Keep it if the user requires it.
+If no action was specified, assess the goal on its evidence alone.
+Different ways to meet one need do not create different user intentions.
+Stop at the condition for success. Do not select a solution.
 
 Only now can a statement count as an observation alone.
 That conclusion requires both a missing request and insufficient evidence for a goal.
@@ -136,6 +155,34 @@ Use the first applicable `disambiguation.status`.
 For `AMBIGUOUS`, record the difference in `UNCERTAINTY`.
 Give each alternative its own `WHAT`, nullable `WHY` and source list (`refs`).
 Otherwise set `alternatives` to `[]`. Set `question` to the single question from G5 or to `null`.
+
+## The bridge and the branch
+
+The chief asks for a stronger steel bridge because the wooden bridge keeps breaking.
+The chief then explains why villagers cross the river and why delays matter.
+
+| Question | Village | This project |
+| --- | --- | --- |
+| What action did the user request? | Build a stronger steel bridge. | Fix the branch. |
+| What would that make possible? | Patients can cross the river reliably. | Users can receive the corrected software. |
+| What would satisfy the need? | Patients can reach appropriate treatment quickly and reliably, including in emergencies. | Users can achieve the original objective with the software. |
+| What could still go wrong? | The bridge works, but a flooded road delays the ambulance. | The checks pass and the change merges, but the software still fails the user. |
+
+The chief says that a two-hour journey would leave the problem unsolved.
+The journey time is a counterexample. It does not set an acceptable time limit.
+The flood scenario shows why a reliable crossing alone cannot guarantee access to care.
+
+The chief's statements support the goal of timely, reliable access to treatment.
+The hospital is across the river and some patients need urgent care.
+If patients could obtain the same care without crossing the river, the medical need would still be met.
+Keep the request for a steel bridge. If the chief also needs the bridge for a separate purpose, preserve that requirement.
+There is no need to compare transport options to identify the goal.
+
+For this project, “working software” still needs a concrete meaning.
+Suppose a change to Intent Recovery passes every check and merges.
+If the skill still identifies bridge construction as the chief's entire goal, the change has failed its purpose.
+The skill must identify timely access to treatment and retain the explicit request for a steel bridge.
+The chief's explanation supplies the evidence for this distinction.
 
 ## Example 1 Branch repair
 
