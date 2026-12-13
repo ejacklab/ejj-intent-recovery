@@ -19,12 +19,15 @@ export function triple(i) {
 }
 
 export function check(output, input) {
+  text(input.request)
+  const ids = ["request", ...Object.keys(input.context ?? {}), ...Object.keys(input.evidence ?? {})]
+  list(ids,1)
   shape(output, 'intent disambiguation')
   const {intent:i, disambiguation:d} = output
   triple(i)
   shape(d, 'status evidence alternatives question')
   const {status, evidence, alternatives, question} = d
-  const observed = new Set(['request', ...Object.keys(input.context ?? {}), ...Object.keys(input.evidence ?? {})])
+  const observed = new Set(ids)
   const cite = ref => assert(observed.has(ref), 'unknown reference')
   const fields = Object.keys(i).filter(k => i[k]?.length)
   const covered = new Set()
