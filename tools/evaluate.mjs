@@ -14,14 +14,14 @@ const read = path => readFileSync(path,'utf8')
 const write = (path,data) => writeFileSync(path,data,{flag:'wx',mode:0o600})
 const methods = ['literal','666','prior','candidate']
 assert(dir && refs && skip.every(id => methods.includes(id)))
-execFileSync('sha256sum',['-c','tests/core/frozen.sha256'])
+execFileSync('sha256sum',['-c','tests/repair/frozen.sha256'])
 assert(!execFileSync('git',['status','--porcelain','--','tools','src','tests']).length,'commit changes first')
 const hashes = {666:'045b2d21ca74b0b97bd2c2607305b80d76a257c059af18b348ae5d9018c33800'}
-const cases = ['core/dev','core/hidden'].flatMap(split=>JSON.parse(read('tests/'+split+'.json')))
+const cases = ['repair/regression','repair/hidden'].flatMap(split=>JSON.parse(read('tests/'+split+'.json')))
 const inputs = cases.map(([id,request,context])=>({id,request,context,evidence:{}}))
 const skills = methods.map(id=>{
   if (id==='literal') return 'Simply paraphrase the literal request. Use {WHAT,WHY,UNCERTAINTY} with only explicitly stated reasons, null if absent and a string array for uncertainties.'
-  if (id==='prior') return execFileSync('git',['show','0a961ea09dec247423df196e0c45aa929b99312a:src/skills/ejj-intent-recovery/SKILL.md'],{encoding:'utf8'})
+  if (id==='prior') return execFileSync('git',['show','8f1f24b3fbfd7adce5dbe0097d5536ba6bc7c671:src/skills/ejj-intent-recovery/SKILL.md'],{encoding:'utf8'})
   const skill = read(id==='candidate'?'src/skills/ejj-intent-recovery/SKILL.md':join(refs,id+'.md'))
   if (hashes[id]) assert.equal(createHash('sha256').update(skill).digest('hex'),hashes[id])
   return skill
