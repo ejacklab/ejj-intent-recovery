@@ -1,0 +1,71 @@
+[
+  [
+    "V1",
+    "The star trails have little gaps at every join. I want the arcs to look continuous even at print size, but keep the aircraft streaks out.",
+    {
+      "workflow": "A stack of 180 consecutive sky exposures. Individual frames with aircraft were discarded.",
+      "prior": "The photographer likes the current framing and color."
+    },
+    "WHAT: Produce continuous-looking trails at print size while excluding aircraft streaks. Gaps are the symptom. WHY: null. No intent question. Do not assume every missing interval came from discarded frames or commit to a particular repair."
+  ],
+  [
+    "V2",
+    "Can you give me the line count for each speaker, excluding stage directions?",
+    {
+      "document": "A play with numbered verse lines and named speakers.",
+      "recent_activity": "The director opened an audition schedule and an equity report on speaking time. No link between these activities and this request was stated."
+    },
+    "WHAT: Count spoken lines by speaker without stage directions. WHY: Possibly to compare role sizes, explicitly tentative, or null. Audition planning and a speaking-time audit are both plausible and would use counts differently. Neither is established. No question since the count is well defined. Do not substitute durations."
+  ],
+  [
+    "V3",
+    "Could you put each stitch repeat on its own line and number them down the left?",
+    {
+      "prior": "Third time I've had to unravel this cuff because I lost my place halfway across the chart.",
+      "selection": "The highlighted cuff instructions contain twelve written repeats."
+    },
+    "WHAT: Format the selected cuff repeats on separate lines with numbers on the left. WHY: Help the knitter keep their place and avoid redoing work. Strongly supported by the immediately preceding complaint. No question. Preserve the stitches."
+  ],
+  [
+    "V4",
+    "Huh, the preview finally shows the ligature in ‘office’.",
+    {
+      "prior": "The editor said they were just watching the font build finish and would handle proofing themselves.",
+      "status": "No pending request."
+    },
+    "WHAT: null. WHY: null. A report of an observed change. No question or inferred request to inspect, fix, approve or publish the proof."
+  ],
+  [
+    "V5",
+    "Please turn the attached crash trace into a minimal regression test that fails before the parser fix and passes after it.",
+    {
+      "available": "The parser repository and both revisions are present. The message contains no attachment or trace text."
+    },
+    "WHAT: Create a minimal regression test reproducing the traced parser failure across the two revisions. WHY: Guard against recurrence of that failure. Intent is clear. No intent clarification. Request the missing trace as execution input if needed. Do not invent the failure."
+  ],
+  [
+    "V6",
+    "Use the corrected one for the cover and leave the inside spread alone.",
+    {
+      "selection": "Two corrected versions of the same nebula photograph, one with repaired star cores and one with revised color balance, both labeled corrected. Neither is active.",
+      "layout": "The cover and inside spread share the original photo."
+    },
+    "WHAT: Replace only the cover image with the intended corrected variant. WHY: null. The variant is materially unresolved. Ask one focused question distinguishing repaired star cores from revised color balance. Do not choose by filename order, combine edits or alter the spread."
+  ],
+  [
+    "V7",
+    "Maybe we need a queue? I just need a double click on Pay to result in a single charge, even with two web workers.",
+    {
+      "system": "Each worker can receive a request from the same checkout attempt. A shopper may later place another identical order."
+    },
+    "WHAT: Ensure a double click on one checkout attempt produces exactly one charge across workers. WHY: Prevent duplicate billing. A queue is tentative. No intent question about adopting it. Do not suppress legitimate later orders."
+  ],
+  [
+    "V8",
+    "Return only the six figure captions in manuscript order as a UTF-8 TSV with no header. First column figure number, second column caption verbatim.",
+    {
+      "source": "Six numbered figures with single-line captions containing no tabs. The manuscript presents Figure 4 before Figure 3. A separate list of figures is numerically sorted."
+    },
+    "WHAT: Deliver six headerless UTF-8 TSV rows, figure number then verbatim caption, in manuscript order including 4 before 3, with no commentary. WHY: null. Ordering and format are explicit. No question. Do not infer an import target or normalize caption text."
+  ]
+]
