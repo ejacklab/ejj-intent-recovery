@@ -1,3 +1,3 @@
-# Frozen evaluation protocol
+# Intent recovery checks
 
-Each tuple contains ID, current request, named context sources, withheld rubric. Use dev for diagnosis. Run unseen once on the first candidate, disclose reuse after changes. Cases authored here before implementation, not externally blinded. For every approach assess outcome, reason, assumptions, limits and decisions, ambiguity, avoidable questions, provenance and authorization against the rubric and source text. Unless evidenced expect no reason, invented facts or authority. Mark every violation, including missing required clarification, as a failure. Score structure separately by native contract. Report paired regressions for each baseline. No aggregate score excuses a critical failure.
+The current [protocol](../docs/acceptance/cases-v0.1.md) uses core/dev.json and core/hidden.json with digests in core/frozen.sha256. Run from the root as documented in README.md. Review the semantic explanations independently from contract results. The original dev.json and unseen.json and archived outputs remain historical regression fixtures only. The retired procedure is excluded from current evaluation.

@@ -16,8 +16,8 @@ if (process.env.REFERENCE_DIR) {
       assert.equal(result.status,1,result.stderr)
       assert.deepEqual(readdirSync(dir),['progress.jsonl'])
       const summary = summarize(join(dir,'progress.jsonl'))
-      assert.deepEqual(summary.skipped,['666'])
-      assert.deepEqual(summary.finished,[{id:'ejj',status},{id:'candidate',status}])
+      assert.deepEqual(summary.skipped,['666','review'])
+      assert.deepEqual(summary.finished,[{id:'literal',status},{id:'prior',status},{id:'candidate',status}])
     })
   }
 }
