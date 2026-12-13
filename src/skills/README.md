@@ -1,5 +1,1 @@
-# Skill implementation (future)
-
-Reserved for the proposed `ejj-intent-recovery` SKILL.md and supporting implementation after design review.
-
-No runtime skill is provided or installed by this repository yet.
+[ejj-intent-recovery](ejj-intent-recovery/SKILL.md) is a standalone instruction skill. See [installation and evaluation](../../README.md). This repository does not activate or replace the existing EJJ plugin.
