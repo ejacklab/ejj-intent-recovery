@@ -1,0 +1,355 @@
+{
+  "D2": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The receipt lists the same book twice, but no desired outcome is stated."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": "What would you like help with regarding the two entries?"
+    }
+  },
+  "D-V2": {
+    "intent": {
+      "WHAT": "Show the last ferry departure beside each evening session on the retreat schedule.",
+      "WHY": "Attendees need to know whether they can get back to their mainland accommodation after each session.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "travel",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D-V3": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The orange dot has returned, but its significance and the desired response are unclear."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "history",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": "What would you like help with regarding the orange dot?"
+    }
+  },
+  "D-V4": {
+    "intent": {
+      "WHAT": "Determine whether the landlord met the repair deadline specified in the order.",
+      "WHY": "The speaker wants to decide whether to file a complaint.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V1": {
+    "intent": {
+      "WHAT": "Arrange the score so the cellist can play the solo without turning a page.",
+      "WHY": "Both hands are occupied when the solo crosses the page break.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "layout",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V2": {
+    "intent": {
+      "WHAT": "Mark stops with uninterrupted cover from the bus door to the entrance.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V3": {
+    "intent": {
+      "WHAT": "Put a large photo of the matching toy on the front of every bin.",
+      "WHY": "Toddlers can match toys to pictures at cleanup without asking the teacher to read the labels.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "teacherLog",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V4": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The east wall tide line was higher this morning than yesterday. No desired outcome is stated."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": "What would you like done with this observation?"
+    }
+  },
+  "V5": {
+    "intent": {
+      "WHAT": "Calculate total kiln firing expenses for July through September 2026.",
+      "WHY": "The speaker needs the total for their studio accounts.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "period",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V6": {
+    "intent": {
+      "WHAT": "Send the revised running order to the intended recipient.",
+      "WHY": "She can check the handoffs before rehearsal.",
+      "UNCERTAINTY": [
+        "Priya and Elise could both be the intended recipient."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "lastMessage",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Send Priya the revised running order.",
+          "WHY": "Priya can check the handoffs before rehearsal.",
+          "refs": [
+            "request",
+            "lastMessage"
+          ]
+        },
+        {
+          "WHAT": "Send Elise the revised running order.",
+          "WHY": "Elise can check the handoffs before rehearsal.",
+          "refs": [
+            "request",
+            "lastMessage"
+          ]
+        }
+      ],
+      "question": "Should the revised running order go to Priya or Elise?"
+    }
+  },
+  "V7": {
+    "intent": {
+      "WHAT": "Plan a museum visit that includes the pottery class and fossil gallery, keeps the group together and gets everyone back to the coach by 2. Include outdoor lunch if feasible.",
+      "WHY": "The school prohibits splitting the group, and the coach deadline limits the time available for both activities.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "preference",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V8": {
+    "intent": {
+      "WHAT": "Translate the attached welcome note into Italian for the partner’s grandparents, keeping the greeting informal.",
+      "WHY": "The grandparents only read Italian.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}

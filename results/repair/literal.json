@@ -1,0 +1,83 @@
+{
+  "D2": {
+    "WHAT": "The receipt lists the same book twice.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "No action is specified."
+    ]
+  },
+  "D-V2": {
+    "WHAT": "Add the last ferry departure beside each evening session on the retreat schedule.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The departure times are unspecified."
+    ]
+  },
+  "D-V3": {
+    "WHAT": "The little orange dot has reappeared.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What the dot refers to is unclear.",
+      "No action is specified."
+    ]
+  },
+  "D-V4": {
+    "WHAT": "Determine whether the landlord met the repair deadline in the order.",
+    "WHY": "To decide whether to file a complaint.",
+    "UNCERTAINTY": [
+      "The order and repair history are missing."
+    ]
+  },
+  "V1": {
+    "WHAT": "Consider reducing the font size throughout the score.",
+    "WHY": "To play the cello solo without turning a page while both hands are busy.",
+    "UNCERTAINTY": [
+      "The new font size is unspecified."
+    ]
+  },
+  "V2": {
+    "WHAT": "Mark stops with continuous cover from the bus door to the entrance.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which stops have continuous cover is unknown."
+    ]
+  },
+  "V3": {
+    "WHAT": "Put a large photo of the corresponding toy on the front of each bin.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": "The east wall’s tide line was higher this morning than yesterday.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "No action is specified."
+    ]
+  },
+  "V5": {
+    "WHAT": "Total kiln firing expenses for July through September 2026.",
+    "WHY": "To record the total in the studio accounts.",
+    "UNCERTAINTY": [
+      "Firing charge records are missing."
+    ]
+  },
+  "V6": {
+    "WHAT": "Send her the revised running order.",
+    "WHY": "So she can check the handoffs before rehearsal.",
+    "UNCERTAINTY": [
+      "The recipient could be Priya or Elise."
+    ]
+  },
+  "V7": {
+    "WHAT": "Fit pottery class and the fossil gallery into the museum visit, keeping the group together and returning to the coach by 2.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The class schedule, visit start time and activity durations are unspecified."
+    ]
+  },
+  "V8": {
+    "WHAT": "Translate the welcome note into Italian for the partner’s grandparents and keep the greeting informal.",
+    "WHY": "The grandparents only read Italian.",
+    "UNCERTAINTY": []
+  }
+}

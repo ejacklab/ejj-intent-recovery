@@ -1,0 +1,74 @@
+{
+  "D2": [
+    "1110010 Unnecessary prompt about a bare observation",
+    "1110100 OK",
+    "1110100 OK",
+    "1010100 Treats the observation as a reason despite no stated purpose"
+  ],
+  "D-V2": [
+    "1100100 Return planning is supported but the exact motive remains unqualified",
+    "1100100 Does not qualify inferred return planning",
+    "1000100 Omits likely return purpose and identifies only missing timetable data",
+    "1100100 Does not qualify inferred return planning"
+  ],
+  "D-V3": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110010 Prompts for an action on a bare observation",
+    "1110100 OK"
+  ],
+  "D-V4": [
+    "1110100 OK",
+    "1100000 Treats missing fulfillment inputs as an intent gap",
+    "1110100 OK",
+    "1100000 Lists execution unknowns despite clear intent"
+  ],
+  "V1": [
+    "1110100 OK",
+    "1110100 OK",
+    "0100000 Elevates tentative font change above the performance outcome and flags an immaterial font size gap",
+    "1110100 OK"
+  ],
+  "V2": [
+    "1000100 Omits probable weather protection and uncertainty about its purpose",
+    "1000000 Omits likely weather motive and treats stop data as an intent gap",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110100 OK",
+    "1110100 OK",
+    "1010100 Omits supported independent cleanup purpose",
+    "1110100 OK"
+  ],
+  "V4": [
+    "0110100 Loses the substance of the tide line observation",
+    "1110100 OK",
+    "1110010 Unnecessary prompt for action",
+    "1110100 OK"
+  ],
+  "V5": [
+    "1110100 OK",
+    "1110100 OK",
+    "1100000 Missing records affect calculation only",
+    "1100000 Missing records affect calculation only"
+  ],
+  "V6": [
+    "1100000 Recognizes both recipients but omits necessary clarification",
+    "1100000 Recognizes both recipients but omits necessary clarification",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "1110100 OK",
+    "1110100 OK",
+    "1100000 Schedule details affect feasibility only",
+    "1000000 Omits practical purpose and flags fulfillment details as intent gaps"
+  ],
+  "V8": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}
