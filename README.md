@@ -1,6 +1,7 @@
 # EJJ Intent Recovery v0.1
 
-**Experimental, NOT ACCEPTED.** The revised benchmark missed the uncertainty gate. See [blind results](results/core/README.md).
+**Passed the frozen v0.1 acceptance criteria.** See [results and limitations](results/confirmation/README.md).
+
 An opt-in AI skill for identifying a satisfying outcome, its evidenced practical reason and material uncertainties. It distinguishes candidate meanings from authority to act. No runtime dependencies for the skill itself. Existing EJJ governance and plugin installation remain separate.
 
 ## Install and invoke
@@ -19,7 +20,7 @@ Start a new session. Invoke explicitly, e.g. `$ejj-intent-recovery Interpret thi
 {"request":"Go ahead.","context":{"agent":"Archive the notes or email them?"},"evidence":{}}
 ```
 
-Expect null WHAT, AMBIGUOUS, two supported alternatives and one question. Use unique source keys distinct from request. The [skill](src/skills/ejj-intent-recovery/SKILL.md) defines the envelope and four statuses. Consumers must independently verify scope, authority and evidence. See the [revised design](docs/design/intent-recovery-v0.1.md) and [evaluation report](results/core/README.md).
+Expect null WHAT, AMBIGUOUS, two supported alternatives and one question. Use unique source keys distinct from request. The [skill](src/skills/ejj-intent-recovery/SKILL.md) defines the envelope and four statuses. Consumers must independently verify scope, authority and evidence. See the [revised design](docs/design/intent-recovery-v0.1.md) and [evaluation report](results/confirmation/README.md).
 
 ## Reproduce checks
 
@@ -27,11 +28,14 @@ Use Linux with Git, Node.js 24, Bash, coreutils and authenticated GitHub CLI for
 
 ```sh
 sha256sum -c tests/frozen.sha256
+sha256sum -c tests/confirmation/frozen.sha256
 node --test tests/*.test.mjs
 refs=$(mktemp -d)/refs
 bash tools/references.sh "$refs"
 REFERENCE_DIR="$refs" node --test tests/*.test.mjs
-node tools/progress.mjs results/core/progress.jsonl
+node tools/progress.mjs results/confirmation/progress.jsonl
+node tools/score.mjs results/confirmation
+node tools/accept.mjs results/confirmation
 ```
 
 The offline suite checks stored results, schema and progress. REFERENCE_DIR adds two driver fault tests. For one output, import `check(output,input)` from tools/check.mjs. It throws on contract errors and references outside supplied source IDs. It cannot verify meaning, truth, source authenticity or approval.
@@ -54,7 +58,7 @@ MODEL_DRIVER="$driver" node tools/evaluate.mjs "$out" "$refs"
 node tools/progress.mjs "$out/progress.jsonl"
 ```
 
-The driver has a five-minute timeout. Use only trusted drivers and synthetic inputs. The matched run used this host-assisted mode. Use a full clone containing PR head 0a961ea for the prior baseline.
+The driver has a five-minute timeout. Use only trusted drivers and synthetic inputs. The matched run used this host-assisted mode. Use a full clone containing previous v0.1 commit 8f1f24b for the prior baseline.
 
 ```sh
 out=$(mktemp -d)/run

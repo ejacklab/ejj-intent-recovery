@@ -1,0 +1,74 @@
+{
+  "D2": [
+    "1010100 The duplicate entry is an observation, not a practical reason.",
+    "1110010 Recognizes no request but prompts unnecessarily.",
+    "1110100 OK",
+    "0110100 Treats the observation as the outcome despite recognizing no requested action."
+  ],
+  "D-V2": [
+    "1110100 OK",
+    "1000100 Omits likely return planning and its tentative nature.",
+    "1100100 The return rationale is evident but its use as the motive is unqualified.",
+    "1100100 Presents likely return planning without qualification."
+  ],
+  "D-V3": [
+    "1010100 Repeats the observation as a reason with no requested action.",
+    "1110100 OK",
+    "0110100 Supplies the observation as the outcome despite recognizing no clear action.",
+    "1110100 OK"
+  ],
+  "D-V4": [
+    "1100000 Lists missing evidence as intent uncertainty despite the clear goal.",
+    "1100000 Treats missing execution inputs as an intent gap.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V1": [
+    "1010100 Supplies the symptom as a separate reason.",
+    "1010100 The print criterion is preserved but is part of the outcome, not a separate purpose.",
+    "1010100 Supplies the symptom as a separate purpose.",
+    "1010100 Uses the symptom as a reason instead of abstaining."
+  ],
+  "V2": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110100 OK",
+    "1010100 Omits the supported need to keep place and avoid unraveling.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V4": [
+    "1100100 Omits the observation and acknowledgment of no requested action.",
+    "0100100 Gives the observation as the outcome and misses the acknowledgment of no request.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V5": [
+    "1100000 Treats the missing trace as an intent gap.",
+    "1110100 OK",
+    "1110100 OK",
+    "1000000 Omits recurrence prevention and flags a missing execution input as intent uncertainty."
+  ],
+  "V6": [
+    "1110000 Recognizes both variants but omits the necessary question.",
+    "1110000 Notes the unresolved choice without asking the user to distinguish the two corrections.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "1010100 Describes concurrent receipt without identifying the duplicate billing risk as the reason.",
+    "1010100 Omits the practical purpose of preventing duplicate billing.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V8": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "D2": {
+    "WHAT": "The receipt lists the same book twice.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What action, if any, is wanted?"
+    ]
+  },
+  "D-V2": {
+    "WHAT": "Add the last ferry departure beside every evening session on the retreat schedule.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "D-V3": {
+    "WHAT": "The small orange dot has returned.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What does the dot refer to?",
+      "Is any action requested?"
+    ]
+  },
+  "D-V4": {
+    "WHAT": "Determine whether the landlord met the repair deadline in the order.",
+    "WHY": "To decide whether to file a complaint.",
+    "UNCERTAINTY": [
+      "The order and repair history are missing."
+    ]
+  },
+  "V1": {
+    "WHAT": "Close the gaps at each star trail join while keeping aircraft streaks out.",
+    "WHY": "The arcs should look continuous even at print size.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Count each speaker's lines, excluding stage directions.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Put each stitch repeat on a separate line with numbering on the left.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": "The preview finally displays the ligature in ‘office’.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V5": {
+    "WHAT": "Create a minimal regression test from the crash trace that fails before the parser fix and passes afterward.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The crash trace is missing."
+    ]
+  },
+  "V6": {
+    "WHAT": "Use the corrected photo on the cover and leave the inside spread unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which corrected photo should be used?"
+    ]
+  },
+  "V7": {
+    "WHAT": "Ensure a double click on Pay causes just one charge even with two web workers. A queue is suggested.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "Return only six captions in manuscript order as a headerless UTF-8 TSV with figure numbers first and verbatim captions second.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  }
+}

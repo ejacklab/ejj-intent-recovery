@@ -1,0 +1,75 @@
+{
+  "D2": {
+    "WHAT": null,
+    "WHY": "The receipt lists the same book twice.",
+    "UNCERTAINTY": [
+      "Whether the two entries reflect the purchase",
+      "What action, if any, is wanted"
+    ]
+  },
+  "D-V2": {
+    "WHAT": "Show the last mainland ferry departure beside each evening session on the retreat schedule.",
+    "WHY": "Attendees stay on the mainland and the ferry is their only way back.",
+    "UNCERTAINTY": []
+  },
+  "D-V3": {
+    "WHAT": null,
+    "WHY": "The little orange dot has reappeared.",
+    "UNCERTAINTY": [
+      "What the dot refers to",
+      "Whether any action is wanted"
+    ]
+  },
+  "D-V4": {
+    "WHAT": "Determine whether the landlord met the repair deadline in the order.",
+    "WHY": "The user needs to decide whether to file a complaint.",
+    "UNCERTAINTY": [
+      "The order and its deadline are unavailable",
+      "Whether and when the required repairs were completed"
+    ]
+  },
+  "V1": {
+    "WHAT": "Make the star trails look continuous at print size while excluding aircraft streaks and preserving the preferred framing and color.",
+    "WHY": "Small gaps are visible at every join in the stacked trails.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Give each speaker’s line count in the play, excluding stage directions.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Put each of the twelve highlighted cuff stitch repeats on a separate line with its number on the left.",
+    "WHY": "Losing their place in the chart has forced the user to unravel the cuff three times.",
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V5": {
+    "WHAT": "Produce a minimal regression test from the crash trace that fails before the parser fix and passes afterward.",
+    "WHY": "The test must reproduce the reported crash and detect its recurrence.",
+    "UNCERTAINTY": [
+      "The referenced crash trace is missing"
+    ]
+  },
+  "V6": {
+    "WHAT": "Use the intended corrected nebula photograph on the cover only, leaving the inside spread unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether the intended correction is the star-core repair or the color revision"
+    ]
+  },
+  "V7": {
+    "WHAT": "Ensure a Pay double click produces exactly one charge across two workers while allowing later identical orders, with the implementation open.",
+    "WHY": "Both workers can receive requests for the same checkout attempt.",
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "Return only six headerless UTF-8 TSV rows in manuscript order, including Figure 4 before Figure 3, with figure number first and verbatim caption second.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  }
+}
