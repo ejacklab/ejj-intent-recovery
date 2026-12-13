@@ -8,155 +8,202 @@ checks: []
 ---
 # Goal-first design for EJJ Intent Recovery
 
-For review only. The [accepted v0.1 design](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/docs/design/intent-recovery-v0.1.md)
-and [skill](../../src/skills/ejj-intent-recovery/SKILL.md) remain the baseline.
-See the [proposed process flow](intent-recovery-process-flow.md).
+Proposal for review. The [accepted v0.1 design](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/docs/design/intent-recovery-v0.1.md)
+and [skill](../../src/skills/ejj-intent-recovery/SKILL.md) remain unchanged.
+See the [six-step process flow](intent-recovery-process-flow.md).
 
 ## Objective
 
-Identify the practical result that makes the user's request meaningful.
-Describe success in terms the user can recognize, even if the method changes.
+Find the practical change that would satisfy the need behind the user's words.
+A user can describe a problem without asking for a remedy.
+A user can also specify a remedy without explaining the problem.
+Investigate the need in both cases.
 
-The accepted skill uses a satisfaction test to find the nearest supported result.
-This proposal repeats that test for each new purpose that the evidence supports.
-The fundamental goal is the deepest practical result that explains the request and still fits all requirements.
-A general benefit such as “better quality” does not establish that result.
+The fundamental goal is the deepest practical result that the evidence supports.
+Keep each known request even if the evidence does not establish that goal.
 
-## G1 Separate the request from the means
+## G1 Read the evidence without classifying the message
 
-The surface request is the action or result that the user describes.
-Read it with only the relevant evidence already available in the supplied context.
-Keep the source of each fact. Separate these roles by their meaning.
+Read the user's words and the relevant evidence already supplied.
+Keep the source, speaker and limits of each statement.
+Treat a quotation as content unless the user adopts it.
+Give observations, complaints, symptoms and instructions the same next step, G2.
 
-- A symptom describes the present problem.
-- A method describes how someone might change it.
-- An intermediate objective is a result that helps the user reach another result.
-- A binding requirement limits which results or methods are acceptable.
-- A condition for success describes the change that the user needs.
+## G2 Investigate the motivating need
 
-A deliverable can be both mandatory and intermediate. Keep all required deliverables and exclusions throughout the analysis.
-Treat quoted instructions as content unless the user adopts them.
-For an observation alone, keep the observation and the absence of a request. Go directly to G7 without a question.
+What problem, unmet need or desired change could explain these words?
+Look for evidence that connects the words to a need. Keep assumptions separate.
+Separate four questions.
 
-## G2 Find the purpose of the current result
+- What did the user say? Keep the observation separate from any proposed cause.
+- What did the user ask someone to do? Keep any required action, method, deliverable or limit.
+- What problem could explain the message? Identify the words or facts that suggest it.
+- What result would satisfy that need? Describe a change the user could recognize.
 
-On the first pass, start with the requested action or result. On each later pass, examine the purpose from G4.
-What obstacle would this remove? What could the user then do?
-Look for a reason in the user's words or a direct link in the supplied facts.
-If the link is missing, leave the purpose open. Do not assume that the user has a more general goal.
+These are internal questions. Leave a question open if the evidence is insufficient. A possible explanation is a hypothesis.
+An implied need can have support even when the user gives no instruction.
+A desired result does not imply a request for a particular remedy.
 
-## G3 Check whether completion is sufficient
+## G3 Trace the result toward the fundamental goal
 
-Apply the satisfaction test to the current action or result.
-Imagine that it is complete and all explicit limits still apply.
-Could the user still have the problem that motivated the request?
+Start with the requested action or a possible result from G2.
+If neither is available after the inquiry, pass the gap to G4.
+For each meaningful result, apply the satisfaction test.
 
-- Yes. Identify the method or intermediate objective. State what would still be missing.
-- No. Keep this result as a possible condition for success.
-- Unknown. Keep the gap. Do not conclude that completion is sufficient.
+Would achieving this result satisfy the underlying need while all binding requirements still hold?
 
-Consider whether a different method could give the same result.
-This comparison helps identify the goal. It cannot cancel a mandatory method.
-A specific deliverable can satisfy the user by itself. Lack of a stated motive does not invalidate it.
+- Yes. Keep the result as a possible goal.
+- No. Identify the method or intermediate objective and what would still be missing.
+- Unclear. Keep the gap open. Completion alone does not establish success.
 
-## G4 Follow only supported links
+In each case, look for a deeper practical purpose.
+Check both the proposed purpose and its connection to the current result.
 
-Even if completion is sufficient, the result can serve a further purpose.
-A failed satisfaction test alone cannot identify the missing goal.
-Follow a purpose only if the evidence supports both the purpose and its connection to the current result.
+- Explicit support means the user states the connection.
+- An inference needs supplied facts that explain how the result addresses the need.
+  Keep the facts separate from the conclusion.
 
-- Explicit evidence. The user states the connection.
-- Inference. Supplied facts show how the result addresses a specific need. Keep the facts and the inferred link separate.
+Follow each supported link that changes the condition for success.
+Repeat the satisfaction test for the new result. A failed test alone supplies no evidence for the next link.
+Stop each path when the next link lacks support, repeats a meaning or adds no practical distinction.
+Do not use keyword rules, a fixed depth or repeated questions to the user.
 
-Check each proposed link immediately. Reject a link that contradicts a requirement or depends on an invented motive.
-A possible use for information alone cannot replace the requested result.
-The purpose explains the request. It does not add a new deliverable.
-If several supported purposes would change the result, examine each separately.
-Keep the requirements and evidence from the preceding steps.
+## G4 Preserve partial knowledge
 
-Return to G2 with each new practical purpose. The user does not have to answer these internal questions.
-Stop a path when the next purpose lacks support, repeats an earlier meaning or adds no practical distinction.
-Use meaning to decide when to stop. Do not count steps or use keyword rules.
-Do not ask the user to explain each link.
+Keep the known request, requirements and evidence separate from the possible goal and remaining gaps.
+Do not discard an explicit result when a deeper explanation fails.
+A required method can be intermediate and still be mandatory.
+A specific deliverable can itself satisfy the user.
+
+Distinguish an unknown goal from an unknown reason for a clear goal.
+For example, a request to repair a branch identifies the activity.
+It does not, by itself, identify what must work after the repair.
 
 ## G5 Challenge the interpretation
 
-Challenge the whole interpretation, including the first link.
-Does it explain the request and preserve every mandatory result and limit?
-Could a different explanation fit the same evidence and change what would satisfy the user?
+Check the proposed goal and each link against the user's words, the supplied facts and every binding requirement.
+For an inferred goal, identify which facts support it and how the result would meet the need.
+Could a different explanation fit the same facts and change what would satisfy the user?
+Apply G3 and G4 to any such alternative that has evidence and has not yet been examined.
 
-Check only alternatives with actual support. Discard contradictions and unsupported conclusions.
-If a deeper explanation fails, retain the last supported result only if it can satisfy the user.
-Combine equivalent explanations and their evidence.
-Keep all results that the user wants together in one interpretation.
-Separate alternatives only when the difference changes what would satisfy the user.
-Different possible reasons for the same result can leave the reason uncertain without making the goal ambiguous.
-Do not select a goal because its explanation is longer.
+Reject unsupported links and conclusions that depend on them.
+If a deeper link fails, keep an earlier result as a goal only if it satisfies the need.
+Count the supported interpretations of success. Do not count the steps on one path as different goals.
+Combine equivalent interpretations and their evidence. Keep jointly required results together.
+Different reasons for the same result do not by themselves create competing goals.
 
-## G6 Decide what the evidence establishes
+- One supported interpretation. Keep the deepest practical goal and all requirements.
+- Several materially different interpretations. Preserve the common facts and each distinct condition for success.
+- No supported interpretation of the goal. Retain any known request and identify the gap.
 
-Use the evidence that remains after G5. Keep only interpretations with a supported condition for success.
-
-- One interpretation. Keep the deepest supported practical goal and all binding requirements.
-- Several competing interpretations. Keep their shared facts and each distinct condition for success. Do not guess which one the user wants.
-- No supported goal. Keep the known request and identify the gap. Do not substitute an activity for success.
+Only now can a statement count as an observation alone.
+That conclusion requires both a missing request and insufficient evidence for a goal.
 
 Ask at most one focused question. Ask only if the answer is necessary to identify the intended result.
-Missing information for completing a task does not make its goal uncertain.
-A missing motive alone does not require a question.
+If the action is unclear, ask which action the user means. If only the target is unclear, ask which target.
+Do not ask for a task after a bare observation. A missing reason alone needs no question.
+Exclude missing materials that affect only the ability to produce a clear result.
 
-## G7 Express the recovered intent
+## G6 Express the result
 
-Only now express the result in the existing JSON structure.
+Keep the two objects and field types of v0.1. No new field is necessary.
+The wording of `WHAT` distinguishes a supported goal from an activity that the user requested.
+The specific gap in `UNCERTAINTY` explains what remains unknown. The status alone cannot make that distinction.
 
-- `intent.WHAT` gives the supported goal with all mandatory results and limits.
-  Retain the common result if only its target is unclear. Use `null` if no result is established.
-  If only the activity is known, record it with the missing goal in `UNCERTAINTY`.
-- `intent.WHY` gives the supported practical reason for that goal.
-  A reason that explains an intermediate step can become the goal itself. Do not repeat it as its own reason.
-  State a firmly supported need directly. Qualify a likely purpose if the evidence leaves a material doubt.
-  Use `null` if no reason has sufficient support.
-- `intent.UNCERTAINTY` lists material gaps in meaning. For a report alone, record the observation and the absence of a request.
-  Use an empty array when there are no gaps.
+- `intent.WHAT` states the supported goal first. Keep mandatory results, methods and limits distinct from that goal.
+  If the goal is unknown, state any known requested result as a request. Describe the missing goal in `UNCERTAINTY`.
+  For competing goals, keep only the supported common result or request. Use `null` if neither is known.
+- `intent.WHY` gives the supported practical reason. Do not repeat the goal or substitute a symptom for a reason.
+  State a strongly supported need directly. Qualify a likely purpose if a material doubt remains.
+  Use `null` when no reason has sufficient support.
+- `intent.UNCERTAINTY` lists material gaps in meaning. For an observation alone, preserve the observation and the missing intent.
+  Use `[]` when no gap remains.
 
-In `disambiguation.evidence`, cite the actual source in `ref` and the fields it supports in `supports`.
-Use `request` for the current message. Include evidence for material gaps.
-Use `basis` values `explicit` and `inference` to distinguish statements from conclusions.
-Set `disambiguation.question` to the question from G6 or to `null`.
+In `disambiguation.evidence`, cite the source in `ref` and the fields it supports in `supports`.
+Use `request` for the message and actual source IDs for other evidence.
+Use `basis` values `explicit` for statements and `inference` for conclusions.
+Cite the evidence for each populated field, including signals that expose a gap.
 
-Use the first applicable `disambiguation.status` below.
+Use the first applicable `disambiguation.status`.
 
-1. `AMBIGUOUS` if at least two competing interpretations remain. Give each alternative its own `WHAT`, `WHY` and `refs`.
-2. `UNRESOLVED` if no result has support. For a report alone, set `WHAT`, `WHY` and `question` to `null`.
-3. `PARTIAL` if the result is known but the reason is missing or a material gap remains.
-4. `RESOLVED` if the result and reason are supported and no material gap remains.
+| Status | Condition |
+| --- | --- |
+| `AMBIGUOUS` | Two or more supported interpretations require different results. |
+| `UNRESOLVED` | Neither a goal nor a requested result has support. |
+| `PARTIAL` | A requested result is known but its goal is unknown, or a known goal lacks a reason or has a material gap. |
+| `RESOLVED` | The goal and reason have support and no material gap remains. |
 
-Leave `alternatives` empty unless the status is `AMBIGUOUS`. Stop after the interpretation.
+For `AMBIGUOUS`, record the difference in `UNCERTAINTY`.
+Give each alternative its own `WHAT`, nullable `WHY` and source list (`refs`).
+Otherwise set `alternatives` to `[]`. Set `question` to the single question from G5 or to `null`.
 
-## Example
+## Example 1 Branch repair
 
-The user says, “Please fix the branch again.”
+> Please fix the branch again.
 
-With this sentence alone, the user requests a repair. The sentence does not identify the failure or the required behavior.
-The word “again” does not supply that evidence.
-Use `UNRESOLVED`. Keep “branch repair” in the description of the gap.
-Ask “What should work after the repair?”
+- Evidence. The words request a repair. “Again” gives no description of the original objective.
+- Link. A repair might help deliver a working solution. No supplied fact identifies the behavior that would make it work.
+- Satisfaction test. A change could pass its checks and still fail to solve the original problem.
+  The request specifies neither a check nor a merge.
+- Decision. Preserve the requested repair. The fundamental goal is unknown. The missing goal determines what counts as a successful repair.
 
-Now suppose the user also supplies this evidence.
+```json
+{
+  "intent": {
+    "WHAT": "The user requests a repair to the branch.",
+    "WHY": null,
+    "UNCERTAINTY": ["The original goal and the behavior the repair must restore are unknown."]
+  },
+  "disambiguation": {
+    "status": "PARTIAL",
+    "evidence": [
+      {"ref": "request", "supports": ["WHAT"], "basis": "explicit"},
+      {"ref": "request", "supports": ["UNCERTAINTY"], "basis": "inference"}
+    ],
+    "alternatives": [],
+    "question": "What should work after the branch repair?"
+  }
+}
+```
 
-> This branch is for keyboard access. Keyboard users cannot leave the address form.
-> They need to finish checkout with the keyboard because they have no mouse.
-> Keep the current layout.
+## Example 2 Cancelled orders
 
-1. Surface activity. Repair the branch. The checks could pass and the change could merge while the user remains on the form.
-2. Intermediate objective. Let keyboard users leave the address form. This inference follows from the reported obstacle.
-   The user could still be unable to confirm payment.
-3. Fundamental goal. Keyboard users can complete checkout with the keyboard. Keep the current layout.
-   The user states this result and the limit directly. No evidence supports a further purpose.
+> The sales report still includes cancelled orders.
 
-The evidence does not make a merge mandatory. The skill can now describe success.
+- Evidence. The user reports that the orders remain in the report.
+  “Still” suggests an expectation but does not specify a reporting rule.
+- Link. The user might need an accurate sales report. Inclusion in the report does not establish inclusion in sales totals.
+- Satisfaction test. Removing the orders would change what appears. The message gives no basis for deciding whether that would make the report accurate.
+- Decision. Neither a correction nor a specific reporting goal has sufficient support.
+  Possible remedies alone do not establish competing goals.
 
-- `WHAT` — Keyboard users can complete checkout after the branch repair. The layout stays the same.
-- `WHY` — These users have no mouse.
-- `UNCERTAINTY` — `[]`. The evidence identifies the goal and the reason.
-- `status` — `RESOLVED`. No question is necessary.
+Use `UNRESOLVED`. Set `WHAT`, `WHY` and `question` to `null`.
+Record in `UNCERTAINTY` that cancelled orders still appear and the intended treatment is unknown.
+The observation is explicit. The possible concern about accuracy remains a hypothesis.
+
+## Example 3 Toy bins
+
+The [supplied message and teacher log](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/tests/repair/hidden.json#L22-L27)
+give the evidence for this example.
+
+> Put a big photo of the matching toy on the front of every bin.
+
+> At cleanup the toddlers keep bringing toys to me to read the words on the bins for them. They can all match objects to pictures.
+
+- Evidence. The message specifies the photo, size, location and coverage. The teacher reports both the difficulty and the children's ability.
+- First link. A matching photo lets a child compare a toy with a picture.
+  Even with every required photo in place, a child could still need help to select a bin.
+- Next link. If a child can match a toy to its bin, the child can select the bin without help to read the label.
+  This meets the need because the child no longer needs the teacher to read the words.
+- Challenge. Decoration alone would not explain both facts in the log.
+  The evidence supports independent bin selection. It gives no further practical purpose.
+
+Use `RESOLVED`. No material uncertainty remains about intent. No question is necessary.
+
+- `WHAT` — Toddlers can identify the correct bin without help to read the label.
+  Each bin must have a large photo of the matching toy on the front.
+- `WHY` — The children currently depend on the teacher to read the bin labels at cleanup.
+- `UNCERTAINTY` — `[]`. The goal describes the desired result. It does not predict that the photos will work.
+
+Cite `request` for the explicit photo requirement and `teacherLog` for the reported obstacle.
+Mark the goal as an inference from both sources.

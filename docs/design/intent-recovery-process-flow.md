@@ -10,73 +10,75 @@ references:
 ---
 # Goal-first intent recovery
 
-Design proposal for review. The [accepted v0.1 skill](../../src/skills/ejj-intent-recovery/SKILL.md) is unchanged.
+Proposal for review. See the [six-step design](intent-recovery-v0.1.md) and the [accepted v0.1 skill](../../src/skills/ejj-intent-recovery/SKILL.md).
 
-What must be true for the user to say that the problem is solved?
-Start with the request. Follow the evidence to that result.
-Use the output fields only after this analysis.
+What change would satisfy the need behind the user's words?
+Investigate that question for every message, including an observation without an explicit request.
 
 ## Proposed flow
 
 ```mermaid
 flowchart TD
-    INPUT["G1 · Read the surface request and relevant supplied evidence"] --> PARTS["Separate symptoms, methods, required results and limits"]
-    PARTS --> REQUEST{"Does the user request a result?"}
-    REQUEST -->|No| REPORT["Keep the observation. Do not ask for a task"]
-    REQUEST -->|Yes| PURPOSE["G2 · Find the need that the action or result would meet"]
-    PURPOSE --> SAT{"G3 · Could the problem remain after completion?"}
-    SAT -->|Yes| MEANS["Identify the method or intermediate objective"]
-    SAT -->|No| GOAL["Keep this result as a possible goal"]
-    MEANS --> LINK{"G4 · Is there a new purpose with evidence?"}
-    SAT -->|Unclear| GAP["Keep the gap open"]
-    GAP --> LINK
-    GOAL --> LINK
-    LINK -->|No new support| CHECK["G5 · Check the evidence, limits and other explanations. Combine equivalent goals"]
-    LINK -->|Explicit or justified inference| ADVANCE["Follow each deeper purpose. Keep its evidence and all requirements"]
-    ADVANCE --> PURPOSE
+    READ["G1 · Read the words and relevant supplied evidence"] --> NEED["G2 · Investigate the problem or desired change"]
+    NEED --> PARTS["Distinguish the statement, requested action, possible need and satisfying result"]
+    PARTS -->|Action or possible result| SAT{"G3 · Would this result meet the need?"}
+    PARTS -->|Neither identified| KEEP
 
-    CHECK --> COUNT{"G6 · How many supported interpretations remain?"}
-    COUNT -->|One| FOUND["Keep the deepest supported practical goal"]
-    COUNT -->|Several| COMPETE["Keep common facts and competing goals"]
-    COUNT -->|None| UNKNOWN["Leave the goal unresolved. Identify the missing evidence"]
-    FOUND --> NEED{"Is clarification necessary to identify success?"}
-    COMPETE --> NEED
-    UNKNOWN --> NEED
-    NEED -->|Yes| QUESTION["Include one focused question"]
-    NEED -->|No| OUTPUT["G7 · Express intent as WHAT, WHY and UNCERTAINTY with evidence and status"]
-    QUESTION --> OUTPUT
-    REPORT --> OUTPUT
+    SAT -->|Yes| GOAL["Keep a possible goal"]
+    SAT -->|No| MEANS["Identify the method or intermediate objective"]
+    SAT -->|Unclear| GAP["Keep the gap open"]
+    GOAL --> LINK{"Does evidence support a new practical purpose and its link?"}
+    MEANS --> LINK
+    GAP --> LINK
+    LINK -->|Explicit or justified inference| NEXT["Follow each distinct purpose. Keep its evidence and all limits"]
+    NEXT --> SAT
+    LINK -->|No new support| KEEP["G4 · Preserve known requests and requirements separately from possible goals and gaps"]
+
+    KEEP --> CHECK["G5 · Check each link against evidence, constraints and competing explanations"]
+    CHECK -->|Unexamined alternative with evidence| SAT
+    CHECK -->|All paths examined| FILTER["Reject unsupported links. Combine equivalent interpretations"]
+    FILTER --> COUNT{"How many interpretations of success remain?"}
+    COUNT -->|One| FOUND["Keep the deepest supported goal"]
+    COUNT -->|Several| MANY["Keep common facts and competing goals"]
+    COUNT -->|None| KNOWN{"Is a requested result known?"}
+    KNOWN -->|Yes| BOUND["Keep the request. Mark the goal unknown"]
+    KNOWN -->|No| OPEN["Keep the evidence. Record the missing intent"]
+    FOUND --> ASK{"Does the intended result need clarification?"}
+    MANY --> ASK
+    BOUND --> ASK
+    OPEN --> ASK
+    ASK -->|Yes| QUESTION["Include one focused question"]
+    ASK -->|No or observation alone| OUT["G6 · Express WHAT, WHY and UNCERTAINTY with evidence, alternatives and status"]
+    QUESTION --> OUT
 
     classDef goal fill:#e3f6ec,stroke:#206844,color:#123d28
-    classDef openGoal fill:#fff2d8,stroke:#966014,color:#542e00
+    classDef partial fill:#fff2d8,stroke:#966014,color:#542e00
     classDef linkStep fill:#e4f0ff,stroke:#29538c,color:#142e50
     class FOUND goal
-    class COMPETE,UNKNOWN openGoal
-    class LINK,ADVANCE linkStep
+    class MANY,BOUND,OPEN partial
+    class LINK,NEXT linkStep
 ```
 
-## How to follow the loop
+## How to read the decisions
 
-- G2 and G3 are internal questions. The skill does not ask the user at each step.
-- At G3, completion of a method can leave the problem unsolved. Keep any mandatory method as a requirement.
-- At G4, check the link between the current result and its proposed purpose.
-  A fact can be certain while the reason for the request remains uncertain.
-  Keep a direct statement separate from a conclusion that the evidence supports.
-  Stop if the next purpose repeats an earlier meaning, lacks support or adds no practical difference.
-- At G5, compare the remaining goals with the user's words, constraints and other supported explanations.
-  Reject unsupported explanations. Combine equivalent descriptions and keep all required results together.
-- At G6, count only interpretations that differ in what would satisfy the user.
-  A missing reason alone does not require a question.
-- At G7, use the [output rules in the design](intent-recovery-v0.1.md#g7-express-the-recovered-intent).
-  Use `AMBIGUOUS` for competing goals and `UNRESOLVED` for no supported goal.
-  For a known goal, use `PARTIAL` if the reason is missing or an important gap remains.
+- G1 and G2. A complaint can indicate a need. Keep a possible explanation separate from a supported conclusion.
+- G3. Apply the satisfaction test at each level. A completed activity can leave the problem unsolved.
+  Follow a link only if a statement or a justified inference supports it.
+  Stop when the link lacks evidence, repeats a meaning or adds no practical difference.
+- G4. A missing purpose does not erase a known request. Keep mandatory methods, deliverables and limits.
+- G5. Return to G3 only for an alternative with new meaning that has evidence and still needs examination.
+  Count different conditions for success. Keep jointly required results together.
+  Do not count intermediate steps or different reasons for the same result as separate goals.
+  Use the observation-only path at the final question decision only if neither a request nor a goal has support.
+  A missing reason alone needs no question.
+- G6. Use the [output rules](intent-recovery-v0.1.md#g6-express-the-result) only after the investigation.
+  Competing goals give `AMBIGUOUS`. Use `UNRESOLVED` if neither a goal nor a requested result has support.
+  A known request with an unknown goal gives `PARTIAL`.
+  A known goal also gives `PARTIAL` if the reason is missing or a material gap remains.
   Otherwise use `RESOLVED`.
 
-## Example for review
+## Traced examples
 
-“Please fix the branch again” identifies the activity.
-Passing checks and merging a change can still leave the user's problem unsolved.
-The request alone does not identify the original problem.
-
-If the user also states that keyboard users must be able to complete checkout, that is the goal.
-The [design example](intent-recovery-v0.1.md#example) shows which evidence supports each link.
+- [Branch repair](intent-recovery-v0.1.md#example-1-branch-repair) preserves the requested activity when the goal is unknown.
+- [Cancelled orders](intent-recovery-v0.1.md#example-2-cancelled-orders) examines a possible need without assuming a reporting rule.
+- [Toy bins](intent-recovery-v0.1.md#example-3-toy-bins) derives an unstated goal from a required method and a reported obstacle.
