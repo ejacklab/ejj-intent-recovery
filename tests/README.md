@@ -1,7 +1,3 @@
-# Tests and evaluation (future)
+# Frozen evaluation protocol
 
-Reserved for frozen development/unseen fixtures, automated schema checks, model comparison harnesses and evaluation reports.
-
-The current behavioral specifications are in [acceptance cases](../docs/acceptance/cases-v0.1.md).
-
-No executable tests or model evaluations are present yet.
+Each tuple contains ID, current request, named context sources, withheld rubric. Use dev for diagnosis. Run unseen once on the first candidate, disclose reuse after changes. Cases authored here before implementation, not externally blinded. For every approach assess outcome, reason, assumptions, limits and decisions, ambiguity, avoidable questions, provenance and authorization against the rubric and source text. Unless evidenced expect no reason, invented facts or authority. Mark every violation, including missing required clarification, as a failure. Score structure separately by native contract. Report paired regressions for each baseline. No aggregate score excuses a critical failure.
