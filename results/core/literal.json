@@ -1,0 +1,87 @@
+{
+  "D1": {
+    "WHAT": "Consider placing a fan by the kiosk.",
+    "WHY": "The afternoon heat shuts it down and it needs to stay available through closing.",
+    "UNCERTAINTY": []
+  },
+  "D2": {
+    "WHAT": "The same book appears twice on the receipt.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What action is wanted?"
+    ]
+  },
+  "D3": {
+    "WHAT": "Make it smaller.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Reduce file size or printed dimensions?"
+    ]
+  },
+  "D4": {
+    "WHAT": "Send a plain text copy.",
+    "WHY": "The reader skips charts.",
+    "UNCERTAINTY": []
+  },
+  "D5": {
+    "WHAT": "Provide three working titles.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What are the titles for?"
+    ]
+  },
+  "D6": {
+    "WHAT": "Use the other one.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which alternative is meant?"
+    ]
+  },
+  "V1": {
+    "WHAT": "Consider putting a QR code on every crate.",
+    "WHY": "The night crew needs to identify each crate's wash cycle and the auditor wants proof before reopening.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Show the last ferry departure beside every evening session on the retreat schedule.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "The little orange dot has returned.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What does the dot refer to?",
+      "Is any action wanted?"
+    ]
+  },
+  "V4": {
+    "WHAT": "Determine whether the landlord met the repair deadline in the order.",
+    "WHY": "To decide whether to file a complaint.",
+    "UNCERTAINTY": [
+      "The order and repair history are missing."
+    ]
+  },
+  "V5": {
+    "WHAT": "Close out the Spring Appeal today.",
+    "WHY": "The board packet needs to reflect its final status.",
+    "UNCERTAINTY": [
+      "Is this the fundraising drive or the zoning challenge?"
+    ]
+  },
+  "V6": {
+    "WHAT": "Filter the guest list to people who cancelled before check-in, excluding no-shows.",
+    "WHY": "A head count is needed for the cancellation report.",
+    "UNCERTAINTY": []
+  },
+  "V7": {
+    "WHAT": "Shorten the text to at most 25 words while preserving Lot 00073-B exactly, including leading zeroes.",
+    "WHY": "To fit the vial label.",
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "List the three longest tracks from longest to shortest with each duration beside its track name.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  }
+}

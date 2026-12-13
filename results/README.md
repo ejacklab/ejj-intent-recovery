@@ -1,3 +1,5 @@
+> Historical PR #1 evidence only. See [revised benchmark](core/README.md) for the current decision.
+
 # Evaluation record
 
 Base 61a557ee54c2e39704a827abcf252f3c5f199a13. Freeze 4701454 precedes both implementations. Each run directory contains progress.jsonl with full tested SHA, timestamps and attempt IDs, plus the parsed case outputs 666.json, ejj.json and candidate.json. Look up each row below by ID in those files and in [dev](../tests/dev.json) or [unseen](../tests/unseen.json). Format and whitespace were normalized. The original design and proposed cases remain historical.

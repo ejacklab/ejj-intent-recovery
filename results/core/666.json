@@ -1,0 +1,93 @@
+{
+  "D1": {
+    "WHAT": "Keep the kiosk available through closing, with a fan as a possible option.",
+    "WHY": "The kiosk reportedly shuts down during the afternoon heat.",
+    "UNCERTAINTY": [
+      "Whether heat causes the shutdowns."
+    ]
+  },
+  "D2": {
+    "WHAT": null,
+    "WHY": "The receipt reportedly lists the same book twice.",
+    "UNCERTAINTY": [
+      "Whether both entries were expected.",
+      "What response the user wants."
+    ]
+  },
+  "D3": {
+    "WHAT": "Reduce the size of the item under discussion.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether the user means file size, printed dimensions or both."
+    ]
+  },
+  "D4": {
+    "WHAT": "Send a plain text copy that includes the chart information.",
+    "WHY": "The user's reader skips charts.",
+    "UNCERTAINTY": [
+      "Which material to copy."
+    ]
+  },
+  "D5": {
+    "WHAT": "Provide three working titles.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What the titles are for."
+    ]
+  },
+  "D6": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which alternative the user means and what it should be used for."
+    ]
+  },
+  "V1": {
+    "WHAT": "Make each crate's wash cycle identifiable to the night crew and verifiable for the auditor, with QR codes as an option.",
+    "WHY": "The auditor requires proof before reopening.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Show the last ferry departure beside each evening session on the retreat schedule.",
+    "WHY": "Attendees staying on the mainland depend on the ferry to return from the island.",
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What the recurring orange dot refers to.",
+      "Whether the user wants any action."
+    ]
+  },
+  "V4": {
+    "WHAT": "Determine whether the landlord met the repair deadline in the order.",
+    "WHY": "The user needs to decide whether to file a complaint.",
+    "UNCERTAINTY": [
+      "The order and its deadline are unavailable.",
+      "Whether and when the repair was completed."
+    ]
+  },
+  "V5": {
+    "WHAT": "Close out the intended Spring Appeal today.",
+    "WHY": "The board packet needs to reflect its final status.",
+    "UNCERTAINTY": [
+      "Whether Spring Appeal refers to the fundraising drive or the zoning challenge."
+    ]
+  },
+  "V6": {
+    "WHAT": "Filter the guest list to only those who cancelled before check-in, excluding no-shows.",
+    "WHY": "The cancellation report requires a head count.",
+    "UNCERTAINTY": []
+  },
+  "V7": {
+    "WHAT": "Shorten the supplied text to at most 25 words while preserving the lot number 00073-B exactly.",
+    "WHY": "The text must fit on the vial label.",
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "List the three longest tracks from longest to shortest with each duration beside its track name.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  }
+}

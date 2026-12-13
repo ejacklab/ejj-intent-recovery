@@ -1,5 +1,6 @@
 # EJJ Intent Recovery v0.1
 
+**Experimental, NOT ACCEPTED.** The revised benchmark missed the uncertainty gate. See [blind results](results/core/README.md).
 An opt-in AI skill for identifying a satisfying outcome, its evidenced practical reason and material uncertainties. It distinguishes candidate meanings from authority to act. No runtime dependencies for the skill itself. Existing EJJ governance and plugin installation remain separate.
 
 ## Install and invoke
