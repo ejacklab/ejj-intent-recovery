@@ -1,3 +1,3 @@
 # Intent recovery checks
 
-The current [protocol](../docs/acceptance/cases-v0.1.md) uses core/dev.json and core/hidden.json with digests in core/frozen.sha256. Run from the root as documented in README.md. Review the semantic explanations independently from contract results. The original dev.json and unseen.json and archived outputs remain historical regression fixtures only. The retired procedure is excluded from current evaluation.
+The [protocol](../docs/acceptance/cases-v0.1.md) applies to both repair rounds. Each uses tests/repair/regression.json and the hidden.json sealed for that round, with its own frozen.sha256. Both report semantic verdicts separately from structural validity. The latest runner targets confirmation. Earlier dev, unseen and core files remain historical regression evidence. See the root README for commands.

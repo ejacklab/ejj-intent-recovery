@@ -1,6 +1,6 @@
 # Revised v0.1 — NOT ACCEPTED
 
-The [frozen gate](../../docs/acceptance/cases-v0.1.md) requires 7/8 uncertainty judgments. The candidate earned 6. No retuning or repeat. Earlier results are historical only.
+The [frozen gate](../../docs/history/core-protocol.md) requires 7/8 uncertainty judgments. The candidate earned 6. No retuning or repeat. Earlier results are historical only.
 
 ## Independent assessment
 
