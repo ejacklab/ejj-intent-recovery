@@ -20,3 +20,9 @@ Recover the result that would satisfy the speaker and the supported practical re
 Request → observed signals → provisional outcome and reason → counterfactual satisfaction and entailment checks → direct answer or evidence-verified alternatives → consolidation → uncertainty and optional clarification → JSON. Use AI judgment throughout. The deterministic boundary checks shape and source membership only.
 
 Input is request plus optional named context and evidence. Output retains the PR #1 envelope. intent has exactly WHAT and WHY (strings or null) and UNCERTAINTY (string array). disambiguation contains status, evidence (ref, supports array of field names, basis explicit or inference), alternatives (WHAT, nullable WHY, refs) and nullable question. Use RESOLVED for fully supported results, PARTIAL for known outcomes with missing reason or gaps, AMBIGUOUS for multiple distinct supported readings, UNRESOLVED for no supported outcome. Absence of a reason alone never demands a question.
+
+### Calibration of CR03, CR04 and CR08
+
+Separate confidence in the words from confidence in the reason. When a near practical purpose is supported but materially uncertain, signal that distinction in the semantic answer. Ordinary strong inferences need only accurate attribution. If evidence cannot distinguish motives, abstain.
+
+A report without a request establishes no intended intervention. Record the observation and absent outcome without asking. When a request does exist, ask only if its meaning depends on the answer. Missing materials for fulfilling a clear request belong outside intent recovery.
