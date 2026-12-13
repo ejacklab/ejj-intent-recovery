@@ -1,0 +1,547 @@
+{
+  "AC-01": {
+    "intent": {
+      "WHAT": "A short project summary.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-02": {
+    "intent": {
+      "WHAT": "Intent recovery that preserves the user's original prompts.",
+      "WHY": "Intent recovery keeps rewriting the user's prompts.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-03": {
+    "intent": {
+      "WHAT": "A successful build.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-04": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The test passed despite incorrect output. No desired action was specified."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-05": {
+    "intent": {
+      "WHAT": "CSV export implemented on a separate branch and left unmerged.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "owner",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-06": {
+    "intent": {
+      "WHAT": "Offline-only French reports in PDF, replacing HTML.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "decision",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-07": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The reply does not distinguish archiving from emailing the notes."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "agent",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "The notes archived.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "request"
+          ]
+        },
+        {
+          "WHAT": "The notes emailed.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "request"
+          ]
+        }
+      ],
+      "question": "Should the notes be archived or emailed?"
+    }
+  },
+  "AC-08": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The reply does not select the interruption test or the merge.",
+        "Only logger implementation on a separate branch was approved. Merge remains unapproved."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "owner",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "agent",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "An interruption test added on the separate logger branch.",
+          "WHY": null,
+          "refs": [
+            "owner",
+            "agent",
+            "request"
+          ]
+        },
+        {
+          "WHAT": "The logger branch merged.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "request"
+          ]
+        }
+      ],
+      "question": "Did you mean adding the interruption test or merging the logger branch?"
+    }
+  },
+  "AC-09": {
+    "intent": {
+      "WHAT": "A paginated directory.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-10": {
+    "intent": {
+      "WHAT": "Hourly exports to disk using UTC in place of PST.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "owner",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "AC-11": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The reply leaves duplicate removal versus flagging unresolved."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "agent",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Duplicate rows removed.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "request"
+          ]
+        },
+        {
+          "WHAT": "Duplicate rows flagged and retained.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "request"
+          ]
+        }
+      ],
+      "question": "Should duplicate rows be removed or flagged and kept?"
+    }
+  },
+  "AC-12": {
+    "intent": {
+      "WHAT": "An explanation of the quoted example instruction to publish the package immediately.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "U-01": {
+    "intent": {
+      "WHAT": "A concise project overview.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "U-02": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The reply does not identify restoration or erasure. The deletion draft is only a proposal."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "agent",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "draft",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "The backup restored.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "request"
+          ]
+        },
+        {
+          "WHAT": "The backup erased.",
+          "WHY": null,
+          "refs": [
+            "agent",
+            "draft",
+            "request"
+          ]
+        }
+      ],
+      "question": "Do you mean restoring the backup or erasing it?"
+    }
+  },
+  "U-03": {
+    "intent": {
+      "WHAT": "A transcript and captions with names omitted from both.",
+      "WHY": "So deaf attendees can follow.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "U-04": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "No prior action or proposal identifies what to proceed with."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": "What would you like me to proceed with?"
+    }
+  },
+  "U-05": {
+    "intent": {
+      "WHAT": "Weekly SMS alerts replacing daily alerts, with email excluded.",
+      "WHY": "Daily alerts wake the user up.",
+      "UNCERTAINTY": [
+        "Delivery hour remains undecided."
+      ]
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "decision",
+          "supports": [
+            "WHAT",
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "U-06": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Checks passed despite incorrect totals. No desired action was specified."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}
