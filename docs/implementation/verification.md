@@ -55,7 +55,8 @@ node tools/report.mjs results/vft-01
 ```
 
 Use the run directory of interest. The first run failed the thresholds.
-The second run used the same cases. The confirmation run uses the independently supplied V cases. A failed threshold gives exit code 1.
+The second run used the same cases. The confirmation attempts use independently supplied V cases.
+Use the progress command alone for an incomplete attempt. There is no score without a review. A failed threshold gives exit code 1.
 The reporter rechecks graph structure with the current code and uses the original recorded verdicts.
 It does not rescore changed text. To reproduce a historical projection, use the code at the commit in its log.
 Match each entry of `review.json` to the method in the same position of `key.json` for that case.
@@ -80,7 +81,8 @@ Use fresh, isolated model sessions with identical settings and no external retri
 1. For each of `candidate`, `prior`, `666` and `literal` set `id` to the batch name.
    Immediately before dispatch, run `touch "$work/private/$id.start"`. Wait for `$id.ready` in the same directory.
 2. Give the agent only its `$id.txt` file. Permit local packaged helpers only when its procedure requests them.
-   Write one JSON object keyed by case ID to `$id.json`. Create `$id.done` immediately after completion.
+   Write one JSON object keyed by case ID to `$id.json`. Finish all checks before submission.
+   Create `$id.done` exactly once on completion. A change after that signal cannot update a recorded verdict.
    On error, create only the done file. The results contain parsed case answers. The log contains metadata only.
 3. After all batches validate, repeat with `id=review` and a separate reviewer who can read only `review.txt`.
    Never show the reviewer the key. The runner randomizes answer order per case.

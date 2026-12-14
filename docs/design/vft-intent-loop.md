@@ -16,7 +16,7 @@ The graph connects means to ends and identifies what each end includes.
 Trees and forests show paths through the same graph.
 
 See the [structure comparison](vft-structure-comparison.md) and [worked cases](vft-case-traces.md).
-This branch contains the proposal only. The optional output mapping below refers to the earlier release.
+The [candidate skill](../../src/skills/ejj-intent-recovery/SKILL.md) implements this loop. The optional output mapping refers to the earlier release.
 
 ## Start with the evidence
 

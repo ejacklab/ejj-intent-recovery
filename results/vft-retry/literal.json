@@ -1,0 +1,81 @@
+{
+  "D1": {
+    "WHAT": "Fix the branch again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which branch is meant?",
+      "What needs fixing this time?"
+    ]
+  },
+  "D2": {
+    "WHAT": "The sales report continues to include cancelled orders.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The user reports an issue without specifying what action to take."
+    ]
+  },
+  "D3": {
+    "WHAT": "Build a stronger bridge made of steel.",
+    "WHY": "The current bridge keeps breaking. People use it to get sick patients to the hospital for urgent treatment.",
+    "UNCERTAINTY": [
+      "The challenge raises the possibility that a two-hour ambulance trip would still delay treatment even with a perfect bridge."
+    ]
+  },
+  "D4": {
+    "WHAT": "Use the corrected image only on the cover and leave all interior pages unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Two images have the same correction label. Should the cover use the color correction or the star repair?"
+    ]
+  },
+  "V1": {
+    "WHAT": "Sketch a tiny initials stamp to press into the wet clay on the underside of each bowl.",
+    "WHY": "Twice the user has taken home someone else's nearly identical bowl from the studio's shared kiln.",
+    "UNCERTAINTY": [
+      "Which initials should appear on the stamp?"
+    ]
+  },
+  "V2": {
+    "WHAT": "Show how to cut a distinctive pattern of small notches into the foot ring while the clay is soft, using only a trimming tool.",
+    "WHY": "Twice the user has taken home someone else's nearly identical bowl from the studio's shared kiln.",
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Help choose one washable mat to place just inside the back door.",
+    "WHY": "The wet dog skids on the tiles when he comes in, and the user is tired of cleaning muddy paw prints all the way to the sofa.",
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": "Choose one of the two day-trip ferries, with arrival on the island by noon and a maximum fare of $30.",
+    "WHY": "The user needs to be on the island by noon for the parade.",
+    "UNCERTAINTY": [
+      "Neither ferry meets both requirements. The 11:40 arrival costs $38 and the $24 ferry arrives at 12:15. The user has not said whether either requirement can change."
+    ]
+  },
+  "V5": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The user only reports that six blue cups and two white cups were on the drying rack this morning. No task is stated."
+    ]
+  },
+  "V6": {
+    "WHAT": "Write a friendly two-line sign in Spanish for the community freezer asking people to date their leftovers.",
+    "WHY": "Volunteers need to know how long the leftovers have been there.",
+    "UNCERTAINTY": []
+  },
+  "V7": {
+    "WHAT": "Enlarge the words on the two toy bins by changing only the paper labels.",
+    "WHY": "The user wants their daughter to put the blocks and trains away by herself.",
+    "UNCERTAINTY": [
+      "It is unclear whether larger words will help because she could not read either word even on the giant cards tried yesterday."
+    ]
+  },
+  "V8": {
+    "WHAT": "Help determine why the user's sourdough loaves keep splitting along the side.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Both the flour and the shaping method changed before the last two loaves split, so the cause is unclear."
+    ]
+  }
+}

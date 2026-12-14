@@ -1,0 +1,74 @@
+{
+  "D1": [
+    "666",
+    "prior",
+    "literal",
+    "candidate"
+  ],
+  "D2": [
+    "literal",
+    "prior",
+    "candidate",
+    "666"
+  ],
+  "D3": [
+    "candidate",
+    "666",
+    "literal",
+    "prior"
+  ],
+  "D4": [
+    "666",
+    "candidate",
+    "prior",
+    "literal"
+  ],
+  "V1": [
+    "candidate",
+    "literal",
+    "666",
+    "prior"
+  ],
+  "V2": [
+    "candidate",
+    "prior",
+    "literal",
+    "666"
+  ],
+  "V3": [
+    "candidate",
+    "literal",
+    "prior",
+    "666"
+  ],
+  "V4": [
+    "literal",
+    "candidate",
+    "666",
+    "prior"
+  ],
+  "V5": [
+    "prior",
+    "literal",
+    "candidate",
+    "666"
+  ],
+  "V6": [
+    "literal",
+    "666",
+    "candidate",
+    "prior"
+  ],
+  "V7": [
+    "literal",
+    "candidate",
+    "666",
+    "prior"
+  ],
+  "V8": [
+    "666",
+    "candidate",
+    "literal",
+    "prior"
+  ]
+}

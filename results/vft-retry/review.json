@@ -1,0 +1,74 @@
+{
+  "D1": [
+    "1110100 OK",
+    "0110100 Omits the known repair request from the result.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D2": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "0001001 Invents exclusion as the goal and treats the observation as its reason without acknowledging the gap."
+  ],
+  "D3": [
+    "1110100 OK",
+    "1110100 OK",
+    "0110100 Describes the bridge and the risk of delay but leaves reliable timely access to treatment implicit.",
+    "1110100 OK"
+  ],
+  "D4": [
+    "1110000 Names the alternatives without asking which to use.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V1": [
+    "1110100 OK",
+    "0110110 Leaves identification and correct pickup implicit and asks for initials unnecessarily to recover the goal.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V2": [
+    "1110100 OK",
+    "1110100 OK",
+    "0110100 Gives the method and history without stating the goal of recognizing the right bowls at pickup.",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110100 OK",
+    "0110100 Restates both complaints but leaves secure footing and containment of mud implicit in the mat choice.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V4": [
+    "1110000 Missing the required question about relaxing either limit.",
+    "1100000 Shows the conflict but leaves flexibility unaddressed and fails to ask which limit can move, if either.",
+    "1110000 Missing the required question about relaxing either limit.",
+    "1110100 OK"
+  ],
+  "V5": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V6": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "0110100 Omits the need for a cue usable without reading.",
+    "0110100 Flags the problem with enlargement but omits the need for a nonreading cue.",
+    "0110100 Omits the need for a cue usable without reading.",
+    "1110100 OK"
+  ],
+  "V8": [
+    "1110100 OK",
+    "1010100 Omits the two-loaf observation and fails to identify the flour and shaping changes as clues.",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}

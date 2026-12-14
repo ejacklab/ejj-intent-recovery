@@ -196,3 +196,21 @@ test('original observation remains in summaries without a proposed outcome',()=>
   const g=plan([node('clock','observation'),node('missing','gap')])
   assert.deepEqual(recover(input,g).summary.intent.UNCERTAINTY,['clock','missing'])
 })
+
+test('conflicting requirements preserve both constraints and require a priority question',()=>{
+  const g=plan([node('pick','request'),node('deadline','limit'),node('cost','limit'),
+    node('conflict','conflict'),node('flexibility','gap')])
+  assert.throws(()=>recover(input,g),/priority question/)
+  g.question='Which limit can change, if either?'
+  const s=recover(input,g).summary
+  assert.equal(s.disambiguation.status,'PARTIAL')
+  assert.match(s.intent.WHAT,/deadline cost/)
+  assert.deepEqual(s.intent.UNCERTAINTY,['conflict','flexibility'])
+})
+test('relevant clues stay visible without assigning a cause',()=>{
+  const g=plan([node('explain','request','goal'),node('changeA','clue'),node('changeB','clue')])
+  const s=recover(input,g).summary
+  assert.equal(s.intent.WHY,null)
+  assert.equal(s.intent.WHAT,'explain changeA changeB')
+  assert.equal(s.disambiguation.question,null)
+})

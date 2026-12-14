@@ -1,5 +1,7 @@
 # v0.1 evaluation results
 
+See the separate [graph candidate report](vft.md) for the new implementation.
+
 The [confirmation report](confirmation/README.md) records the acceptance decision for the released skill.
 The [VFT study](../docs/design/vft-structure-comparison.md) evaluates graph structures separately.
 

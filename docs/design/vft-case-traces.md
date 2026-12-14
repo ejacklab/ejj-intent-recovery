@@ -189,7 +189,7 @@ The run covered 15 cases and 27 cumulative stages.
 A stage includes the previous evidence in that case, with any explicit corrections.
 An annotation gives the source, its relation and the basis for an inference.
 The program checked references and followed the annotated relations.
-This replay measured structural preservation. The proposal still needs a semantic evaluation on user messages.
+This replay measured structural preservation. The [model study](../../results/vft.md) evaluates the candidate separately.
 
 | Cases | Stages | Structure of the final means network |
 | --- | ---: | --- |
