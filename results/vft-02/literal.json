@@ -1,0 +1,82 @@
+{
+  "D1": {
+    "WHAT": "Fix the branch again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which branch is meant?",
+      "What needs fixing?"
+    ]
+  },
+  "D2": {
+    "WHAT": "The sales report continues to include cancelled orders.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What action, if any, is requested?"
+    ]
+  },
+  "D3": {
+    "WHAT": "Build a stronger bridge made of steel.",
+    "WHY": "The bridge keeps breaking, and people use it to take sick patients to the hospital for urgent treatment.",
+    "UNCERTAINTY": [
+      "How much stronger should the bridge be?",
+      "Would ambulance travel time still delay urgent treatment?"
+    ]
+  },
+  "D4": {
+    "WHAT": "Use the corrected image only on the cover and leave all inside pages unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Should the cover use the color correction or the version with the stars repaired?"
+    ]
+  },
+  "V1": {
+    "WHAT": "Keep each old station name below the new name on every platform sign.",
+    "WHY": "Passengers whose older printed tickets show the old names keep getting off at the wrong stop.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Give me the scan.",
+    "WHY": "I want it as a keepsake and also need to read the faded recipe without handling the fragile page. Both purposes matter.",
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Keep the numbered tabs.",
+    "WHY": "The tabs are for finding a passage during live readings. The index project was cancelled.",
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": "Proceed with the indicated option.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Does the user mean to keep the draft private or publish it for the group?"
+    ]
+  },
+  "V5": {
+    "WHAT": "The lobby clock is running slow again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What action, if any, is requested?"
+    ]
+  },
+  "V6": {
+    "WHAT": "Show the last bus time in local time beside each evening class.",
+    "WHY": "The last bus is the only public transport home, and several attendees use it.",
+    "UNCERTAINTY": [
+      "Which bus route and stop should be used for each class?"
+    ]
+  },
+  "V7": {
+    "WHAT": "Determine whether the missing shipment was eligible for a refund under the attached terms.",
+    "WHY": "I need to decide whether to contest the charge.",
+    "UNCERTAINTY": [
+      "The attachment is missing, so the applicable refund terms and eligibility are unknown."
+    ]
+  },
+  "V8": {
+    "WHAT": "Add a bell to the counter.",
+    "WHY": "I need prompt help when the desk is unattended. Even a loud bell is useless if nobody responds.",
+    "UNCERTAINTY": [
+      "Will anyone respond promptly when the bell rings?"
+    ]
+  }
+}

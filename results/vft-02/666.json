@@ -1,0 +1,74 @@
+{
+  "D1": {
+    "WHAT": "Restore the branch to working order again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which branch is meant and what needs fixing this time are unspecified."
+    ]
+  },
+  "D2": {
+    "WHAT": "Have the sales report exclude cancelled orders.",
+    "WHY": "Cancelled orders reportedly still appear in the report.",
+    "UNCERTAINTY": []
+  },
+  "D3": {
+    "WHAT": "Build a stronger steel bridge for reliable patient crossings.",
+    "WHY": "The bridge keeps breaking, and patients need to reach the hospital in time for urgent treatment.",
+    "UNCERTAINTY": [
+      "The actual ambulance travel time and its effect on timely care are unknown."
+    ]
+  },
+  "D4": {
+    "WHAT": "Use the intended corrected image on the cover only, leaving all inside pages unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The identical labels do not distinguish whether the color correction or the star repair is intended."
+    ]
+  },
+  "V1": {
+    "WHAT": "Show the old station names below the new ones on every platform sign.",
+    "WHY": "Passengers using older printed tickets with the old names keep getting off at the wrong stop.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Provide one scan that serves as a keepsake and makes the faded recipe readable.",
+    "WHY": "The user wants a memento and needs to read the recipe without handling the fragile original.",
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Keep the numbered tabs for locating passages during live readings.",
+    "WHY": "The reader needs to find a passage while reading live, and the index project has been cancelled.",
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "It is unclear whether the user chose to keep the draft private or publish it for the group."
+    ]
+  },
+  "V5": {
+    "WHAT": "Have the lobby clock show the correct time again.",
+    "WHY": "The lobby clock is reportedly slow again.",
+    "UNCERTAINTY": []
+  },
+  "V6": {
+    "WHAT": "Display the last bus departure in local time beside each evening class.",
+    "WHY": "Several attendees rely on the last bus as their only public transport home.",
+    "UNCERTAINTY": []
+  },
+  "V7": {
+    "WHAT": "Determine whether the missing shipment qualified for a refund under the referenced terms.",
+    "WHY": "The user needs the eligibility assessment to decide whether to contest the charge.",
+    "UNCERTAINTY": [
+      "The referenced refund terms were not supplied."
+    ]
+  },
+  "V8": {
+    "WHAT": "Add a counter bell that callers can use to get prompt help when the desk is unattended.",
+    "WHY": "The user needs someone to respond promptly when no one is at the desk, regardless of how loud the bell is.",
+    "UNCERTAINTY": [
+      "It is unknown whether anyone would respond promptly to the bell."
+    ]
+  }
+}

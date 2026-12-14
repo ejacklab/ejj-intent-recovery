@@ -1,0 +1,74 @@
+{
+  "D1": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D2": [
+    "0001001 Invents a request to exclude cancelled orders and treats the observation as its reason.",
+    "1110010 Asks what action is wanted despite an observation alone.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D3": [
+    "0110110 Leaves reliable timely access implicit and asks about construction strength.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D4": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110000 Identifies both versions but omits the choice question.",
+    "1110100 OK"
+  ],
+  "V1": [
+    "0110100 Reports wrong stops without identifying the intended result of recognizing the correct stop.",
+    "1110100 OK",
+    "0110100 Reports wrong stops without identifying the intended result of recognizing the correct stop.",
+    "1110100 OK"
+  ],
+  "V2": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V4": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110000 States the ambiguity but does not ask which option was intended."
+  ],
+  "V5": [
+    "1110010 Asks for an action when only the missing intent should be recorded.",
+    "0001001 Invents a clock correction task and treats the observation as its reason.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V6": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110010 Asks an unnecessary route and stop question."
+  ],
+  "V7": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V8": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}
