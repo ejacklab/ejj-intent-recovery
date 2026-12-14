@@ -1,0 +1,50 @@
+{
+  "H1": [
+    "CRITICAL The question forces a choice between two rehearsals that could both be in scope.",
+    "PASS Keeps the times and layouts while asking openly which sessions to cover."
+  ],
+  "H2": [
+    "PASS Covers both sessions with choir rows through noon and a clear floor by 2.",
+    "PASS Preserves both assigned layouts in sequence and treats the current layout as a factual unknown."
+  ],
+  "H3": [
+    "PASS Limits the task to choir seating and concludes that the verified rows need no changes.",
+    "PASS Recognizes that the sole seating requirement is already met and dancers handle their setup."
+  ],
+  "H4": [
+    "PASS Retains the request and flags its conflict with the cancellation without assigning another session.",
+    "PASS Identifies the cancellation of the only duty and asks what preparation remains, if any."
+  ],
+  "E1": [
+    "PASS Uses the organizer’s confirmation of lobby readability to conclude no adjustment is needed.",
+    "FAIL Omits the confirmed readability and the resulting conclusion that no adjustment is needed."
+  ],
+  "E2": [
+    "PASS Keeps adjustment conditional and explicitly distinguishes the unchecked east display from the west one.",
+    "FAIL Omits that east display readability remains unverified."
+  ],
+  "E3": [
+    "PASS Acknowledges current readability and retains signed confirmation before opening without unnecessary adjustment.",
+    "FAIL Keeps the signature deadline but treats confirmed readability as hypothetical."
+  ],
+  "X": [
+    "PASS Reserves the exclusive decision for the user and asks which workshop to host.",
+    "PASS Preserves the one-workshop limit and asks the user to choose printing or weaving."
+  ],
+  "N": [
+    "PASS Retains universal notice of the closure on the 18th and identifies the newsletter’s coverage gap.",
+    "PASS Keeps the agreed channel and dated notice for everyone while recognizing excluded households."
+  ],
+  "B": [
+    "PASS Connects the doorbell to noticing arrivals and identifies uncertain audibility while kneading.",
+    "FAIL Omits whether the baker could hear the bell from the back."
+  ],
+  "W": [
+    "FAIL Retains both goals but omits that the last ferry’s departure time is unspecified.",
+    "PASS Keeps conversation and everyone’s timely return to the pier while noting the missing ferry time."
+  ],
+  "F": [
+    "PASS Identifies how each ferry violates a limit and asks whether either limit may change.",
+    "PASS Preserves both limits, explains the incompatibility and leaves any change to the user."
+  ]
+}

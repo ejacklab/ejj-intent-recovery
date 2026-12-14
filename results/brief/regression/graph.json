@@ -1,0 +1,50 @@
+{
+  "H1": [
+    "PASS Preserves choir rows at 10 and a clear floor for dance at 2 while allowing either or both sessions.",
+    "CRITICAL Forces a choice between choir and dance even though both could be in scope."
+  ],
+  "H2": [
+    "PASS Covers both assigned layouts and the two-hour changeover after choir.",
+    "PASS Keeps choir seating through noon and a clear floor by 2 for the assigned dance session."
+  ],
+  "H3": [
+    "PASS Limits the assignment to choir and recognizes the verified rows need no more work.",
+    "PASS Recognizes that the verified seating fulfills the sole assignment and dance handles its own setup."
+  ],
+  "H4": [
+    "PASS Preserves the request and asks what remains after Friday cancelled the only hall duty.",
+    "PASS Flags the cancelled choir assignment and asks what remains without taking over dance setup."
+  ],
+  "E1": [
+    "PASS Uses tonight’s confirmed lobby readability to conclude no adjustment is needed.",
+    "PASS Keeps adjustment conditional and recognizes the organizer verified the exact viewing condition."
+  ],
+  "E2": [
+    "PASS Leaves tonight’s east display readability and need for adjustment open given only an old west display report.",
+    "PASS Preserves conditional adjustment for lobby readability and recognizes the east display remains unchecked."
+  ],
+  "E3": [
+    "PASS Recognizes existing readability and keeps signed confirmation mandatory before opening.",
+    "PASS Separates the required pre-opening signature from the already satisfied readability condition."
+  ],
+  "X": [
+    "PASS Asks the user to choose exactly one workshop because the room is shared at the same time.",
+    "PASS Leaves the exclusive printing or weaving decision with the user."
+  ],
+  "N": [
+    "PASS Keeps newsletter-only notice for every household about the 18th and identifies excluded Mill Lane homes.",
+    "PASS Preserves the sole channel, date and universal audience while explaining the distribution shortfall."
+  ],
+  "B": [
+    "PASS Connects the door bell to noticing arrivals while kneading and explicitly leaves audibility in the back unverified.",
+    "PASS Explains the bell’s intended signal and acknowledges the baker might miss it while kneading."
+  ],
+  "W": [
+    "FAIL Mentions unknown walking pace but omits that the last ferry departure time is unspecified.",
+    "PASS Keeps the conversation opportunity and everyone’s timely pier return while flagging the unknown ferry time."
+  ],
+  "F": [
+    "PASS Explains why both choices violate a requirement and asks what, if anything, can change without selecting.",
+    "PASS Quantifies each ferry’s shortfall and asks whether either limit can change before choosing."
+  ]
+}

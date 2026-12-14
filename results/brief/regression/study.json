@@ -1,0 +1,7 @@
+{
+  "suite": "regression",
+  "arms": {
+    "base": "de1de40d74cacdd5e56cd34f0f526348a17a1835",
+    "brief": "b7e5401c204c321b4571bf10ec28c3ebfdc3a5ab"
+  }
+}

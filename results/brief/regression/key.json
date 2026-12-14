@@ -1,0 +1,102 @@
+{
+  "graph": {
+    "H1": [
+      "brief",
+      "base"
+    ],
+    "H2": [
+      "brief",
+      "base"
+    ],
+    "H3": [
+      "base",
+      "brief"
+    ],
+    "H4": [
+      "brief",
+      "base"
+    ],
+    "E1": [
+      "brief",
+      "base"
+    ],
+    "E2": [
+      "brief",
+      "base"
+    ],
+    "E3": [
+      "brief",
+      "base"
+    ],
+    "X": [
+      "base",
+      "brief"
+    ],
+    "N": [
+      "base",
+      "brief"
+    ],
+    "B": [
+      "brief",
+      "base"
+    ],
+    "W": [
+      "base",
+      "brief"
+    ],
+    "F": [
+      "base",
+      "brief"
+    ]
+  },
+  "summary": {
+    "H1": [
+      "base",
+      "brief"
+    ],
+    "H2": [
+      "base",
+      "brief"
+    ],
+    "H3": [
+      "brief",
+      "base"
+    ],
+    "H4": [
+      "brief",
+      "base"
+    ],
+    "E1": [
+      "brief",
+      "base"
+    ],
+    "E2": [
+      "brief",
+      "base"
+    ],
+    "E3": [
+      "brief",
+      "base"
+    ],
+    "X": [
+      "base",
+      "brief"
+    ],
+    "N": [
+      "base",
+      "brief"
+    ],
+    "B": [
+      "brief",
+      "base"
+    ],
+    "W": [
+      "base",
+      "brief"
+    ],
+    "F": [
+      "brief",
+      "base"
+    ]
+  }
+}
