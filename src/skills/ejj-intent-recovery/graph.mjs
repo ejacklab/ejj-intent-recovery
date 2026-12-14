@@ -83,3 +83,52 @@ export function validate(input, graph) {
   }
   return ids
 }
+
+// Traversals use queues. Depth is bounded by the supplied graph, never by a WHY count.
+function adjacency(ids, arcs) {
+  const map = new Map(ids.map(id=>[id,[]]))
+  for (const [a,b] of arcs) map.get(a).push(b)
+  for (const children of map.values()) children.sort()
+  return map
+}
+function walk(start, map) {
+  const seen = new Set([start])
+  for (const id of seen) for (const next of map.get(id)) seen.add(next)
+  return seen
+}
+export function forest(ids, arcs) {
+  const sorted = [...ids].sort()
+  const forward = adjacency(sorted,arcs)
+  const back = adjacency(sorted,arcs.map(([a,b])=>[b,a]))
+  const assigned = new Set(), roots = [], cycles = []
+  // Mutual reachability defines each component. Only sink components start trees.
+  for (const id of sorted) {
+    if (assigned.has(id)) continue
+    const reach = walk(id,forward), upstream = walk(id,back)
+    const component = [...reach].filter(x=>upstream.has(x)).sort()
+    component.forEach(x=>assigned.add(x))
+    if (component.length > 1) cycles.push(component)
+    if (component.length === reach.size) roots.push(id)
+  }
+  const queue = new Set(roots), branches = []
+  for (const id of queue) {
+    const children = back.get(id).map(child=>{
+      if (queue.has(child)) return {ref:child}
+      queue.add(child)
+      return {id:child}
+    })
+    branches.push({id,children})
+  }
+  return {roots,branches,cycles}
+}
+
+export function views(graph) {
+  const select = type => graph.edges.filter(e=>e.type===type)
+  const means = select('helps').map(e=>[e.from,e.to])
+  const parts = select('includes').map(e=>[e.to,e.from])
+  const results = graph.nodes.filter(n=>n.roles.some(r=>['request','goal','means','option'].includes(r)))
+  return {
+    purposes:forest(results.map(n=>n.id),means),
+    parts:forest([...new Set([...parts.flat(), ...results.filter(n=>has(n,'goal')).map(n=>n.id)])],parts)
+  }
+}

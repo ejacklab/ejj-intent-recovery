@@ -19,3 +19,28 @@ test('raw evidence remains available and only supplied references count',()=>{
   assert.throws(()=>validate(input,plan([claim],[edge('fix','x')])))
   assert.throws(()=>validate(input,plan([claim,node('x','goal')],[{...edge('fix','x'),basis:'inference'}])))
 })
+
+import {forest,views} from '../src/skills/ejj-intent-recovery/graph.mjs'
+
+test('all 4096 directed four-node shapes round trip, independent of order',()=>{
+  const ids=['a','b','c','d']
+  const pairs=ids.flatMap(a=>ids.filter(b=>a!==b).map(b=>[a,b]))
+  let cyclic=0
+  for(let m=0;m<4096;m++){
+    const arcs=pairs.filter((_,i)=>m&(1<<i))
+    const f=forest(ids,arcs)
+    if(f.cycles.length) cyclic++
+    assert.deepEqual(f,forest(ids.toReversed(),arcs.toReversed()))
+    assert.deepEqual(f.branches.map(b=>b.id).sort(),ids)
+    const decoded=f.branches.flatMap(b=>b.children.map(c=>[c.id??c.ref,b.id]))
+    assert.deepEqual(decoded.sort(),arcs)
+  }
+  assert.equal(cyclic,3553)
+})
+test('shared part remains one identity in its own hierarchy',()=>{
+  const g=plan([node('a','goal'),node('b','goal'),node('c','part')],[edge('a','c','includes'),edge('b','c','includes')])
+  validate(input,g)
+  const v=views(g)
+  assert.equal(v.purposes.branches.length,2)
+  assert.deepEqual(v.parts.branches[1].children,[{ref:'c'}])
+})
