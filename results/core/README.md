@@ -35,9 +35,8 @@ See literal.json, 666.json, prior.json and candidate.json for structured outcome
 ```sh
 sha256sum -c tests/core/frozen.sha256
 node tools/progress.mjs results/core/progress.jsonl
-node tools/score.mjs results/core
 ```
 
 The original run used the [core runner](https://github.com/ejacklab/ejj-intent-recovery/blob/7437d74ea85ede89458dfe7c5ec7d0e353085a4e/tools/evaluate.mjs).
 All five attempts completed with valid outputs. All 22 deterministic checks passed.
-The current acceptance command expects the later twelve-case format.
+See the [score replay instructions](../../tests/README.md#replay-the-earlier-scores) for the archived tools.

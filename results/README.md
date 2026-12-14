@@ -10,7 +10,7 @@ The [VFT study](../docs/design/vft-structure-comparison.md) evaluates graph stru
 | [Core](core/README.md) | `7437d74` | Failed. Six of eight uncertainty judgments passed. Seven were required. |
 | [Initial comparison](#initial-comparison) | `e529214`, `96d6258` | Earlier three-method comparison. The results below use that run's criteria. |
 
-See the [evaluation guide](../tests/README.md) to check the stored outputs.
+See the [verification guide](../tests/README.md) to check the stored outputs.
 The same case ID can refer to different inputs in different rounds.
 
 ## Initial comparison

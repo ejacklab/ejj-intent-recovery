@@ -16,7 +16,7 @@ The graph connects means to ends and identifies what each end includes.
 Trees and forests show paths through the same graph.
 
 See the [structure comparison](vft-structure-comparison.md) and [worked cases](vft-case-traces.md).
-The [accepted v0.1 skill](../../src/skills/ejj-intent-recovery/SKILL.md) is unchanged.
+This branch contains the proposal only. The optional output mapping below refers to the earlier release.
 
 ## Start with the evidence
 
@@ -178,7 +178,7 @@ Keep each source with the claim it supports. Distinguish explicit evidence from 
 | WHY | The supported reason, obstacle or purpose. Qualify a material inference. Use `null` if no reason has support. |
 | UNCERTAINTY | Missing meaning and unresolved alternatives. Keep the original observation if no intent is established. |
 
-For a [v0.1 response](../../src/skills/ejj-intent-recovery/SKILL.md#contract), use the first applicable status.
+For a [v0.1 response](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/src/skills/ejj-intent-recovery/SKILL.md#contract), use the first applicable status.
 
 1. `AMBIGUOUS` applies when supported readings require different results. Retain the common facts and each distinct alternative.
 2. `UNRESOLVED` applies when neither a goal nor a requested result has support. Keep the observation and the gap.
