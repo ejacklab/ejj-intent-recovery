@@ -71,3 +71,30 @@ test('state alone cannot supply a missing goal or imply a request',()=>{
   assert.equal(summary.disambiguation.status,'UNRESOLVED')
   assert(summary.intent.UNCERTAINTY.includes(state.text))
 })
+
+import {cpSync,mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {execFileSync} from 'node:child_process'
+
+test('copied skill accepts both packets and both summaries pass the archived checker',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'brief-skill-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const cwd=join(root,'.agents/skills/ejj-intent-recovery')
+  cpSync('src/skills/ejj-intent-recovery',cwd,{recursive:true})
+  const checker=execFileSync('git',['show','46be469c45af482540715a509d6bf9338517a110:tools/check.mjs'])
+  const {check:legacy}=await import('data:text/javascript;base64,'+checker.toString('base64'))
+  for (const file of ['example.json','brief.json']){
+    const packet=readFileSync(join(cwd,file))
+    const run=flag=>JSON.parse(execFileSync(process.execPath,['run.mjs',flag],{cwd,input:packet}))
+    const {input,review,summary}=run('--graph')
+    assert.deepEqual(summary,run('--v01'))
+    legacy(summary,input)
+    if(file==='brief.json'){
+      assert.deepEqual(review.conditions,['now'])
+      assert.equal(summary.disambiguation.status,'RESOLVED')
+      assert.match(summary.intent.WHAT,/No adjustment is needed/)
+      assert.match(summary.intent.WHAT,/signed readability report/)
+    }
+  }
+})

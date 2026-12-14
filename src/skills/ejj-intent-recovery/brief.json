@@ -1,0 +1,29 @@
+{
+  "input": {
+    "request": "Get the captions ready for the evening performance.",
+    "context": {
+      "brief": "Guests in the back row must be able to read the captions. Adjust only if needed.",
+      "duty": "I need a signed readability report before curtain time even if nothing changes."
+    },
+    "evidence": {
+      "earlier": "The afternoon audience could not read the captions from the back.",
+      "current": "The stage manager has confirmed that the back row can read the new captions for tonight."
+    }
+  },
+  "graph": {
+    "nodes": [
+      {"id":"prepare","roles":["request"],"text":"Prepare the evening captions. Adjust only if necessary.","refs":["request","brief"]},
+      {"id":"read","roles":["goal"],"text":"Guests in the back row can read the captions tonight.","refs":["brief","request"]},
+      {"id":"reason","roles":["reason"],"text":"Back-row guests could not read the afternoon captions.","refs":["earlier"]},
+      {"id":"now","roles":["state"],"text":"Readability is confirmed for tonight. No adjustment is needed.","refs":["current","brief"],"basis":"inference","note":"The current check satisfies the condition for leaving the captions unchanged."},
+      {"id":"report","roles":["request","limit"],"text":"A signed readability report remains due before curtain time.","refs":["duty"]}
+    ],
+    "edges": [
+      {"from":"prepare","to":"read","type":"helps","refs":["request","brief"]}
+    ],
+    "checks": [
+      {"from":"prepare","to":"read","sufficiency":"yes","necessity":"no","refs":["current","brief"],"basis":"inference","note":"The specified reading condition already holds without further caption adjustment."}
+    ],
+    "question": null
+  }
+}

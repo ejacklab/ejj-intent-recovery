@@ -67,6 +67,6 @@ Return one JSON graph by default. For a batch, return a JSON object keyed by inp
 
 ## Review and compatibility
 
-Use [the example packet](example.json) for the exact format. With Node.js 24 available, combine the original `input` and your `graph` into one packet. Run `node run.mjs` from this skill directory with that packet on standard input for validation, forest views and a summary. Fix errors against the evidence. Never invent support to satisfy the checker.
+See the [short request](example.json) and [supplied brief](brief.json) for the exact format. With Node.js 24 available, combine the original `input` and your `graph` into one packet. Run `node run.mjs` from this skill directory with that packet on standard input for validation, forest views and a summary. Fix errors against the evidence. Never invent support to satisfy the checker.
 
 For a requested v0.1 response, return only the two objects produced by `node run.mjs --v01`. If the helper is unavailable, use [the mapping](compatibility.md). For revisions supply the previous packet plus `next` and optional `withdrawn` source IDs to `node run.mjs --revise`. Review the resulting draft against all new material before returning a new graph. The draft alone is incomplete.
