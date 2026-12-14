@@ -132,3 +132,67 @@ export function views(graph) {
     parts:forest([...new Set([...parts.flat(), ...results.filter(n=>has(n,'goal')).map(n=>n.id)])],parts)
   }
 }
+
+import {isDeepStrictEqual} from 'node:util'
+
+// A revision produces a working draft, never a final interpretation.
+// Reconsider even a retained claim when a new statement changes its meaning.
+export function revise(input, graph, next, withdrawn = []) {
+  validate(input,graph)
+  const sources = i=>new Map([['request',i.request], ...Object.entries(i.context??{}), ...Object.entries(i.evidence??{})])
+  const old = sources(input), current = sources(next)
+  const stale = new Set(withdrawn)
+  for (const key of stale) assert(old.has(key),'unknown withdrawn source')
+  for (const [key,value] of old)
+    if (!current.has(key) || !isDeepStrictEqual(value,current.get(key))) stale.add(key)
+  const retained = row=>row.refs.every(ref=>!stale.has(ref))
+  const nodes = graph.nodes.filter(retained)
+  const ids = new Set(nodes.map(n=>n.id))
+  const connected = row=>retained(row) && ids.has(row.from) && ids.has(row.to)
+  const edges = graph.edges.filter(connected)
+  // A changed path can invalidate a downstream sufficiency judgment.
+  const checks = edges.length === graph.edges.length ? graph.checks.filter(connected) : []
+  return structuredClone({input:next,stale:[...stale],draft:{nodes,edges,checks,question:null},
+    added:[...current.keys()].filter(key=>!old.has(key)||stale.has(key))})
+}
+
+// Only the interpreter can declare equivalence. Preserve distinct justifications.
+export function consolidate(input, graph, aliases) {
+  const ids = validate(input,graph)
+  const mapping = new Map(Object.entries(aliases))
+  for (const [id,target] of mapping) {
+    assert(ids.has(id) && ids.has(target) && !mapping.has(target),'invalid alias')
+  }
+  const canonical = id=>mapping.get(id)??id
+  const groups = new Map()
+  for (const n of graph.nodes) {
+    const id = canonical(n.id)
+    if (!groups.has(id)) groups.set(id,structuredClone(ids.get(id)))
+    if (id===n.id) continue
+    const base = groups.get(id)
+    assert((base.basis??'explicit')===(n.basis??'explicit'),'separate different evidence bases')
+    base.roles = [...new Set([...base.roles,...n.roles])]
+    base.refs = [...new Set([...base.refs,...n.refs])]
+    if (n.note) base.note=[base.note,n.note].filter(Boolean).join(' ')
+  }
+  function remap(rows) {
+    const seen=new Map()
+    for (const r of rows) {
+      const from=canonical(r.from), to=canonical(r.to)
+      if (from===to) continue
+      const key=[from,r.type,to].join(':')
+      const prev=seen.get(key)
+      if (!prev) seen.set(key,{...r,from,to})
+      else {
+        for (const k of ['basis','sufficiency','necessity'])
+          assert.equal(prev[k]??'explicit',r[k]??'explicit','conflicting evidence')
+        prev.refs=[...new Set([...prev.refs,...r.refs])]
+        if (r.note) prev.note=[prev.note,r.note].filter(Boolean).join(' ')
+      }
+    }
+    return [...seen.values()]
+  }
+  const draft={nodes:[...groups.values()],edges:remap(graph.edges),checks:remap(graph.checks),question:graph.question}
+  validate(input,draft)
+  return draft
+}

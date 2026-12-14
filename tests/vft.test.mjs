@@ -44,3 +44,23 @@ test('shared part remains one identity in its own hierarchy',()=>{
   assert.equal(v.purposes.branches.length,2)
   assert.deepEqual(v.parts.branches[1].children,[{ref:'c'}])
 })
+
+import {revise,consolidate} from '../src/skills/ejj-intent-recovery/graph.mjs'
+test('corrections remove dependent links and preserve independently supported requests',()=>{
+  const g=plan([node('fix','request'),{...node('old','goal'),refs:['prior']}],[edge('fix','old')])
+  const r=revise(input,g,{...input,context:{prior:'Correction',other:'Keep the labels'}})
+  assert.deepEqual(r.stale,['prior'])
+  assert.deepEqual(r.draft.nodes,[g.nodes[0]])
+  assert.deepEqual(r.draft.edges,[])
+  assert.equal(g.nodes.length,2)
+  assert.deepEqual(revise(input,g,input,['prior']).draft,r.draft)
+})
+test('merge only declared equivalents, retaining sources and deduplicating edges',()=>{
+  const g=plan([node('fix','request'),node('a','goal'),{...node('b','goal'),refs:['prior']}],
+    [edge('fix','a'),{...edge('fix','b'),refs:['prior']}])
+  const x=consolidate(input,g,{b:'a'})
+  assert.equal(x.nodes.length,2)
+  assert.deepEqual(x.nodes[1].refs,['request','prior'])
+  assert.deepEqual(x.edges,[{...edge('fix','a'),refs:['request','prior']}])
+  assert.throws(()=>consolidate(input,g,{a:'b',b:'a'}))
+})
