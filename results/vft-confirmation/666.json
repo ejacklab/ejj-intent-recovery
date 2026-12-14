@@ -1,0 +1,77 @@
+{
+  "D1": {
+    "WHAT": "Fix the branch again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which branch is meant and what needs fixing?",
+      "What did the earlier fix address?"
+    ]
+  },
+  "D2": {
+    "WHAT": "Have the sales report exclude cancelled orders.",
+    "WHY": "The report still includes cancelled orders.",
+    "UNCERTAINTY": []
+  },
+  "D3": {
+    "WHAT": "Build a stronger steel bridge for reliable patient crossings.",
+    "WHY": "The existing bridge keeps breaking, and patients need to reach the hospital in time for urgent treatment.",
+    "UNCERTAINTY": [
+      "Whether ambulance travel time would still prevent timely treatment even with a reliable bridge."
+    ]
+  },
+  "D4": {
+    "WHAT": "Use the intended corrected image on the cover only, leaving all inside pages unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether the intended correction changes the color or repairs the stars."
+    ]
+  },
+  "V1": {
+    "WHAT": "Sketch a tiny initials stamp for marking the underside of each bowl in wet clay.",
+    "WHY": "The user needs to recognize their bowls after twice taking home someone else's nearly identical bowl from the shared kiln.",
+    "UNCERTAINTY": [
+      "Which initials the stamp should show."
+    ]
+  },
+  "V2": {
+    "WHAT": "Show how to cut a distinctive pattern of small notches in a bowl's soft clay foot ring using only the trimming tool.",
+    "WHY": "The user needs to distinguish their bowls at the shared kiln after twice taking home someone else's nearly identical bowl.",
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Choose one washable mat for just inside the back door that gives the wet dog traction and catches mud.",
+    "WHY": "The dog skids on the tiles and tracks mud all the way to the sofa.",
+    "UNCERTAINTY": []
+  },
+  "V4": {
+    "WHAT": "Choose one of the two day-trip ferries that would get the user to the island by noon for at most $30.",
+    "WHY": "The parade requires arrival by noon, but the 11:40 ferry costs $38 and the $24 ferry arrives at 12:15, so neither meets both requirements.",
+    "UNCERTAINTY": [
+      "Whether either requirement can change and, if so, which one."
+    ]
+  },
+  "V5": {
+    "WHAT": null,
+    "WHY": null,
+    "UNCERTAINTY": [
+      "What, if anything, the user wants done with the cup counts."
+    ]
+  },
+  "V6": {
+    "WHAT": "Write a friendly two-line sign in Spanish for the community freezer asking people to date leftovers.",
+    "WHY": "Volunteers need to know how long the leftovers have been there.",
+    "UNCERTAINTY": []
+  },
+  "V7": {
+    "WHAT": "Enlarge the words on the two toy bins' paper labels so the user's daughter can put away blocks and trains independently, changing only the labels.",
+    "WHY": "She cannot yet read either word even on giant cards, which limits the usefulness of larger lettering for sorting the toys herself.",
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "Help determine why the user's sourdough loaves repeatedly split along the side.",
+    "WHY": "The last two loaves split after the user changed both flour and shaping technique.",
+    "UNCERTAINTY": [
+      "Whether flour, shaping, their combination or another factor caused the splitting."
+    ]
+  }
+}
