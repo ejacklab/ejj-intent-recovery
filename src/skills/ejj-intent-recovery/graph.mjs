@@ -220,3 +220,38 @@ export function inspect(input,graph) {
   assert(!view.parts.cycles.length,'circular part definition')
   return view
 }
+
+export function recover(input,graph) {
+  const review=inspect(input,graph)
+  const {nodes,question}=graph
+  const select=role=>nodes.filter(n=>has(n,role))
+  const goals=select('goal'), requests=select('request'), limits=select('limit')
+  const reasons=select('reason'), gaps=select('gap'), options=select('option')
+  const common=goals.length+requests.length
+  assert(options.length!==1 && new Set(options.map(o=>o.text)).size===options.length,'need distinct alternatives')
+  if (options.length || !goals.length) assert(gaps.length,'identify the missing intent')
+  if (!common && !options.length) assert(!question && !reasons.length,'observation alone cannot imply intervention')
+  if (!common && options.length) assert(question,'clarify the intended result')
+  const status=options.length?'AMBIGUOUS': !common?'UNRESOLVED':
+    (!reasons.length || gaps.length || !goals.length)?'PARTIAL':'RESOLVED'
+  const alternatives=options.map(o=>({WHAT:o.text,WHY:null,refs:o.refs}))
+  const lines = xs=>xs.map(n=>n.text).join(' ') || null
+  const what=common?[...new Set([...goals,...requests,...limits])]:[]
+  const evidence=[]
+  function cite(xs,field) {
+    for (const n of xs) for (const ref of n.refs) {
+      const basis=n.basis??'explicit'
+      let row=evidence.find(r=>r.ref===ref && r.basis===basis)
+      if (!row) evidence.push(row={ref,basis,supports:[]})
+      if (!row.supports.includes(field)) row.supports.push(field)
+    }
+  }
+  cite(what,'WHAT')
+  cite(reasons,'WHY')
+  cite(gaps,'UNCERTAINTY')
+  const summary={
+    intent:{WHAT:lines(what),WHY:lines(reasons),UNCERTAINTY:gaps.map(g=>g.text)},
+    disambiguation:{status,evidence,alternatives,question}
+  }
+  return {input,graph,review,summary}
+}

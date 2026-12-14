@@ -86,3 +86,37 @@ test('a valued means retains both roles and a cycle supplies no goal',()=>{
   const loop=plan([node('a','means'),node('b','means')],[edge('a','b'),edge('b','a')])
   assert.deepEqual(inspect(input,loop).purposes.cycles,[['a','b']])
 })
+
+import {recover} from '../src/skills/ejj-intent-recovery/graph.mjs'
+test('terminal requests stay partial and observations remain unresolved',()=>{
+  const fix=plan([node('fix','request'),node('unknown','gap')])
+  assert.equal(recover(input,fix).summary.disambiguation.status,'PARTIAL')
+  const report=plan([node('report','observation'),node('missing','gap')])
+  const s=recover(input,report).summary
+  assert.equal(s.disambiguation.status,'UNRESOLVED')
+  assert.equal(s.intent.WHAT,null)
+  report.question='Act?'
+  assert.throws(()=>recover(input,report))
+  assert.throws(()=>recover(input,plan([node('fix','request')])))
+})
+test('joint goals and alternative readings are distinct',()=>{
+  const joint=plan([node('A','goal'),node('B','goal'),node('both','reason'),node('stay','limit')])
+  const {intent,disambiguation}=recover(input,joint).summary
+  assert.equal(intent.WHAT,'A B stay')
+  assert.equal(disambiguation.status,'RESOLVED')
+  const choice=plan([node('A','option'),node('B','option'),node('which','gap')])
+  assert.throws(()=>recover(input,choice))
+  choice.question='A or B?'
+  const s=recover(input,choice).summary
+  assert.equal(s.intent.WHAT,null)
+  assert.equal(s.disambiguation.alternatives.length,2)
+  assert.equal(s.disambiguation.status,'AMBIGUOUS')
+  assert.throws(()=>recover(input,{...choice,question:'A? B?'}))
+})
+test('projection distinguishes inferred goals from explicit requirements',()=>{
+  const g=plan([{...node('use','goal'),basis:'inference',note:'The reported barrier directly prevents use.'},node('size','limit')])
+  const s=recover(input,g).summary
+  assert.equal(s.disambiguation.status,'PARTIAL')
+  assert.equal(s.intent.WHY,null)
+  assert.deepEqual(s.disambiguation.evidence.map(e=>e.basis),['inference','explicit'])
+})
