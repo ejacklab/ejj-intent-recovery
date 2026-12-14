@@ -50,6 +50,38 @@ The caller can supply relevant records it may read. The skill identifies which m
 It does not retrieve history, select solutions, grant permission or execute work.
 New evidence can reopen a frame. Reuse unaffected claims with their sources.
 
+## Challenge the need for change
+
+```mermaid
+flowchart TD
+    A["For each supported reading, state a possible success condition"] --> B["What holds now?"]
+    A --> C["What would hold without new action?"]
+    A --> D["What could still fail after perfect completion?"]
+    B --> E["Compare each claim with its evidence"]
+    C --> E
+    D --> E
+    E --> F["Keep the need, remaining gap and independent obligations"]
+    classDef evidence fill:#e3efff,stroke:#365d9c,color:#133462
+    classDef goal fill:#d9f3e9,stroke:#16715d,color:#103f35
+    class B,C,D evidence
+    class F goal
+```
+
+Do this before generating options, even when the request has no known purpose or graph links.
+Use an open finding when there is no basis for a comparison.
+A possible future remains conditional. A present measurement alone cannot establish continued success.
+
+| Evidence | Interpretation |
+| --- | --- |
+| Success already holds for the period in scope | A conditional change may be unnecessary. Keep any independent obligation to verify, deliver or maintain. |
+| Another means could achieve success | The proposed method may be unnecessary. Keep it if binding. The goal can still be unmet. |
+| The assignment was withdrawn | Record which obligation ended. Check how the withdrawal affects the current words. Do not substitute a new assignment. |
+| The requested activity could finish while the problem persists | Retain the request and explain the limit on success. |
+| No reliable observation of the state | Leave the state open. No conclusion about the need for intervention follows. |
+
+For example, a display can already be readable while a signed confirmation is still due.
+If the brief says to adjust it only when necessary, the evidence can settle the adjustment and leave confirmation outstanding.
+
 ## Follow each supported link
 
 ```mermaid
