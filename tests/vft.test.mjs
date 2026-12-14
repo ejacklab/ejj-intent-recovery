@@ -183,3 +183,16 @@ test('an exit from a cycle remains reachable without elevating cycle members',()
   assert.deepEqual(result.review.purposes.cycles,[['a','b']])
   assert.equal(result.summary.intent.WHAT,'r')
 })
+
+test('a material counterexample survives review without becoming an intent gap',()=>{
+  const g=plan([node('bell','request'),node('help','goal'),node('empty','reason'),node('unanswered','challenge')],
+    [edge('bell','help'),edge('unanswered','bell','challenges')],[{...check('bell','help'),sufficiency:'no'}])
+  const s=recover(input,g).summary
+  assert.match(s.intent.WHAT,/unanswered/)
+  assert.deepEqual(s.intent.UNCERTAINTY,[])
+  assert.equal(s.disambiguation.status,'RESOLVED')
+})
+test('original observation remains in summaries without a proposed outcome',()=>{
+  const g=plan([node('clock','observation'),node('missing','gap')])
+  assert.deepEqual(recover(input,g).summary.intent.UNCERTAINTY,['clock','missing'])
+})

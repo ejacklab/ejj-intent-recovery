@@ -18,9 +18,17 @@ Accept plain text as `request` or an object with a nonempty `request` and option
 5. Challenge the reading against constraints and materially different explanations. Merge equivalent claims with their sources. Keep joint objectives together. Only incompatible supported outcomes are options. Reject unsupported links. Revisit affected claims when evidence changes. A correction can withdraw a purpose without withdrawing an action. Preserve independent support. Stop when no new supported distinction remains. Use no fixed depth or repeated questioning.
 6. Preserve missing meaning. Ask one focused question only if the answer is needed to identify the intended result. Do not ask for a task after a bare observation or ask for missing execution inputs. A missing reason alone requires no question.
 
+## Preserve the difference between purpose and task
+
+Write goal text with the beneficiary and condition for success. Describe what the user can accomplish. Never turn their later decision into a task for the agent. Put only what the speaker requested in request nodes. State each success condition even when the path through the graph suggests it.
+
+Use a separate reason node to explain a practical obstacle or consequence that connects the request to the goal. Prefer the reported obstacle when it explains the need. Do not copy a goal into the reason. When an explicit purpose is the only explanation, explain its relation to the request. For a tightly supported inference, missing explicit confirmation alone is no gap. For plausible uses of information, distinguish the observed constraint from the user's likely use.
+
+Preserve an explicit counterexample as a challenge node with its link. State why the result can still fail. Keep any hypothetical conditional. Distinguish an execution obstacle from a gap in intent. You can record a supplied obstacle as an observation. Do not ask for materials or guess what they contain.
+
 ## Encode the result
 
-Return one JSON graph by default. For a batch, return a JSON object keyed by input ID with a separate graph per ID. Use exactly `nodes`, `edges`, `checks` and `question`. Empty collections are arrays. Use concise complete descriptions that can stand alone.
+Return one JSON graph by default. For a batch, return a JSON object keyed by input ID with a separate graph per ID. Use exactly `nodes`, `edges`, `checks` and `question`. Empty collections are arrays. Use concise complete descriptions that can stand alone. State the specific requested action with its limits even if the purpose is unknown.
 
 - Every node has `id` (letter followed by letters, digits, underscores or hyphens), `roles` (array), `text` and `refs` (array of actual source IDs).
 - Every node, edge and check needs nonempty `refs`. Omitted `basis` means `explicit`. For inferred meaning add `"basis":"inference"` and a short `note` explaining the evidence. Cite the facts that support the link. Do not output private reasoning.

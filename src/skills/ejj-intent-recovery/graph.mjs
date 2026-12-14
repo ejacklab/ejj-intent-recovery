@@ -1,5 +1,6 @@
 // No text interpretation here. The caller supplies semantic claims and source IDs.
 import assert from 'node:assert/strict'
+import {isDeepStrictEqual} from 'node:util'
 
 function fields(row, required, optional = []) {
   assert(row && Object.getPrototypeOf(row) === Object.prototype, 'expected an object')
@@ -16,9 +17,9 @@ function unique(xs) {
 const kinds = new Set(['request','goal','means','part','reason','limit','observation','gap','option','challenge'])
 export const has = (n, role) => n.roles.includes(role)
 
-export function validate(input, graph) {
+function sourceIds(input) {
   fields(input, ['request'], ['context','evidence'])
-  text(input.request)
+  assert(typeof input.request === "string" && input.request.trim(), "expected nonempty request")
   const sources = new Set(['request'])
   for (const key of ['context','evidence']) {
     if (!Object.hasOwn(input,key)) continue
@@ -30,6 +31,11 @@ export function validate(input, graph) {
       sources.add(id)
     }
   }
+  return sources
+}
+
+export function validate(input, graph) {
+  const sources = sourceIds(input)
   function support(item) {
     unique(item.refs)
     for (const r of item.refs) assert(sources.has(r), 'unknown reference ' + r)
@@ -133,12 +139,13 @@ export function views(graph) {
   }
 }
 
-import {isDeepStrictEqual} from 'node:util'
 
 // A revision produces a working draft, never a final interpretation.
 // Reconsider even a retained claim when a new statement changes its meaning.
 export function revise(input, graph, next, withdrawn = []) {
   validate(input,graph)
+  sourceIds(next)
+  assert(Array.isArray(withdrawn), "withdrawn must be an array")
   const sources = i=>new Map([['request',i.request], ...Object.entries(i.context??{}), ...Object.entries(i.evidence??{})])
   const old = sources(input), current = sources(next)
   const stale = new Set(withdrawn)
@@ -150,8 +157,19 @@ export function revise(input, graph, next, withdrawn = []) {
   const ids = new Set(nodes.map(n=>n.id))
   const connected = row=>retained(row) && ids.has(row.from) && ids.has(row.to)
   const edges = graph.edges.filter(connected)
-  // A changed path can invalidate a downstream sufficiency judgment.
-  const checks = edges.length === graph.edges.length ? graph.checks.filter(connected) : []
+  // Recheck a pair when a removed link lies on its old path or challenges its means.
+  const removed = graph.edges.filter(e=>!connected(e))
+  const arcs = graph.edges.filter(e=>e.type==='helps').map(e=>[e.from,e.to])
+  const before = adjacency(graph.nodes.map(n=>n.id),arcs)
+  const checks = graph.checks.filter(c=>{
+    if (!connected(c)) return false
+    const reached = walk(c.from,before)
+    return !removed.some(e=>{
+      if (e.type==='challenges') return e.to===c.from
+      if (e.type==='includes') return e.from===c.to
+      return reached.has(e.from) && walk(e.to,before).has(c.to)
+    })
+  })
   return structuredClone({input:next,stale:[...stale],draft:{nodes,edges,checks,question:null},
     added:[...current.keys()].filter(key=>!old.has(key)||stale.has(key))})
 }
@@ -212,8 +230,11 @@ export function inspect(input,graph) {
   }
   for (const c of checks) {
     assert(required.delete(c.from+':'+c.to),'unexpected or duplicate satisfaction check')
-    if (select('challenges').some(e=>e.to===c.from))
-      assert(c.sufficiency!=='yes','resolve challenge before asserting sufficiency')
+  }
+  // A counterexample can defeat one end while leaving another fully covered.
+  for (const challenge of select('challenges')) {
+    const affected=checks.filter(c=>c.from===challenge.to)
+    if (affected.length) assert(affected.some(c=>c.sufficiency!=='yes'),'resolve challenge before asserting sufficiency')
   }
   assert(!required.size,'missing checks '+[...required].join(','))
   const view=views(graph)
@@ -236,7 +257,7 @@ export function recover(input,graph) {
     (!reasons.length || gaps.length || !goals.length)?'PARTIAL':'RESOLVED'
   const alternatives=options.map(o=>({WHAT:o.text,WHY:null,refs:o.refs}))
   const lines = xs=>xs.map(n=>n.text).join(' ') || null
-  const what=common?[...new Set([...goals,...requests,...limits])]:[]
+  const what=common?[...new Set([...goals,...select('part'),...requests,...limits,...select('challenge')])]:[]
   const evidence=[]
   function cite(xs,field) {
     for (const n of xs) for (const ref of n.refs) {
@@ -248,9 +269,10 @@ export function recover(input,graph) {
   }
   cite(what,'WHAT')
   cite(reasons,'WHY')
-  cite(gaps,'UNCERTAINTY')
+  const uncertainties=common || options.length ? gaps : [...select('observation'),...gaps]
+  cite(uncertainties,'UNCERTAINTY')
   const summary={
-    intent:{WHAT:lines(what),WHY:lines(reasons),UNCERTAINTY:gaps.map(g=>g.text)},
+    intent:{WHAT:lines(what),WHY:lines(reasons),UNCERTAINTY:uncertainties.map(g=>g.text)},
     disambiguation:{status,evidence,alternatives,question}
   }
   return {input,graph,review,summary}
