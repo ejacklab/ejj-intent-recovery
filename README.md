@@ -8,6 +8,13 @@ The candidate failed independent acceptance on uncertainty and clarification. Ke
 Read the [nine-wave plan](docs/implementation/nine-waves.md), [verification guide](docs/implementation/verification.md)
 and [measured results](results/vft.md) before adoption.
 
+## Decision framing under review
+
+Read the [proposed runtime flow](docs/design/intent-recovery-process-flow.md), [updated design](docs/design/vft-intent-loop.md),
+[nine waves](poc/framing/protocol.md) and [matched pilot](results/framing.md).
+The pilot changes one instruction in memory. The installable folder still contains the earlier graph candidate.
+Both versions scored 11/12 on full graphs. The framed summary gained one case. The study does not establish a release improvement.
+
 ## Install in a project
 
 In the destination Codex project, set `repo` to the absolute path of this checkout.
@@ -43,7 +50,7 @@ Each link carries its evidence. Trees and forests show selected paths through th
 
 | Start here | What to look for |
 | --- | --- |
-| [Proposed algorithm](docs/design/vft-intent-loop.md) | How the agent follows evidence, challenges a proposed solution and stops when support runs out. |
+| [Decision framing proposal](docs/design/vft-intent-loop.md) | How the agent follows evidence, challenges a proposed solution and stops when support runs out. |
 | [Worked examples](docs/design/vft-case-traces.md) | Why a working bridge can still leave patients without timely care, and how to retain a request when its purpose is unclear. |
 | [Structure comparison](docs/design/vft-structure-comparison.md) | Which links a tree, forest, graph or hybrid can preserve. |
 
