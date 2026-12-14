@@ -1,4 +1,5 @@
-import {readFileSync} from 'node:fs'
+import {casesFor} from './cases.mjs'
+import {readFileSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {summarize} from './progress.mjs'
 import {recover} from '../src/skills/ejj-intent-recovery/graph.mjs'
@@ -8,7 +9,7 @@ const methods=['literal','666','prior','candidate']
 const log=summarize(dir+'/progress.jsonl')
 assert.deepEqual(log.finished,[...methods,'review'].map(id=>({id,status:'valid'})))
 const key=load('key'),review=load('review'),candidate=load('candidate')
-const cases=JSON.parse(readFileSync('tests/vft/cases.json'))
+const cases=casesFor(existsSync(dir+'/suite.json')?load('suite').suite:'initial')
 for(const [id,input] of cases){
   assert.deepEqual(key[id].toSorted(),methods.toSorted())
   assert.equal(review[id].length,4)

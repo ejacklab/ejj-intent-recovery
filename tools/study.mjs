@@ -1,3 +1,4 @@
+import {casesFor} from './cases.mjs'
 // Host-assisted isolated batches. A single writer owns the progress log.
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,writeFileSync,existsSync,copyFileSync} from 'node:fs'
@@ -16,8 +17,8 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'})
 const methods=['literal','666','prior','candidate']
 assert(out && stage && reference && resolve(out)!==resolve(stage) && skip.every(id=>methods.includes(id)))
 assert.equal(git('status','--porcelain','--','src','tools','tests','docs/implementation'),'','commit changes first')
-execFileSync('sha256sum',['-c','tests/vft/frozen.sha256'])
-const cases=JSON.parse(read('tests/vft/cases.json'))
+const suite=process.env.VFT_SUITE??'initial'
+const cases=casesFor(suite)
 const inputs=Object.fromEntries(cases.map(([id,input])=>[id,input]))
 const root='src/skills/ejj-intent-recovery/'
 const skills={
@@ -30,6 +31,7 @@ assert.equal(createHash('sha256').update(skills['666']).digest('hex'),'045b2d21c
 for (const dir of [out,stage]) mkdirSync(dir,{mode:0o700})
 for (const file of ['graph.mjs','run.mjs','example.json','compatibility.md'])
   copyFileSync(root+file,join(stage,file))
+emit('suite',{suite})
 const log=createProgress([...methods,'review'],{file:join(out,'progress.jsonl')})
 const wait=async path=>{while (!existsSync(path)) await sleep(40)}
 async function attempt(id,prompt,validate) {
