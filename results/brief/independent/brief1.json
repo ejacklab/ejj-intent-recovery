@@ -1,0 +1,271 @@
+{
+  "T1": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Use a single skip to exclude Alder Court from this Thursday’s food share text only.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "subscriptions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "authority",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "mismatch",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s reminder directs people to the South Gate, but the coordinator moved this Thursday’s collection to the North Gate. The 5 to 7 pm collection time and all other arrangements stand.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "Alder Court recipients are spared a reminder directing them to the wrong gate for this Thursday’s food share collection.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception matches the only collection for which the reminder names the wrong gate."
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "state"
+        ],
+        "text": "The handover queue is a template. Whether the text is pending or has already gone out is unverified.",
+        "refs": [
+          "run"
+        ]
+      },
+      {
+        "id": "timing",
+        "roles": [
+          "state"
+        ],
+        "text": "If the text has already reached recipients, a skip cannot undo that delivery.",
+        "refs": [
+          "run",
+          "request",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "The skip applies to a run and cannot retract a delivered text."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "type": "helps",
+        "to": "avoid",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "Skipping the run before dispatch would withhold the South Gate message during the one-week change."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "run",
+          "deskRule",
+          "request",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The template cannot establish whether the skip can still prevent delivery or whether the text would go out without intervention. The single-skip rule remains binding for this exception."
+      }
+    ],
+    "question": null
+  },
+  "T7": {
+    "nodes": [
+      {
+        "id": "preset",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Set the existing attendance preset as the membership desk’s default export.",
+        "refs": [
+          "request",
+          "wednesday"
+        ]
+      },
+      {
+        "id": "print",
+        "roles": [
+          "goal"
+        ],
+        "text": "Desk staff can print a public check-in list from the default export with names and member numbers while keeping members’ phone numbers private.",
+        "refs": [
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "The user identifies public printing of home numbers as the problem and approves a preset that keeps the check-in identifiers while omitting phone numbers."
+      },
+      {
+        "id": "exposure",
+        "roles": [
+          "reason"
+        ],
+        "text": "Staff use the default export for the public check-in list on a shared printer, and the reported list includes members’ home numbers.",
+        "refs": [
+          "tuesday"
+        ]
+      },
+      {
+        "id": "full",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Keep the full export available to the district office.",
+        "refs": [
+          "wednesday"
+        ]
+      },
+      {
+        "id": "import",
+        "roles": [
+          "goal"
+        ],
+        "text": "The district office can continue to import the full membership file.",
+        "refs": [
+          "monday",
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "Monday’s import purpose survives Tuesday’s correction, and Wednesday’s sign-off protects district access to the working file."
+      },
+      {
+        "id": "correction",
+        "roles": [
+          "state"
+        ],
+        "text": "On Tuesday the user confirmed that the full export imports successfully and withdrew Monday’s proposed ten-column limit. District import needs no shorter CSV.",
+        "refs": [
+          "monday",
+          "tuesday"
+        ]
+      },
+      {
+        "id": "fields",
+        "roles": [
+          "state"
+        ],
+        "text": "The attendance preset retains names and member numbers and omits phone numbers.",
+        "refs": [
+          "wednesday"
+        ]
+      },
+      {
+        "id": "live",
+        "roles": [
+          "state"
+        ],
+        "text": "The screenshot shows a training setup. The live desk’s current default and whether it still needs changing are unverified.",
+        "refs": [
+          "wednesday",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The approved preset is specified, but the training image cannot confirm its use at the live desk."
+      }
+    ],
+    "edges": [
+      {
+        "from": "preset",
+        "type": "helps",
+        "to": "print",
+        "refs": [
+          "request",
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "Staff print from the desk default, and the specified preset supplies the desired public fields."
+      },
+      {
+        "from": "full",
+        "type": "helps",
+        "to": "import",
+        "refs": [
+          "monday",
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "Keeping the proven file available allows the district to use it independently of the desk default."
+      }
+    ],
+    "checks": [
+      {
+        "from": "preset",
+        "to": "print",
+        "sufficiency": "yes",
+        "necessity": "open",
+        "refs": [
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "The preset’s stated fields meet the public list requirement when staff print from the default. The user mandates this preset, but whether the live default already provides those fields is unknown."
+      },
+      {
+        "from": "full",
+        "to": "import",
+        "sufficiency": "yes",
+        "necessity": "yes",
+        "refs": [
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "The district has confirmed that the full file imports successfully, and continued import of that file requires access to it."
+      }
+    ],
+    "question": null
+  }
+}

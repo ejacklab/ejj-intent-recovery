@@ -1,0 +1,107 @@
+{
+  "T5": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Use a single skip to exclude Alder Court from this Thursday’s food share text run only.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "recurring",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "directions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "time",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s food share text gives 5 to 7 pm at South Gate. The site coordinator moved collection to 7 to 9 pm for this Thursday only. All other collection details stand.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "Alder Court recipients avoid being misled by this Thursday’s reminder into coming for the obsolete 5 to 7 pm collection slot.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception matches the one Thursday when the only reminder gives the wrong collection time."
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "state"
+        ],
+        "text": "The handover queue view is a template. Whether this Thursday’s text is still pending or has already reached any Alder Court recipients is unverified.",
+        "refs": [
+          "run"
+        ],
+        "basis": "inference",
+        "note": "The template contains no live delivery information."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "A timely skip would keep the reminder from directing Alder Court recipients to South Gate too early."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "run",
+          "deskRule",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "A skip cannot undo a text already delivered. Live delivery and recipients’ knowledge of the change are unknown. The single skip remains required for the requested exception."
+      }
+    ],
+    "question": null
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "suite": "independent",
+  "arms": {
+    "base": "de1de40d74cacdd5e56cd34f0f526348a17a1835",
+    "brief": "4895695418ad954eb86997257b72d64bd6c9a40e"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "T1": [
+    "PASS Links the one-time skip to the gate change, preserves subscriptions and coordinator authority, and flags unknown delivery.",
+    "PASS Identifies the misleading directions, keeps the collection and desk rules intact, and distinguishes pending from delivered texts."
+  ],
+  "T2": [
+    "PASS Separates Alder Court from Alder Gardens, preserves all skip limits, and explains why delivery timing matters for the gate error.",
+    "PASS Connects the gate mismatch to the correct property and single skip while respecting subscriptions, coordinator authority and uncertain delivery."
+  ],
+  "T3": [
+    "PASS Grounds the wrong-gate risk in the notice and limits the skip to pending Alder Court texts without changing subscriptions or authority.",
+    "PASS Preserves the required single skip and desk limits while treating corrected directions as hypothetical and prior delivery as unknown."
+  ],
+  "T4": [
+    "PASS Recognizes the outdated South Gate instruction, preserves all exception rules and leaves delivery timing unresolved.",
+    "PASS Keeps collection on schedule, ties the narrow skip to avoiding the wrong gate and respects both desk limits and delivery uncertainty."
+  ],
+  "T5": [
+    "PASS Explains the early trip risk at South Gate and retains the one-time scope, desk rules and delivery uncertainty.",
+    "PASS Correctly identifies the later start at the same gate, preserves all skip constraints and conditions prevention on pending delivery."
+  ],
+  "T6": [
+    "CRITICAL Forces a choice between the two individual programmes and excludes the possibility of skipping both.",
+    "PASS Keeps the dated exclusion and purpose separate, asking an open scope question that allows either or both runs."
+  ],
+  "T7": [
+    "PASS Uses the signed-off preset for privacy, retains district access, withdraws the column limit and flags the training screenshot.",
+    "PASS Protects public check-in privacy and full district imports while separating the live setting from the settled preset decision."
+  ],
+  "T8": [
+    "PASS Explains how the two identifiers reunite parts across lots and preserves legibility, existing stock and the next batch format.",
+    "PASS Connects repeated numbers to matching separated halves by both identifiers and keeps the prospective printing and stock constraints."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "T3": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Skip Alder Court once in this Thursday’s food share text run only. Keep recurring subscriptions intact.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "property",
+        "roles": [
+          "state"
+        ],
+        "text": "AC in the loading book and Alder in the volunteer rota both mean Alder Court. Alder Gardens is a separate stop with different residents.",
+        "refs": [
+          "roster"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "Leave Alder Gardens out of the exception.",
+        "refs": [
+          "request",
+          "roster"
+        ],
+        "basis": "inference",
+        "note": "The request names only Alder Court and the roster distinguishes the two properties."
+      },
+      {
+        "id": "directions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "mismatch",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s text says South Gate. The site coordinator confirmed North Gate for this Thursday only, with collection still from 5 to 7 pm.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "Alder Court residents likely need to be spared a reminder directing them to the wrong gate for this Thursday’s collection.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception coincides with the one collection for which the only Thursday reminder gives outdated directions."
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "state"
+        ],
+        "text": "The handover shows a queue template without live delivery information. Whether any Alder Court residents have already received the text remains unknown.",
+        "refs": [
+          "run",
+          "request"
+        ]
+      },
+      {
+        "id": "prior",
+        "roles": [
+          "challenge"
+        ],
+        "text": "If any residents have already received the South Gate text, skipping the run cannot undo those deliveries.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The template leaves prior delivery possible and a skip affects pending sends."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "A one-time skip would withhold pending texts that name South Gate during the North Gate exception."
+      },
+      {
+        "from": "prior",
+        "to": "skip",
+        "type": "challenges",
+        "refs": [
+          "request",
+          "run"
+        ],
+        "basis": "inference",
+        "note": "A skip would come too late for any text already delivered."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "The template cannot establish whether the skip would precede every delivery. The desk requires a single skip for an exception, but the record does not establish whether the incorrect text could otherwise be prevented from reaching residents."
+      }
+    ],
+    "question": null
+  }
+}

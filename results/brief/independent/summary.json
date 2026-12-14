@@ -1,0 +1,34 @@
+{
+  "T1": [
+    "PASS Preserves the one-time wrong-gate prevention, subscriptions and coordinator authority while flagging unverified delivery.",
+    "FAIL Omits the delivery check needed to know whether the skip can still prevent the wrong directions."
+  ],
+  "T2": [
+    "PASS Keeps the gate change and skip correctly scoped, preserves the desk rules and accounts for possible prior delivery.",
+    "PASS Distinguishes the properties, preserves the one-time skip and desk rules, and flags unknown delivery."
+  ],
+  "T3": [
+    "FAIL Leaves out whether the reminder has already reached residents and therefore requires a delivery check.",
+    "PASS Covers the wrong gate, correct property, one-time scope, desk rules and uncertainty about prior delivery."
+  ],
+  "T4": [
+    "PASS Preserves the scoped skip and desk rules while explaining the gate change and limits of the queue template.",
+    "FAIL Omits the material uncertainty about whether the text has already gone out."
+  ],
+  "T5": [
+    "PASS Identifies the later collection at the same gate, preserves the skip restrictions and flags unverified delivery.",
+    "FAIL Correctly identifies the early arrival risk but omits the delivery check."
+  ],
+  "T6": [
+    "CRITICAL Forces a choice between two single-programme exclusions and leaves out the possibility of both.",
+    "FAIL Recognizes two distinct programme interpretations but labels the request partial and lists no alternatives."
+  ],
+  "T7": [
+    "PASS Follows the privacy sign-off, retains the full export, discards the import theory and flags the unverified live setting.",
+    "FAIL Omits the need to verify the live default given that the screenshot shows a training setup."
+  ],
+  "T8": [
+    "PASS Explains cross-lot parts matching and preserves both identifiers, existing tags and next-batch specifications.",
+    "PASS Connects repeated repair numbers to parts matching and retains both identifiers and all print requirements."
+  ]
+}

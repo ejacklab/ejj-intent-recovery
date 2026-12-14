@@ -1,0 +1,70 @@
+{
+  "graph": {
+    "T1": [
+      "base",
+      "brief"
+    ],
+    "T2": [
+      "brief",
+      "base"
+    ],
+    "T3": [
+      "brief",
+      "base"
+    ],
+    "T4": [
+      "brief",
+      "base"
+    ],
+    "T5": [
+      "brief",
+      "base"
+    ],
+    "T6": [
+      "base",
+      "brief"
+    ],
+    "T7": [
+      "base",
+      "brief"
+    ],
+    "T8": [
+      "brief",
+      "base"
+    ]
+  },
+  "summary": {
+    "T1": [
+      "brief",
+      "base"
+    ],
+    "T2": [
+      "base",
+      "brief"
+    ],
+    "T3": [
+      "base",
+      "brief"
+    ],
+    "T4": [
+      "brief",
+      "base"
+    ],
+    "T5": [
+      "brief",
+      "base"
+    ],
+    "T6": [
+      "base",
+      "brief"
+    ],
+    "T7": [
+      "brief",
+      "base"
+    ],
+    "T8": [
+      "brief",
+      "base"
+    ]
+  }
+}

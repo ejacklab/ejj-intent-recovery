@@ -1,0 +1,64 @@
+{
+  "T6": {
+    "nodes": [
+      {
+        "id": "remove",
+        "roles": [
+          "request"
+        ],
+        "text": "Take Alder Court out of this Thursday’s reminder run.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "runs",
+        "roles": [
+          "state"
+        ],
+        "text": "Two independent runs serve Alder Court every Thursday. The desk uses the same label for food share collection reminders and rent advice appointment reminders and has no default selection.",
+        "refs": [
+          "calendar"
+        ]
+      },
+      {
+        "id": "desk",
+        "roles": [
+          "state"
+        ],
+        "text": "The shared desk received no programme tag or accompanying note. The live queue is separate.",
+        "refs": [
+          "handover"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "gap"
+        ],
+        "text": "The request leaves open which of this Thursday’s reminder runs the removal covers.",
+        "refs": [
+          "request",
+          "calendar",
+          "handover"
+        ],
+        "basis": "inference",
+        "note": "The day and label match both programmes, and neither the handover nor a default identifies the intended scope."
+      },
+      {
+        "id": "purpose",
+        "roles": [
+          "gap"
+        ],
+        "text": "The requester gives no reason for excluding Alder Court.",
+        "refs": [
+          "request",
+          "handover"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "Which of this Thursday’s reminder runs should exclude Alder Court?"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "T4": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request"
+        ],
+        "text": "Use a single skip to exclude Alder Court from this Thursday’s food share text run only.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "The exception covers Alder Court, listed as AC in the loading book and Alder in the volunteer rota. Alder Gardens is a separate stop outside its scope.",
+        "refs": [
+          "request",
+          "roster"
+        ],
+        "basis": "inference",
+        "note": "The request names only Alder Court, and the roster distinguishes the two properties and their residents."
+      },
+      {
+        "id": "subscriptions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "authority",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "mismatch",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s text directs residents to South Gate for collection from 5 to 7 pm. The site coordinator confirmed North Gate for this Thursday only, with all other collection details unchanged.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "directions",
+        "roles": [
+          "goal"
+        ],
+        "text": "Alder Court residents avoid receiving misleading South Gate directions from this Thursday’s food share reminder.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception coincides with the one collection for which the gate in the reminder is wrong."
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "state"
+        ],
+        "text": "The handover queue is a template. Whether the text is still pending or has already reached any Alder Court residents is unverified.",
+        "refs": [
+          "run"
+        ]
+      },
+      {
+        "id": "priorDelivery",
+        "roles": [
+          "challenge"
+        ],
+        "text": "If any residents have already received the South Gate text, skipping the run cannot undo that delivery.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "A skip affects future sends and the template gives no live delivery information."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "directions",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "A timely skip would withhold the reminder containing the outdated gate."
+      },
+      {
+        "from": "priorDelivery",
+        "to": "skip",
+        "type": "challenges",
+        "refs": [
+          "request",
+          "run"
+        ],
+        "basis": "inference",
+        "note": "A completed delivery would put prevention beyond the reach of a skip."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "directions",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The template cannot establish whether the skip would be in time. The desk requires a single skip for this exception, but the live queue does not establish whether residents would otherwise receive the text.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  }
+}

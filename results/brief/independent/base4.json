@@ -1,0 +1,117 @@
+{
+  "T4": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request"
+        ],
+        "text": "Skip Alder Court once in this Thursday’s food share text reminder run.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "gate",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s reminder directs residents to the South Gate, but the site coordinator confirmed the North Gate for this Thursday only. Collection otherwise stands as scheduled from 5 to 7 pm.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "Keep this Thursday’s food share reminder from sending Alder Court residents to the wrong gate for collection.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested skip coincides with the one collection for which the reminder names the wrong gate."
+      },
+      {
+        "id": "subscriptions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "directions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "The exception covers Alder Court, also listed as AC or Alder, and excludes the separate Alder Gardens stop.",
+        "refs": [
+          "request",
+          "roster"
+        ],
+        "basis": "inference",
+        "note": "The request names only Alder Court. Its two aliases identify the same property, while Alder Gardens has its own residents."
+      },
+      {
+        "id": "queue",
+        "roles": [
+          "observation"
+        ],
+        "text": "The handover queue is a template and provides no live delivery status.",
+        "refs": [
+          "run"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "Excluding Alder Court from the run would withhold the text directing residents to the South Gate."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "A skip would prevent a pending send, but the template cannot establish delivery status. Only coordinators may issue replacement directions, and the material does not establish whether the run could carry corrected copy."
+      }
+    ],
+    "question": null
+  }
+}

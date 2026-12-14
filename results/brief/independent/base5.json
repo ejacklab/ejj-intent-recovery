@@ -1,0 +1,126 @@
+{
+  "T5": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request",
+          "means"
+        ],
+        "text": "Exclude Alder Court from this Thursday’s food share text reminder only.",
+        "refs": [
+          "request",
+          "run"
+        ]
+      },
+      {
+        "id": "exception",
+        "roles": [
+          "limit"
+        ],
+        "text": "Use a single skip and keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "authority",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "copy",
+        "roles": [
+          "observation"
+        ],
+        "text": "Alder Court’s only Thursday reminder is the food share text. This week’s copy reads ‘Collect today, 5 to 7 pm, South Gate.’",
+        "refs": [
+          "run"
+        ]
+      },
+      {
+        "id": "change",
+        "roles": [
+          "observation"
+        ],
+        "text": "The site coordinator confirmed that collection moves from 5 to 7 pm to 7 to 9 pm for this Thursday only. All other collection details stand.",
+        "refs": [
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "queue",
+        "roles": [
+          "observation"
+        ],
+        "text": "The handover queue view is a template and provides no live delivery information.",
+        "refs": [
+          "run"
+        ]
+      },
+      {
+        "id": "mismatch",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s text still advertises 5 to 7 pm, so recipients following it could arrive before the revised 7 pm start at South Gate.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The advertised slot ends when the coordinator’s revised slot begins."
+      },
+      {
+        "id": "avoidMisleading",
+        "roles": [
+          "goal"
+        ],
+        "text": "Keep this Thursday’s reminder from directing Alder Court recipients to collect food at the outdated time.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception matches the one collection day when the only reminder gives the wrong hours."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "avoidMisleading",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "Skipping the affected text would withhold the obsolete timing from recipients if it has yet to go out."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoidMisleading",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The template cannot establish whether recipients have already received the old hours. The single skip is binding for the requested exception, but the evidence leaves open whether a coordinator could supersede the old directions in time without a skip.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  }
+}

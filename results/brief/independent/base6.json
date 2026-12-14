@@ -1,0 +1,102 @@
+{
+  "T6": {
+    "nodes": [
+      {
+        "id": "remove",
+        "roles": [
+          "request"
+        ],
+        "text": "Take Alder Court out of this Thursday’s reminder run.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "schedule",
+        "roles": [
+          "observation"
+        ],
+        "text": "Two independent Thursday reminder runs serve Alder Court, one for food share collection and one for rent advice appointments. The desk uses the same label for both and has no default selection.",
+        "refs": [
+          "calendar"
+        ]
+      },
+      {
+        "id": "desk",
+        "roles": [
+          "observation"
+        ],
+        "text": "The request arrived through the shared desk without a programme tag or accompanying note. The live queue is separate.",
+        "refs": [
+          "handover"
+        ]
+      },
+      {
+        "id": "food",
+        "roles": [
+          "option"
+        ],
+        "text": "If the user means food share collection, exclude Alder Court from this Thursday’s food share collection reminders only.",
+        "refs": [
+          "request",
+          "calendar"
+        ],
+        "basis": "inference",
+        "note": "The request names a single run and the food share collection run matches the label and day."
+      },
+      {
+        "id": "rent",
+        "roles": [
+          "option"
+        ],
+        "text": "If the user means rent advice appointments, exclude Alder Court from this Thursday’s rent advice appointment reminders only.",
+        "refs": [
+          "request",
+          "calendar"
+        ],
+        "basis": "inference",
+        "note": "The request names a single run and the rent advice appointment run matches the label and day."
+      },
+      {
+        "id": "target",
+        "roles": [
+          "gap"
+        ],
+        "text": "It is unclear which of the two Thursday runs the user means or why they want Alder Court excluded.",
+        "refs": [
+          "request",
+          "calendar",
+          "handover"
+        ],
+        "basis": "inference",
+        "note": "The shared label and date fit both runs. There is no default, programme tag, accompanying note or stated purpose to distinguish them."
+      }
+    ],
+    "edges": [
+      {
+        "from": "remove",
+        "to": "food",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar"
+        ],
+        "basis": "inference",
+        "note": "If food share collection is intended, the requested removal applies to that independent run."
+      },
+      {
+        "from": "remove",
+        "to": "rent",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar"
+        ],
+        "basis": "inference",
+        "note": "If rent advice is intended, the requested removal applies to that independent run."
+      }
+    ],
+    "checks": [],
+    "question": "Which reminder run should Alder Court be left out of this Thursday, food share collection or rent advice appointments?"
+  }
+}

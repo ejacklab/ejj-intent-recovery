@@ -1,0 +1,300 @@
+{
+  "T2": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request"
+        ],
+        "text": "Use a single skip to exclude Alder Court from this Thursday’s food share text run.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "Leave recurring subscriptions intact. AC and Alder refer to Alder Court. Alder Gardens is a separate stop outside this request.",
+        "refs": [
+          "request",
+          "deskRule",
+          "roster"
+        ]
+      },
+      {
+        "id": "authority",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "mismatch",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s reminder directs residents to the South Gate, but the site coordinator confirmed a switch to the North Gate for this Thursday only. Collection still runs from 5 to 7 pm.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "protect",
+        "roles": [
+          "goal"
+        ],
+        "text": "Alder Court residents avoid being sent to the wrong gate by this Thursday’s reminder.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception coincides with the one collection for which the reminder names the wrong gate."
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "state"
+        ],
+        "text": "The handover queue is a template. Whether the text is still pending or has already gone out is unverified.",
+        "refs": [
+          "run"
+        ]
+      },
+      {
+        "id": "late",
+        "roles": [
+          "challenge"
+        ],
+        "text": "If residents already received the South Gate text, skipping the run cannot undo those directions.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "A skip affects pending delivery and the handover provides no live status."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "protect",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "A timely skip prevents the incorrect gate instruction from reaching this group through the run."
+      },
+      {
+        "from": "late",
+        "to": "skip",
+        "type": "challenges",
+        "refs": [
+          "request",
+          "run"
+        ],
+        "basis": "inference",
+        "note": "A skip may be too late if the text has gone out."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "protect",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "A pending text can be suppressed, but delivery status is unknown. The single skip is required for this exception. No replacement message is confirmed."
+      }
+    ],
+    "question": null
+  },
+  "T8": {
+    "nodes": [
+      {
+        "id": "print",
+        "roles": [
+          "request"
+        ],
+        "text": "Put the lot code on both halves of every new repair tag.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "constraints",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep the repair number legible on each half, finish using already printed tags and retain the same stock and perforation for the next batch.",
+        "refs": [
+          "printShop"
+        ]
+      },
+      {
+        "id": "tearing",
+        "roles": [
+          "state"
+        ],
+        "text": "After separation the long half stays with the instrument and the short half goes in the envelope with the removed parts.",
+        "refs": [
+          "intake"
+        ]
+      },
+      {
+        "id": "numbers",
+        "roles": [
+          "reason"
+        ],
+        "text": "Repair numbers are unique only within a lot and restart at 01. Several lots share a drying rack. Two instruments and two envelopes marked 04 left the repairer dependent on intake photos to identify the right tuning pegs.",
+        "refs": [
+          "intake",
+          "bench"
+        ]
+      },
+      {
+        "id": "identity",
+        "roles": [
+          "means"
+        ],
+        "text": "Each separated half carries the same combination of lot code and repair number for that repair.",
+        "refs": [
+          "request",
+          "intake",
+          "printShop"
+        ],
+        "basis": "inference",
+        "note": "Adding the lot to both halves preserves the lot context of the existing number after tearing."
+      },
+      {
+        "id": "match",
+        "roles": [
+          "goal"
+        ],
+        "text": "At reassembly the repairer can reliably match each envelope of removed parts to the instrument it came from.",
+        "refs": [
+          "request",
+          "intake",
+          "bench"
+        ],
+        "basis": "inference",
+        "note": "The requested markings follow the two items the repairer struggled to match."
+      },
+      {
+        "id": "distinguish",
+        "roles": [
+          "part"
+        ],
+        "text": "For newly tagged repairs, the repairer can distinguish identical repair numbers across lots from the separated halves without having to consult intake photos.",
+        "refs": [
+          "request",
+          "intake",
+          "bench"
+        ],
+        "basis": "inference",
+        "note": "The additional lot information addresses the precise ambiguity that forced a photo lookup."
+      },
+      {
+        "id": "transition",
+        "roles": [
+          "state"
+        ],
+        "text": "The new marking requirement applies prospectively. The change alone cannot resolve repeated numbers on any remaining tags that lack a lot code.",
+        "refs": [
+          "request",
+          "printShop",
+          "intake"
+        ],
+        "basis": "inference",
+        "note": "The existing stock stays in use and the request covers new tags."
+      }
+    ],
+    "edges": [
+      {
+        "from": "print",
+        "to": "identity",
+        "type": "helps",
+        "refs": [
+          "request",
+          "intake",
+          "printShop"
+        ],
+        "basis": "inference",
+        "note": "The added code and retained number travel with each item."
+      },
+      {
+        "from": "identity",
+        "to": "match",
+        "type": "helps",
+        "refs": [
+          "intake",
+          "bench",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The lot distinguishes repeated numbers and the repair number identifies the repair within that lot."
+      },
+      {
+        "from": "match",
+        "to": "distinguish",
+        "type": "includes",
+        "refs": [
+          "intake",
+          "bench",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "A tag-based match must remain possible when several lots contain the same number."
+      }
+    ],
+    "checks": [
+      {
+        "from": "print",
+        "to": "match",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "intake",
+          "bench",
+          "printShop"
+        ],
+        "basis": "inference",
+        "note": "Both marks address the observed collision for new tags. The evidence does not establish that printing alone ensures reliable matching or that it is the only way to avoid a photo lookup."
+      },
+      {
+        "from": "identity",
+        "to": "match",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "intake",
+          "bench",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The pair can separate repairs if lot codes distinguish the lots sharing the rack. Code uniqueness across those lots is unverified. Photos helped previously but required a separate lookup."
+      }
+    ],
+    "question": null
+  }
+}

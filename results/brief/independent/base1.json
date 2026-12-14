@@ -1,0 +1,219 @@
+{
+  "T1": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request",
+          "means",
+          "limit"
+        ],
+        "text": "Use a single skip to exclude Alder Court from this Thursday’s food share text only.",
+        "refs": [
+          "request",
+          "run",
+          "deskRule"
+        ]
+      },
+      {
+        "id": "subscriptions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "directions",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "gate",
+        "roles": [
+          "reason"
+        ],
+        "text": "Alder Court’s only Thursday reminder says to collect from 5 to 7 pm at South Gate. The coordinator confirmed that this Thursday alone, collection moves to North Gate with everything else unchanged.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "Keep this Thursday’s reminder from directing Alder Court food share recipients to the wrong gate for collection.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception coincides exactly with the one collection for which the reminder names the wrong gate."
+      },
+      {
+        "id": "queue",
+        "roles": [
+          "observation"
+        ],
+        "text": "The handover queue view is a template and provides no live delivery information.",
+        "refs": [
+          "run"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "Skipping this run would withhold the text that names South Gate during the temporary move to North Gate."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "The template cannot establish whether anyone already received the text. Only coordinators may issue replacement directions, and their ability to change this run is unknown."
+      }
+    ],
+    "question": null
+  },
+  "T7": {
+    "nodes": [
+      {
+        "id": "preset",
+        "roles": [
+          "request",
+          "means",
+          "limit"
+        ],
+        "text": "Change the membership desk’s default export to the existing attendance preset.",
+        "refs": [
+          "request",
+          "wednesday"
+        ]
+      },
+      {
+        "id": "problem",
+        "roles": [
+          "reason"
+        ],
+        "text": "Staff use the default export to print a public check-in list on the shared desk printer, and the current list includes members’ home phone numbers.",
+        "refs": [
+          "tuesday"
+        ]
+      },
+      {
+        "id": "public",
+        "roles": [
+          "goal"
+        ],
+        "text": "Desk staff can print a public check-in list by default that retains names and member numbers without disclosing members’ phone numbers.",
+        "refs": [
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "The user identified home numbers on the public list as the problem and approved a preset that preserves both identifiers while excluding phone numbers."
+      },
+      {
+        "id": "district",
+        "roles": [
+          "request",
+          "goal",
+          "limit"
+        ],
+        "text": "Keep the full export available for the district office to import.",
+        "refs": [
+          "monday",
+          "tuesday",
+          "wednesday"
+        ]
+      },
+      {
+        "id": "correction",
+        "roles": [
+          "observation"
+        ],
+        "text": "Monday’s request for a shorter CSV assumed a ten-column import limit. On Tuesday the user withdrew that limit after confirming with the district clerk that the full export imports successfully.",
+        "refs": [
+          "monday",
+          "tuesday"
+        ]
+      },
+      {
+        "id": "fields",
+        "roles": [
+          "observation"
+        ],
+        "text": "The attendance preset includes names and member numbers and omits phone numbers.",
+        "refs": [
+          "wednesday"
+        ]
+      },
+      {
+        "id": "training",
+        "roles": [
+          "observation"
+        ],
+        "text": "The screenshot shows training settings and cannot establish the live desk configuration.",
+        "refs": [
+          "wednesday"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "preset",
+        "to": "public",
+        "type": "helps",
+        "refs": [
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "The list is printed from the default export, so the approved preset supplies the check-in identifiers while omitting the exposed numbers."
+      }
+    ],
+    "checks": [
+      {
+        "from": "preset",
+        "to": "public",
+        "sufficiency": "yes",
+        "necessity": "open",
+        "refs": [
+          "tuesday",
+          "wednesday"
+        ],
+        "basis": "inference",
+        "note": "Staff print from the default and the preset explicitly provides the required fields without phone numbers. The user requires this preset, but the evidence does not establish whether another default could deliver the same list."
+      }
+    ],
+    "question": null
+  }
+}

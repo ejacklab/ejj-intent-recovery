@@ -1,0 +1,303 @@
+{
+  "T2": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request"
+        ],
+        "text": "Skip Alder Court only for this Thursday’s food share text reminder.",
+        "refs": [
+          "request",
+          "run"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "Use a single skip and keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "authority",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "identity",
+        "roles": [
+          "observation"
+        ],
+        "text": "AC and Alder refer to Alder Court. Alder Gardens is a separate stop with different residents.",
+        "refs": [
+          "roster"
+        ]
+      },
+      {
+        "id": "gate",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s text still directs residents to the South Gate. The coordinator confirmed that collection moves to the North Gate for this Thursday only, with the 5 to 7 pm time and all other arrangements unchanged.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "observation"
+        ],
+        "text": "The handover queue is a template and shows no live delivery status.",
+        "refs": [
+          "run"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "Alder Court residents likely need to avoid being sent to the wrong gate by this Thursday’s reminder.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception matches the one collection for which the listed gate is wrong."
+      },
+      {
+        "id": "prior",
+        "roles": [
+          "challenge"
+        ],
+        "text": "If the text has already gone out, skipping the run cannot undo the South Gate directions residents received.",
+        "refs": [
+          "run",
+          "siteNotice",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The template cannot establish whether delivery has occurred."
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "type": "helps",
+        "to": "avoid",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "Excluding the property before dispatch would withhold the conflicting directions from its residents."
+      },
+      {
+        "from": "prior",
+        "type": "challenges",
+        "to": "skip",
+        "refs": [
+          "request",
+          "run"
+        ],
+        "basis": "inference",
+        "note": "A skip can prevent a future send but cannot recall a delivered text."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference",
+        "note": "Delivery status is unknown. A coordinator’s corrected message could in principle avoid the error, but no replacement for this run is established. The single skip remains requested."
+      }
+    ],
+    "question": null
+  },
+  "T8": {
+    "nodes": [
+      {
+        "id": "print",
+        "roles": [
+          "request"
+        ],
+        "text": "Put the lot code on both halves of each new repair tag.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "number",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep the repair number legible on each half.",
+        "refs": [
+          "printShop"
+        ]
+      },
+      {
+        "id": "stock",
+        "roles": [
+          "limit"
+        ],
+        "text": "Finish using the tags already printed and retain the same stock and perforation for the next batch.",
+        "refs": [
+          "printShop"
+        ]
+      },
+      {
+        "id": "split",
+        "roles": [
+          "observation"
+        ],
+        "text": "After separation, the long half stays with the instrument and the short half goes in the envelope with its removed parts. Both halves already carry the repair number.",
+        "refs": [
+          "intake"
+        ]
+      },
+      {
+        "id": "collision",
+        "roles": [
+          "reason"
+        ],
+        "text": "Repair numbers are unique only within a lot and restart at 01. Several lots share a drying rack. At reassembly, two envelopes and two instruments marked 04 forced the worker to consult intake photos to identify which tuning pegs belonged to which instrument.",
+        "refs": [
+          "intake",
+          "bench"
+        ]
+      },
+      {
+        "id": "key",
+        "roles": [
+          "means"
+        ],
+        "text": "The worker can compare the lot code and repair number together on the separated instrument and envelope halves.",
+        "refs": [
+          "request",
+          "intake",
+          "printShop"
+        ],
+        "basis": "inference",
+        "note": "The requested code accompanies the existing readable number on both sides of the split."
+      },
+      {
+        "id": "match",
+        "roles": [
+          "goal"
+        ],
+        "text": "The worker can reliably reunite each instrument with its own removed parts at reassembly.",
+        "refs": [
+          "request",
+          "intake",
+          "bench"
+        ],
+        "basis": "inference",
+        "note": "The worker had to recover the tuning peg matches from photos when the tags alone were ambiguous."
+      },
+      {
+        "id": "distinguish",
+        "roles": [
+          "part"
+        ],
+        "text": "The worker can distinguish instruments and envelopes with the same repair number from different lots on the shared rack without having to retrieve intake photos.",
+        "refs": [
+          "request",
+          "intake",
+          "bench"
+        ],
+        "basis": "inference",
+        "note": "The repeated 04 labels made photo lookup necessary, and each new half would carry the missing lot information."
+      }
+    ],
+    "edges": [
+      {
+        "from": "print",
+        "to": "key",
+        "type": "helps",
+        "refs": [
+          "request",
+          "intake",
+          "printShop"
+        ],
+        "basis": "inference",
+        "note": "Each half would retain both identifiers after tearing."
+      },
+      {
+        "from": "key",
+        "to": "match",
+        "type": "helps",
+        "refs": [
+          "intake",
+          "bench",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The lot identifies the numbering sequence in which the repair number is unique, allowing corresponding halves to be paired."
+      },
+      {
+        "from": "match",
+        "to": "distinguish",
+        "type": "includes",
+        "refs": [
+          "bench",
+          "intake",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Reliable matching on this rack must account for duplicate numbers across lots."
+      }
+    ],
+    "checks": [
+      {
+        "from": "print",
+        "to": "match",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "printShop",
+          "bench",
+          "intake"
+        ],
+        "basis": "inference",
+        "note": "New tags address the duplicated numbers if lot codes distinguish the lots. Already printed tags remain in use. Photos recovered a match, but the evidence gives no other way to match without that lookup."
+      },
+      {
+        "from": "key",
+        "to": "match",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "intake",
+          "bench",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The pair resolves the reported collision if the lot codes differ. Their uniqueness is unstated, and the only demonstrated fallback requires photos."
+      }
+    ],
+    "question": null
+  }
+}

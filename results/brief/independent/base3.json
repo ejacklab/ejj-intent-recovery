@@ -1,0 +1,125 @@
+{
+  "T3": {
+    "nodes": [
+      {
+        "id": "skip",
+        "roles": [
+          "request"
+        ],
+        "text": "Skip Alder Court only in this Thursday’s food share text reminder run.",
+        "refs": [
+          "request",
+          "run"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "Use a single skip and keep recurring subscriptions intact.",
+        "refs": [
+          "deskRule",
+          "request"
+        ]
+      },
+      {
+        "id": "property",
+        "roles": [
+          "observation"
+        ],
+        "text": "AC and Alder both refer to Alder Court. Alder Gardens is a separate stop with different residents.",
+        "refs": [
+          "roster"
+        ]
+      },
+      {
+        "id": "authority",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only site coordinators may issue replacement directions.",
+        "refs": [
+          "deskRule"
+        ]
+      },
+      {
+        "id": "collection",
+        "roles": [
+          "limit"
+        ],
+        "text": "Collection still runs from 5 to 7 pm. Only the gate changes, and only for this Thursday.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "mismatch",
+        "roles": [
+          "reason"
+        ],
+        "text": "This week’s reminder says South Gate, but the site coordinator confirmed North Gate for this Thursday’s collection.",
+        "refs": [
+          "run",
+          "siteNotice"
+        ]
+      },
+      {
+        "id": "avoid",
+        "roles": [
+          "goal"
+        ],
+        "text": "The user likely wants to prevent this Thursday’s reminder from directing Alder Court residents to the wrong gate for food collection.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "The requested exception matches the one Thursday when the gate in the only applicable reminder conflicts with the confirmed collection arrangements."
+      },
+      {
+        "id": "delivery",
+        "roles": [
+          "observation"
+        ],
+        "text": "The handover queue view is a template and gives no live delivery information.",
+        "refs": [
+          "run"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "type": "helps",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice"
+        ],
+        "basis": "inference",
+        "note": "Excluding Alder Court from the run would withhold the incorrect South Gate directions from any recipients still awaiting that text."
+      }
+    ],
+    "checks": [
+      {
+        "from": "skip",
+        "to": "avoid",
+        "sufficiency": "open",
+        "necessity": "no",
+        "note": "A skip could not undo an earlier delivery, and the template gives no live status. If the run carried correct coordinator-issued directions, it could also avoid misdirection. The user specifically requested a skip.",
+        "refs": [
+          "request",
+          "run",
+          "siteNotice",
+          "deskRule"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  }
+}
