@@ -11,7 +11,8 @@ references:
 ---
 # Which structure fits Value-Focused Thinking?
 
-Design review for EJJ Intent Recovery. Read the [proposed loop](vft-intent-loop.md) and the [case diagrams](vft-case-traces.md).
+This study compares four ways to represent the [proposed algorithm](vft-intent-loop.md).
+The [case diagrams](vft-case-traces.md) show the evidence behind the examples.
 
 ## Recommendation
 
@@ -33,7 +34,7 @@ flowchart TD
     class C gap
 ```
 
-The graph and hybrid preserved the same links in every run.
+The graph and hybrid preserved all links in every network in the study.
 The hybrid adds a way to inspect them. The runs did not measure reading speed or user preference.
 
 A review of the bridge request needs both views.
@@ -42,7 +43,7 @@ Prompt treatment describes part of success. It is a different relation.
 
 ## Results of the comparison
 
-I annotated the evidence and links before I compared the case structures.
+The study used manual annotations for the evidence and links in each case.
 A Python loop encoded each input, decoded it and compared the node IDs and directed links.
 A structure passed only if it preserved the complete set.
 The comparison used means–end links. All four structures had the same evidence and other annotations.
@@ -179,7 +180,7 @@ Follow incoming links. Keep every original link, including the links inside a cy
 | First | 1 | 2 | 468 |
 | Revised | 1 | 1 | 0 |
 
-Both versions preserved all links in all three sets.
+Both display rules preserved all links in the 26 nonempty stages and both sets of generated networks.
 The reference position can still vary. Use a stable sort for a consistent drawing.
 A display entry has no special status as a user goal.
 

@@ -6,13 +6,16 @@ category: architecture-and-design
 severity: consider
 checks: []
 references:
-  - ejj.intent-recovery.design
   - ejj.intent-recovery.vft-structures
   - ejj.intent-recovery.vft-traces
 ---
 # Recover intent with Value-Focused Thinking
 
-Proposal for design review. See the [comparison](vft-structure-comparison.md) and [worked cases](vft-case-traces.md).
+This proposal uses one directed graph to record how a request relates to the user's objectives.
+The graph connects means to ends and identifies what each end includes.
+Trees and forests show paths through the same graph.
+
+See the [structure comparison](vft-structure-comparison.md) and [worked cases](vft-case-traces.md).
 The [accepted v0.1 skill](../../src/skills/ejj-intent-recovery/SKILL.md) is unchanged.
 
 ## Start with the evidence
@@ -38,8 +41,9 @@ flowchart TD
     class F,I focus
 ```
 
-The earlier [G2 design](intent-recovery-v0.1.md#g2-investigate-the-motivating-need) uses four questions.
-This proposal removes that filter. A statement can support several conclusions or remain unassigned.
+Consider what each statement adds before assigning it a role.
+A statement can support several conclusions or remain unassigned.
+Keep it available when a later correction changes its meaning.
 A complaint can reveal a valued outcome. An instruction can leave that outcome open.
 
 An objective describes a change the speaker values. A means helps achieve another objective.
@@ -165,8 +169,7 @@ flowchart TD
     class H result
 ```
 
-The graph can replace WHAT and WHY as the starting point for reasoning.
-The existing fields can still summarize the result.
+Use the graph to investigate the need. Use the v0.1 fields only to summarize the result for an existing consumer.
 Keep each source with the claim it supports. Distinguish explicit evidence from inference.
 
 | View | Content |
@@ -175,9 +178,12 @@ Keep each source with the claim it supports. Distinguish explicit evidence from 
 | WHY | The supported reason, obstacle or purpose. Qualify a material inference. Use `null` if no reason has support. |
 | UNCERTAINTY | Missing meaning and unresolved alternatives. Keep the original observation if no intent is established. |
 
-Use `AMBIGUOUS` for incompatible supported results. Use `UNRESOLVED` when no result has support.
-Use `PARTIAL` for a known request with an unknown goal, a missing reason or a material gap.
-Use `RESOLVED` when the result and reason have support and no material gap remains.
+For a [v0.1 response](../../src/skills/ejj-intent-recovery/SKILL.md#contract), use the first applicable status.
+
+1. `AMBIGUOUS` applies when supported readings require different results. Retain the common facts and each distinct alternative.
+2. `UNRESOLVED` applies when neither a goal nor a requested result has support. Keep the observation and the gap.
+3. `PARTIAL` applies when a result is known but its purpose or another material detail remains open.
+4. `RESOLVED` applies when the result and reason have support and no material gap remains.
 
 Ask only if the answer changes the intended result.
 A bare observation or a missing reason alone needs no question.

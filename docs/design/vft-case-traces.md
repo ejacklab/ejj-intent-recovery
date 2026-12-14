@@ -47,9 +47,9 @@ Removing B5 or B6 alone kept the goal and one challenge.
 
 ## Why the first-principles question mattered
 
-The first run used three messages from the exchange.
+The first run used three messages about a redesign that had failed several times.
 The follow-up included the earlier design instruction P0.
-The diagram separates what the user stated from the link I inferred.
+Solid arrows show the exchange and its stated purpose. Dotted arrows show the inferred connection.
 
 ```mermaid
 flowchart TD
@@ -188,7 +188,8 @@ flowchart TD
 The run covered 15 cases and 27 cumulative stages.
 A stage includes the previous evidence in that case, with any explicit corrections.
 An annotation gives the source, its relation and the basis for an inference.
-The program checked references and followed those relations. It did not infer meaning from text.
+The program checked references and followed the annotated relations.
+This replay measured structural preservation. The proposal still needs a semantic evaluation on user messages.
 
 | Cases | Stages | Structure of the final means network |
 | --- | ---: | --- |
@@ -210,6 +211,6 @@ Four were final stages. This comparison measures agreement with the annotations.
 The additional conversation and map probes are outside these counts.
 
 The bridge, branch, report and question come from the user.
-The repository supplies [T and M](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/tests/repair/hidden.json)
-and [C](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/tests/confirmation/hidden.json).
+The repository supplies [T and M from repair cases V3 and V7](../../tests/repair/hidden.json)
+and [C from confirmation case V6](../../tests/confirmation/hidden.json).
 The remaining eight cases are constructed examples.

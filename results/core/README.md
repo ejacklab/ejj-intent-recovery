@@ -1,6 +1,8 @@
-# Revised v0.1 — NOT ACCEPTED
+# Core evaluation of v0.1
 
-The [frozen gate](../../docs/history/core-protocol.md) requires 7/8 uncertainty judgments. The candidate earned 6. No retuning or repeat. Earlier results are historical only.
+This candidate failed. See [confirmation](../confirmation/README.md) for the later release decision.
+
+The [frozen gate](https://github.com/ejacklab/ejj-intent-recovery/blob/7437d74ea85ede89458dfe7c5ec7d0e353085a4e/docs/acceptance/cases-v0.1.md) requires 7/8 uncertainty judgments. The candidate earned 6. The original score stands. The later rounds used new validation cases.
 
 ## Independent assessment
 
@@ -19,8 +21,8 @@ The candidate beat paraphrasing on crate traceability (V1) and return planning (
 
 - D2 asked about a duplicate receipt entry when the rubric required observation alone. Prior and 666 avoided that question.
 - V2 states the inferred ferry purpose without qualifying the prose. The envelope does label the reason as inference, invisible to the blinded reviewer. All methods missed uncertainty here.
-- V4 correctly identifies the compliance assessment and purpose. Only the earlier PR requested the missing evidence. The hidden rubric requires asking for execution inputs despite clear intent, in tension with the revised scope. The score stands. Future benchmarks should separate missing fulfillment evidence from missing intent and clarify why V3 requires a question while D2 does not.
-- V3 improved over prior and 666 by asking what help was wanted. V5 preserved both readings and clarified the intended target.
+- V4 correctly identifies the compliance assessment and purpose. Only the earlier PR requested the missing evidence. The hidden rubric requires asking for execution inputs despite clear intent, in tension with the revised scope. The score stands. The [repair rubric](../../docs/acceptance/cases-v0.1.md) separates missing fulfillment evidence from uncertainty about intent. It also treats D2 and D-V3 consistently.
+- Under this original rubric, V3 earned credit for asking what help was wanted. V5 preserved both readings and clarified the intended target.
 
 ## Audit trail
 
@@ -28,15 +30,14 @@ Independent isolated fixture author supplied a sealed digest. Specification and 
 
 See literal.json, 666.json, prior.json and candidate.json for structured outcomes. All 56 passed native structural checks. Map each review.json array position through key.json for per-case method identity. Seven digits represent WRUIAQC in protocol order. All case-level failures and explanations are available via the score command. The retired context procedure was excluded. Original fixtures have only archival regression checks.
 
-## Commands
+## Inspect the saved run
 
 ```sh
-sha256sum -c tests/frozen.sha256
 sha256sum -c tests/core/frozen.sha256
-node tools/evaluate.mjs /tmp/core1 /tmp/verified-refs
 node tools/progress.mjs results/core/progress.jsonl
 node tools/score.mjs results/core
-REFERENCE_DIR=/tmp/verified-refs node --test tests/*.test.mjs
 ```
 
-Use fresh directories for reproduction and follow the root README host protocol. The measured run used only 666.md from the reference directory. Run artifacts copied from /tmp/core1. Five valid attempts including review, no skipped, unfinished or never-started calls. All 22 deterministic tests passed, including interruption, transport probes and schema checks. These tests establish mechanics only.
+The original run used the [core runner](https://github.com/ejacklab/ejj-intent-recovery/blob/7437d74ea85ede89458dfe7c5ec7d0e353085a4e/tools/evaluate.mjs).
+All five attempts completed with valid outputs. All 22 deterministic checks passed.
+The current acceptance command expects the later twelve-case format.

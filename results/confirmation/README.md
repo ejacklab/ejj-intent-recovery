@@ -1,4 +1,6 @@
-# Confirmation — accepted against frozen v0.1 criteria
+# Confirmation of the released v0.1 skill
+
+The skill passed the frozen criteria. This decision covers the [v0.1 instructions](../../src/skills/ejj-intent-recovery/SKILL.md) only.
 
 The [criteria](../../docs/acceptance/cases-v0.1.md) were fixed at 5943d0c. The [original 6/8 uncertainty failure](../core/README.md) and [failed first repair](../repair/README.md) stand. The second repair distinguishes the certainty of a constraint from the likelihood of the speaker's purpose. An independent author sealed the new fixture digest at cc4aec3 before implementation a2a4271. The runner tested 1bd926785af62e4a5bf9b6cb0775fe79d27375a1 after fixture release. No subsequent change to the skill, inputs or thresholds.
 
@@ -17,15 +19,17 @@ The [criteria](../../docs/acceptance/cases-v0.1.md) were fixed at 5943d0c. The [
 
 Four fresh GPT-6 Codex subagents with identical inherited defaults, no history or settings overrides, each answered one batch of four focused and eight unseen inputs. A fifth isolated reviewer saw only case text, rubrics and normalized answers shuffled separately per case. The reviewer had no mapping or source labels. Isolation was by instruction, with possible stylistic clues. One judge, common model family, no controlled seed and a shared batch per method limit generalization. No candidate tuning on confirmation. All 48 outputs passed native structure checks independently of semantics.
 
-The runner used the root README host protocol. Source 666.md was verified against its pinned digest. Each model dispatch had one attempt ID, including review. All five finished valid. No skipped or outstanding calls. Files literal.json, 666.json, prior.json and candidate.json contain parsed case answers. Match review.json positions to key.json for individual verdicts. The scorer reports every miss in WRUIAQC order per the protocol.
+The runner used the [host-assisted procedure](../../tests/README.md#host-assisted-calls). Source 666.md was verified against its pinned digest. Each model dispatch had one attempt ID, including review. All five finished valid. No skipped or outstanding calls. Files literal.json, 666.json, prior.json and candidate.json contain parsed case answers. Match review.json positions to key.json for individual verdicts. The scorer reports every miss in WRUIAQC order per the protocol.
+
+Run these commands from the repository root to inspect the recorded verdicts.
 
 ```sh
-node tools/evaluate.mjs /tmp/confirm3 /tmp/verified-refs
-# Archived the completed run in results/confirmation
+sha256sum -c tests/confirmation/frozen.sha256
 node tools/progress.mjs results/confirmation/progress.jsonl
 node tools/score.mjs results/confirmation
 node tools/accept.mjs results/confirmation
-REFERENCE_DIR=/tmp/verified-refs node --test tests/*.test.mjs
 ```
 
-Use a fresh directory for a replay. The deterministic suite passed 30/30 including failure and interruption handling. The acceptance command replays independent verdicts. The skill was exercised directly by the evaluation agents and copied to a temporary project for installation verification. No plugin was replaced.
+The original deterministic suite passed 30/30 checks, including failure and interruption handling.
+The evaluation agents used the skill directly. Installation verification used a temporary project.
+See the [evaluation guide](../../tests/README.md) for a fresh run.

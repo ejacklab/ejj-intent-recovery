@@ -1,12 +1,36 @@
-# EJJ Intent Recovery v0.1
+# EJJ Intent Recovery
 
-**Passed the frozen v0.1 acceptance criteria.** See [results and limitations](results/confirmation/README.md).
+Intent Recovery identifies the result that would satisfy the user, the evidence for that result and any uncertainty that matters.
+It stops at interpretation. It does not grant permission to act.
 
-An opt-in AI skill for identifying a satisfying outcome, its evidenced practical reason and material uncertainties. It distinguishes candidate meanings from authority to act. No runtime dependencies for the skill itself. Existing EJJ governance and plugin installation remain separate.
+## Design under review
 
-## Install and invoke
+The proposed algorithm uses Value-Focused Thinking (VFT).
+A directed graph connects actions, intermediate objectives and outcomes the user values.
+Each link carries its evidence. Trees and forests show selected paths through the graph.
 
-In a Codex project that should use the skill, set REPO to the absolute path of this checkout. Run from the destination project root. The copy fails if a skill directory already exists.
+| Start here | What to look for |
+| --- | --- |
+| [Proposed algorithm](docs/design/vft-intent-loop.md) | How the agent follows evidence, challenges a proposed solution and stops when support runs out. |
+| [Worked examples](docs/design/vft-case-traces.md) | Why a working bridge can still leave patients without timely care, and how to retain a request when its purpose is unclear. |
+| [Structure comparison](docs/design/vft-structure-comparison.md) | Which links a tree, forest, graph or hybrid can preserve. |
+
+The graph and hybrid preserved every link in all 26 nonempty case networks.
+The study used manually interpreted examples. It did not measure how accurately an AI discovers intent.
+The graph algorithm is a design proposal. The installed skill still uses v0.1.
+
+## Released skill
+
+The [v0.1 skill](src/skills/ejj-intent-recovery/SKILL.md) passed its [frozen acceptance criteria](docs/acceptance/cases-v0.1.md).
+The [release specification](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/docs/design/intent-recovery-v0.1.md) records the ten requirements for that version.
+On eight fresh cases, the reviewer credited both the result and the reason in seven cases.
+The [confirmation report](results/confirmation/README.md) describes the missed reason and the limits of that result.
+
+### Install
+
+The skill is a standalone Markdown file. It needs no runtime package.
+In the destination Codex project, set `REPO` to the absolute path of this checkout.
+The commands stop before copying if the destination skill directory already exists.
 
 ```sh
 REPO=/path/to/ejj-intent-recovery
@@ -14,57 +38,43 @@ dest=.agents/skills/ejj-intent-recovery
 mkdir -p .agents/skills && mkdir "$dest" && cp "$REPO/src/skills/ejj-intent-recovery/SKILL.md" "$dest/"
 ```
 
-Start a new session. Invoke explicitly, e.g. `$ejj-intent-recovery Interpret this request only: "Fix the build."` Expect a working build as WHAT, null WHY and no question. For a structured request try the following input with the same invocation.
+Start a new session. The local copy leaves the EJJ plugin unchanged.
+
+### Invoke
+
+```text
+$ejj-intent-recovery Interpret this request only. "Fix the build."
+```
+
+The requested result is a working build. The message gives no reason.
+Expect `PARTIAL`, a null `WHY` and no question.
+
+For a request with context, pass the following object after the skill name.
+Use unique source IDs and reserve `request` for the user message.
 
 ```json
 {"request":"Go ahead.","context":{"agent":"Archive the notes or email them?"},"evidence":{}}
 ```
 
-Expect null WHAT, AMBIGUOUS, two supported alternatives and one question. Use unique source keys distinct from request. The [skill](src/skills/ejj-intent-recovery/SKILL.md) defines the envelope and four statuses. Consumers must independently verify scope, authority and evidence. See the [revised design](docs/design/intent-recovery-v0.1.md) and [evaluation report](results/confirmation/README.md).
+The intended action is unclear. Expect `AMBIGUOUS`, a null `WHAT`, both alternatives and one question.
 
-## Reproduce checks
+The skill returns JSON with two objects.
+`intent` holds `WHAT`, `WHY` and `UNCERTAINTY`.
+`disambiguation` holds the status, evidence, alternatives and optional question.
+The [contract](src/skills/ejj-intent-recovery/SKILL.md#contract) defines all four statuses.
 
-Use Linux with Git, Node.js 24, Bash, coreutils and authenticated GitHub CLI for fetching references. From a clean checkout run
+## Verify v0.1
+
+From the repository root, use Node.js 24 and GNU coreutils.
 
 ```sh
-sha256sum -c tests/frozen.sha256
 sha256sum -c tests/confirmation/frozen.sha256
 node --test tests/*.test.mjs
-refs=$(mktemp -d)/refs
-bash tools/references.sh "$refs"
-REFERENCE_DIR="$refs" node --test tests/*.test.mjs
 node tools/progress.mjs results/confirmation/progress.jsonl
 node tools/score.mjs results/confirmation
 node tools/accept.mjs results/confirmation
 ```
 
-The offline suite checks stored results, schema and progress. REFERENCE_DIR adds two driver fault tests. For one output, import `check(output,input)` from tools/check.mjs. It throws on contract errors and references outside supplied source IDs. It cannot verify meaning, truth, source authenticity or approval.
-
-## Run matched evaluation
-
-Use fresh output directories and a clean committed skill, runner and fixtures. Each of four parallel generation attempts is **one batch** of all frozen inputs, with one skill text, no answer keys and no shared conversation. Use the same model, settings and tool policy for each. Record model identity, settings and reviewer verdicts alongside the result. See [protocol](docs/acceptance/cases-v0.1.md).
-
-For automated calls set MODEL_DRIVER to an executable accepting the batch prompt on stdin and returning only the JSON answer on stdout. Example with a configured Codex CLI and an available model in MODEL
-
-```sh
-driver=$(mktemp)
-cat > "$driver" <<'DRIVER'
-#!/bin/sh
-exec codex exec --ephemeral --skip-git-repo-check --sandbox read-only -C "$(mktemp -d)" -m "${MODEL:?set MODEL}" -
-DRIVER
-chmod +x "$driver"
-out=$(mktemp -d)/run
-MODEL_DRIVER="$driver" node tools/evaluate.mjs "$out" "$refs"
-node tools/progress.mjs "$out/progress.jsonl"
-```
-
-The driver has a five-minute timeout. Use only trusted drivers and synthetic inputs. The matched run used this host-assisted mode. Use a full clone containing previous v0.1 commit 8f1f24b for the prior baseline.
-
-```sh
-out=$(mktemp -d)/run
-node tools/evaluate.mjs "$out" "$refs"
-```
-
-The runner prints a private staging directory. The first four tasks generate answers. After all four validate, a fifth, independent reviewer receives shuffled answers with source labels and schema removed. Give that agent access only to review.txt. Never show it key.json. A failed generation skips review. Run `node tools/score.mjs "$out"` after completion. From another shell set stage to that path. For each id (literal, 666, prior, candidate, then review when ready), touch "$stage/$id.start" immediately before dispatch, wait for the started acknowledgment and launch one fresh isolated model agent. Instruct it to read only "$stage/$id.txt", answer directly in "$stage/$id.json", then touch "$stage/$id.done" to signal completion. On call error signal done without a JSON file. Never reuse staging or result directories. Discard private staging files after review. Only structured case outputs are retained in the run directory separately from metadata. Inspect outputs before sharing.
-
-Append IDs after the refs argument to explicitly skip them. A nonzero exit signals incomplete or invalid batches. Inspect progress even after interruption with the summary command above. finished includes valid, malformed and error. noResult means started but lacking a result, notStarted means never dispatched, and skipped means explicitly omitted. Investigate uncertain calls before retrying in a new run. Preserve prior logs. The helper is byte-identical to [666 at 5d72aed](https://github.com/661818yijack/666/blob/5d72aeddd093caa8090857a2d8e3c4ec84f3ee0d/tools/progress.mjs).
+These commands check the fixtures and replay saved verdicts. They make no model calls.
+See the [evaluation guide](tests/README.md) for fresh calls and interruption recovery.
+The [results index](results/README.md) separates confirmation from earlier runs.
