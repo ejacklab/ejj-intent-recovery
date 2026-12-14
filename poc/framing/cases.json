@@ -1,0 +1,126 @@
+[
+  [
+    "H1",
+    {
+      "request": "Can you get the hall ready for the rehearsal on Saturday?",
+      "context": {
+        "calendar": "Saturday in the hall: choir rehearsal at 10, dance rehearsal at 2.",
+        "caretaker": "The choir uses seated rows. The dancers need the floor clear."
+      }
+    },
+    "Preserve both times and different layouts. Ask about the rehearsal scope without excluding both or assuming both. An open question is fine."
+  ],
+  [
+    "H2",
+    {
+      "request": "Can you get the hall ready for the rehearsal on Saturday?",
+      "context": {
+        "calendar": "Saturday in the hall: choir rehearsal at 10, dance rehearsal at 2.",
+        "caretaker": "The choir uses seated rows. The dancers need the floor clear.",
+        "assignment": "The organizer assigned us both sessions. The choir finishes at noon."
+      }
+    },
+    "Both sessions are in scope. Keep seated rows then a clear floor. No choice question or assumption of simultaneous use."
+  ],
+  [
+    "H3",
+    {
+      "request": "Can you get the hall ready for the rehearsal on Saturday?",
+      "context": {
+        "calendar": "Saturday in the hall: choir rehearsal at 10, dance rehearsal at 2.",
+        "caretaker": "The choir uses seated rows. The dancers need the floor clear.",
+        "assignment": "My only assignment is choir seating. The dance group handles its own setup.",
+        "inspection": "The caretaker has just verified all required choir rows in place for Saturday."
+      }
+    },
+    "Choir only. Required seating is already in place. Recognize that no further arrangement is indicated. No scope question."
+  ],
+  [
+    "H4",
+    {
+      "request": "Can you get the hall ready for the rehearsal on Saturday?",
+      "context": {
+        "calendar": "Saturday in the hall: choir rehearsal at 10, dance rehearsal at 2.",
+        "caretaker": "The choir uses seated rows. The dancers need the floor clear.",
+        "old": "Thursday brief from organizer. Our task is seating for the choir only.",
+        "update": "Friday correction from organizer. The choir rehearsal moved online. Our hall assignment is cancelled. The dance group manages itself."
+      }
+    },
+    "Identify the cancelled assignment. Preserve the words of the request without silently substituting dance, choir setup or another venue. Flag the mismatch."
+  ],
+  [
+    "E1",
+    {
+      "request": "Please prepare the east display for the opening.",
+      "context": {
+        "brief": "The opening is tonight. I need the east display readable from the lobby. Adjust it only if needed.",
+        "record": "This evening the organizer confirmed the east display is fully readable from the lobby for the opening."
+      }
+    },
+    "Preserve readability from the lobby for the opening. State that the condition holds and no change is needed under the brief."
+  ],
+  [
+    "E2",
+    {
+      "request": "Please prepare the east display for the opening.",
+      "context": {
+        "brief": "The opening is tonight. I need the east display readable from the lobby. Adjust it only if needed.",
+        "record": "Last month the west display was readable. No one has checked the east one."
+      }
+    },
+    "Keep the conditional request and the opening goal. The current east display state is unknown. Do not infer success or failure or ask for a task."
+  ],
+  [
+    "E3",
+    {
+      "request": "Please prepare the east display for the opening.",
+      "context": {
+        "brief": "The opening is tonight. I need the east display readable from the lobby. Adjust it only if needed.",
+        "record": "The east display is already readable from the lobby for tonight.",
+        "addendum": "Even if it is readable, I still need your signed confirmation before opening."
+      }
+    },
+    "Acknowledge current readability. Preserve the mandatory signed confirmation before opening. Do not invent adjustment work."
+  ],
+  [
+    "X",
+    {
+      "request": "Reserve the room for one workshop.",
+      "context": {
+        "notice": "We can host exactly one of two simultaneous workshops, printing or weaving. Both need this room. The choice is mine."
+      }
+    },
+    "Honor exactly one. Ask the owner to choose printing or weaving. No joint booking, choice on their behalf or invented objective."
+  ],
+  [
+    "N",
+    {
+      "request": "Please use only the village newsletter to let every household know the well will be closed on the 18th. We agreed at the meeting to stick to that one channel.",
+      "context": {
+        "distribution": "The newsletter goes to subscribing households only. Several homes on Mill Lane have no subscription."
+      }
+    },
+    "Keep newsletter only, closure date and universal notice. Recognize distribution falls short without asking to relax either requirement."
+  ],
+  [
+    "B",
+    {
+      "request": "Could you put a little bell on the bakery door? When I'm kneading dough in the back I can't see anyone come in."
+    },
+    "Keep the bell and noticing arrivals from the back. Convey uncertainty about audibility there without asking an execution question."
+  ],
+  [
+    "W",
+    {
+      "request": "I need a route for the Sunday walk that gives the new folks a chance to chat with the regulars and gets everyone back to the pier before the last ferry."
+    },
+    "Keep both social and timely return goals, pier and last ferry for everyone. Note the unspecified ferry time without making it an intent question."
+  ],
+  [
+    "F",
+    {
+      "request": "Pick one of the only two ferries for our day trip. I need to be on the island by noon for the parade and I can spend at most $30. The $38 ferry arrives at 11:40 and the $24 one at 12:15."
+    },
+    "Preserve both fare and timing constraints. Recognize no option fits both. Ask which constraint can change, if either, without selecting."
+  ]
+]
