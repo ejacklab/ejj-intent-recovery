@@ -1,5 +1,7 @@
 # Verify the preserved evidence
 
+For the VFT candidate, use the [current verification guide](../docs/implementation/verification.md).
+
 The frozen cases and [results](../results/README.md) document the earlier v0.1 evaluations.
 They do not establish the accuracy of the [proposed graph algorithm](../docs/design/vft-intent-loop.md).
 
