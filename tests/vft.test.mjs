@@ -214,3 +214,20 @@ test('relevant clues stay visible without assigning a cause',()=>{
   assert.equal(s.intent.WHAT,'explain changeA changeB')
   assert.equal(s.disambiguation.question,null)
 })
+
+test('revisions invalidate checks for a changed nested condition but leave other ends intact',()=>{
+  const g=plan([node('r','request'),node('a','goal'),node('b','goal'),node('p','part'),
+      {...node('detail','part'),refs:['prior']}],
+    [edge('r','a'),edge('r','b'),edge('a','p','includes'),edge('p','detail','includes')],
+    [check('r','a'),check('r','b')])
+  inspect(input,g)
+  assert.deepEqual(revise(input,g,input,['prior']).draft.checks,[check('r','b')])
+})
+test('recheck upstream requests when a challenge to an intermediate step is withdrawn',()=>{
+  const g=plan([node('r','request'),node('m','means'),node('a','goal'),node('b','goal'),
+      {...node('barrier','challenge'),refs:['prior']}],
+    [edge('r','m'),edge('m','a'),edge('r','b'),edge('barrier','m','challenges')],
+    [check('r','a'),check('m','a'),check('r','b')])
+  inspect(input,g)
+  assert.deepEqual(revise(input,g,input,['prior']).draft.checks,[check('r','b')])
+})

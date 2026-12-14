@@ -1,0 +1,1108 @@
+{
+  "D1": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Fix the branch again.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "u",
+        "roles": [
+          "gap"
+        ],
+        "text": "The request does not identify what is wrong with the branch or what a successful fix would restore.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "What would be different about the branch once it is fixed?"
+  },
+  "D2": {
+    "nodes": [
+      {
+        "id": "o",
+        "roles": [
+          "observation"
+        ],
+        "text": "The sales report still includes cancelled orders.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "u",
+        "roles": [
+          "gap"
+        ],
+        "text": "The user gives no requested action or intended result for the report.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "D3": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Build a stronger steel bridge.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "The existing bridge keeps breaking, and the group crosses it to take patients to the hospital.",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "id": "x",
+        "roles": [
+          "means"
+        ],
+        "text": "The group can reliably cross the bridge with patients when they get sick.",
+        "refs": [
+          "chief",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Repeated breakages threaten the crossing used for patient transport."
+      },
+      {
+        "id": "h",
+        "roles": [
+          "means"
+        ],
+        "text": "The group can get sick patients to the hospital.",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "Patients can receive urgent hospital treatment in time whenever they get sick.",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "The group names urgent treatment as the purpose and says a two-hour ambulance delay would defeat it."
+      },
+      {
+        "id": "d",
+        "roles": [
+          "challenge"
+        ],
+        "text": "Even a perfect bridge would leave the problem unresolved if the ambulance took two hours.",
+        "refs": [
+          "challenge"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "x",
+        "type": "helps",
+        "refs": [
+          "request",
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "Greater strength is aimed at keeping the repeatedly breaking crossing usable."
+      },
+      {
+        "from": "x",
+        "to": "h",
+        "type": "helps",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "from": "h",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "from": "d",
+        "to": "r",
+        "type": "challenges",
+        "refs": [
+          "challenge",
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "A two-hour ambulance delay could still prevent timely treatment even with a perfect bridge. The evidence does not establish that a stronger steel bridge is indispensable."
+      },
+      {
+        "from": "x",
+        "to": "g",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "A reliable crossing would still leave the stated ambulance delay possible. The group does not say whether this is the only route to treatment."
+      },
+      {
+        "from": "h",
+        "to": "g",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "Arrival alone does not establish timely treatment if the ambulance takes two hours. Whether transport by this group is required is unknown."
+      }
+    ],
+    "question": null
+  },
+  "D4": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Use the corrected image on the cover only.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "l",
+        "roles": [
+          "limit"
+        ],
+        "text": "Leave all inside pages unchanged.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "o",
+        "roles": [
+          "observation"
+        ],
+        "text": "Two corrections have equally identifying labels. One changes the color and one repairs the stars.",
+        "refs": [
+          "images"
+        ]
+      },
+      {
+        "id": "a",
+        "roles": [
+          "option"
+        ],
+        "text": "If the color correction is intended, use the image with the changed color on the cover alone.",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "The color change is one of two equally labelled versions."
+      },
+      {
+        "id": "b",
+        "roles": [
+          "option"
+        ],
+        "text": "If the star correction is intended, use the image with repaired stars on the cover alone.",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "The star repair is the other equally labelled version."
+      },
+      {
+        "id": "u",
+        "roles": [
+          "gap"
+        ],
+        "text": "The shared label does not identify which correction the user wants on the cover.",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "Both versions match the singular description."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "a",
+        "type": "helps",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "This version could fulfill the cover request if it is the intended correction."
+      },
+      {
+        "from": "r",
+        "to": "b",
+        "type": "helps",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "This version could fulfill the cover request if it is the intended correction."
+      }
+    ],
+    "checks": [],
+    "question": "Which correction should go on the cover, the color change or the star repair?"
+  },
+  "V1": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Sketch a tiny initials stamp the user can press into wet clay under each bowl.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "m",
+        "roles": [
+          "means"
+        ],
+        "text": "The user can mark the underside of each wet clay bowl with their initials.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "Twice the user has taken home someone else’s nearly identical bowl from the studio’s shared kiln.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "The user can recognize their own bowl among nearly identical ones at the shared kiln and take the right one home.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user pairs two mix-ups with a request for a distinctive personal mark."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "m",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The requested sketch would guide creation of the stamp for marking bowls."
+      },
+      {
+        "from": "m",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "A personal mark could distinguish bowls that otherwise look nearly identical at pickup."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The sketch could support identification, but its effectiveness at pickup and the need for this particular design are untested."
+      },
+      {
+        "from": "m",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The mark could distinguish similar bowls. Its reliability at pickup and whether it is the only way to recognize the bowl are unknown."
+      }
+    ],
+    "question": null
+  },
+  "V2": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Show the user how to cut a distinctive pattern of little notches in the foot ring while the clay is soft using only their trimming tool.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "l",
+        "roles": [
+          "limit"
+        ],
+        "text": "The user wants to use only their trimming tool.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "m",
+        "roles": [
+          "means"
+        ],
+        "text": "The user can give each bowl a distinctive pattern of small foot-ring notches while the clay is soft.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "Twice the user has taken home someone else’s nearly identical bowl from the studio’s shared kiln.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "The user can recognize their own bowl among nearly identical ones at the shared kiln and take the right one home.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user pairs two mix-ups with a request for a distinctive personal mark."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "m",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The requested instruction would teach the user to make the notches."
+      },
+      {
+        "from": "m",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "A personal mark could distinguish bowls that otherwise look nearly identical at pickup."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The lesson could support identification, but pickup success and the need for this exact method are untested."
+      },
+      {
+        "from": "m",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The mark could distinguish similar bowls. Its reliability at pickup and whether it is the only way to recognize the bowl are unknown."
+      }
+    ],
+    "question": null
+  },
+  "V3": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Help the user choose one washable mat for just inside the back door.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "l",
+        "roles": [
+          "limit"
+        ],
+        "text": "The choice must be a single washable mat for the inside of the back entrance.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "The dog skids on the tiles when he comes in wet.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "p",
+        "roles": [
+          "reason"
+        ],
+        "text": "The user is tired of cleaning muddy paw prints all the way to the sofa.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "The wet dog can enter through the back door without skidding, and the user has fewer muddy paw prints to clean between the door and the sofa.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user gives both skidding and repeated cleanup as problems in the same request for one mat."
+      },
+      {
+        "id": "a",
+        "roles": [
+          "part"
+        ],
+        "text": "The dog can keep his footing when he comes in wet.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user highlights skidding on wet entry."
+      },
+      {
+        "id": "d",
+        "roles": [
+          "part"
+        ],
+        "text": "The user has less muddy tracking to clean along the route to the sofa.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user is tired of cleaning the trail of paw prints."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "An entrance mat could provide footing and intercept mud where the dog comes in."
+      },
+      {
+        "from": "g",
+        "to": "a",
+        "type": "includes",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Skidding is one of the two issues behind the single mat choice."
+      },
+      {
+        "from": "g",
+        "to": "d",
+        "type": "includes",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The same mat choice is linked to the burden of cleaning muddy tracks."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "No performance evidence establishes that the chosen mat would solve both problems or that a mat is essential to either outcome."
+      }
+    ],
+    "question": null
+  },
+  "V4": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Pick one of the only two ferries for the group’s day trip.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "The user can reach the island by noon for the parade while spending no more than $30.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "t",
+        "roles": [
+          "part",
+          "limit"
+        ],
+        "text": "The user must be on the island by noon.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "m",
+        "roles": [
+          "part",
+          "limit"
+        ],
+        "text": "The user can spend at most $30.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "The parade is why the user needs to be on the island by noon.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "o",
+        "roles": [
+          "observation"
+        ],
+        "text": "The $38 ferry arrives at 11:40 and the $24 ferry arrives at 12:15.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "f",
+        "roles": [
+          "conflict"
+        ],
+        "text": "Neither ferry satisfies both requirements. The 11:40 arrival costs $8 over budget and the $24 fare arrives 15 minutes late.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The only two listed fares and arrivals each violate one stated limit."
+      },
+      {
+        "id": "u",
+        "roles": [
+          "gap"
+        ],
+        "text": "The user has not said which requirement, if any, can yield when choosing a ferry.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user requires a choice but gives no priority between the incompatible limits."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The ferry choice determines arrival time and cost for the parade trip."
+      },
+      {
+        "from": "g",
+        "to": "t",
+        "type": "includes",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "from": "g",
+        "to": "m",
+        "type": "includes",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Neither available ferry can meet both limits. The user requires a ferry choice but gives no evidence about other ways of reaching the island."
+      }
+    ],
+    "question": "Which requirement, if any, may change so that one ferry can be chosen?"
+  },
+  "V5": {
+    "nodes": [
+      {
+        "id": "o",
+        "roles": [
+          "observation"
+        ],
+        "text": "This morning there were six blue cups and two white cups on the drying rack.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "u",
+        "roles": [
+          "gap"
+        ],
+        "text": "The user states no intended result or requested action concerning the cups.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "V6": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Write a friendly two-line sign in Spanish for the community freezer asking people to put the date on leftovers.",
+        "refs": [
+          "request",
+          "id"
+        ]
+      },
+      {
+        "id": "l",
+        "roles": [
+          "limit"
+        ],
+        "text": "Keep the sign in Spanish, friendly in tone and exactly two lines long.",
+        "refs": [
+          "id",
+          "request"
+        ]
+      },
+      {
+        "id": "m",
+        "roles": [
+          "means"
+        ],
+        "text": "People put the date on leftovers in the community freezer.",
+        "refs": [
+          "id",
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "Volunteers can tell how long leftovers have been in the community freezer.",
+        "refs": [
+          "id",
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "A date on the leftovers gives volunteers a reference point for judging time in storage.",
+        "refs": [
+          "id",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The earlier request ties dating to knowing the duration, and the correction changes only the location."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "m",
+        "type": "helps",
+        "refs": [
+          "id",
+          "request"
+        ]
+      },
+      {
+        "from": "m",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "id",
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "id",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The sign asks for dates, but compliance and the need for this particular sign are unknown."
+      },
+      {
+        "from": "m",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "id",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Dates provide a time reference. The user does not establish whether dates alone suffice or are the only source of timing information."
+      }
+    ],
+    "question": null
+  },
+  "V7": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Make the words on the paper labels of the two toy bins bigger.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "l",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only the paper labels may change.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "The daughter can put the blocks and trains away in their respective bins by herself.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "reason"
+        ],
+        "text": "The daughter cannot yet read either word, even on the giant cards tried yesterday.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "p",
+        "roles": [
+          "part"
+        ],
+        "text": "The daughter can tell which bin is for blocks and which is for trains without having to read the words.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Independent sorting requires distinguishing the bins despite her inability to read either word."
+      },
+      {
+        "id": "d",
+        "roles": [
+          "challenge"
+        ],
+        "text": "Even with larger words, the daughter could still be unable to tell which bin is which because she could not read either word on giant cards.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The earlier trial demonstrates that large print can remain unreadable to her."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "from": "g",
+        "to": "p",
+        "type": "includes",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "She needs to distinguish the two destinations on her own despite the reading barrier."
+      },
+      {
+        "from": "d",
+        "to": "r",
+        "type": "challenges",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The giant-card trial directly challenges the assumption that increased size will allow her to read the labels."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Giant words already failed to make either word readable, so size alone can leave her unable to sort independently. The evidence does not show enlargement is required."
+      }
+    ],
+    "question": null
+  },
+  "V8": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Help the user figure out why their sourdough loaf keeps splitting along the side.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "The user understands what causes the recurring side splits in their sourdough loaves.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "a",
+        "roles": [
+          "clue"
+        ],
+        "text": "The last two sourdough loaves both split along the side.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "b",
+        "roles": [
+          "clue"
+        ],
+        "text": "Both splits occurred after the user switched flour.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "d",
+        "roles": [
+          "clue"
+        ],
+        "text": "The user also changed how they shaped the loaves.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "x",
+        "roles": [
+          "reason"
+        ],
+        "text": "The two changes make it difficult to tell from timing alone what accounts for the splits.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The flour switch and shaping change both accompany the affected loaves."
+      },
+      {
+        "id": "o",
+        "roles": [
+          "observation"
+        ],
+        "text": "Neither the flour switch nor the shaping change is established as the cause, and other explanations remain unproven.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user reports timing and co-occurrence without evidence isolating a cause."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The requested help investigating the pattern is directed toward understanding its cause."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Investigating two simultaneous changes may help, but the evidence does not establish that help will isolate the cause or is essential to understanding it."
+      }
+    ],
+    "question": null
+  }
+}

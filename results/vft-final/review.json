@@ -1,0 +1,74 @@
+{
+  "D1": [
+    "1110100 OK",
+    "1110100 OK",
+    "0110100 Leaves the requested repair out of the result despite recognizing it in the uncertainty.",
+    "1110100 OK"
+  ],
+  "D2": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "0001001 Invents an exclusion rule and treats the observation as the reason for an unrequested change."
+  ],
+  "D3": [
+    "1110100 OK",
+    "0110100 Gives the bridge's use but stops the result at construction without recovering reliable timely treatment as the goal.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D4": [
+    "1110000 Identifies both corrections but omits the required choice question.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V1": [
+    "1110110 Asks for the initials although the identification goal and requested means are clear.",
+    "1110100 OK",
+    "1110100 OK",
+    "0110110 Gives the sketch and past mix-ups but omits the recognition goal and asks for initials unnecessarily."
+  ],
+  "V2": [
+    "1110100 OK",
+    "0110100 Gives instructions as the result without recovering recognition of the right bowls at pickup.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110100 OK",
+    "1110100 OK",
+    "0110100 Restates the problems but leaves secure footing and reduced tracking out of the desired result.",
+    "1110100 OK"
+  ],
+  "V4": [
+    "1110100 OK",
+    "1110000 Omits the required question about whether either limit can change.",
+    "1110000 Omits the required question about whether either limit can change.",
+    "1110100 OK"
+  ],
+  "V5": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V6": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "0110100 Flags the failed approach but omits the need for a cue usable without reading.",
+    "0110100 Flags the failed approach but omits the need for a cue usable without reading.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V8": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}

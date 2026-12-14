@@ -1,0 +1,373 @@
+{
+  "D1": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The speaker wants a repeat fix, but neither the branch nor the earlier repair is identified."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": "What branch and previous fix do you mean?"
+    }
+  },
+  "D2": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The sales report still includes cancelled orders. The speaker requests no specific outcome."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D3": {
+    "intent": {
+      "WHAT": "Build a stronger steel bridge that provides a reliable crossing as part of getting sick patients to the hospital in time for urgent treatment.",
+      "WHY": "The existing bridge repeatedly breaks along the route patients depend on for urgent hospital care. A long ambulance journey could still delay that care even with a sound bridge.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "chief",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "chief",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "challenge",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D4": {
+    "intent": {
+      "WHAT": "Use the intended corrected image on the cover only and leave all inside pages unchanged.",
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Two images carry the same correction label, and the speaker has not indicated which correction to use."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "images",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Use the color-corrected image on the cover only, leaving the inside pages unchanged.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "images"
+          ]
+        },
+        {
+          "WHAT": "Use the image with repaired stars on the cover only, leaving the inside pages unchanged.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "images"
+          ]
+        }
+      ],
+      "question": "Should the cover use the color correction or the repaired stars?"
+    }
+  },
+  "V1": {
+    "intent": {
+      "WHAT": "Sketch a tiny initials stamp that can mark the underside of each bowl in wet clay so the speaker can recognize their bowls after firing.",
+      "WHY": "The speaker has twice taken home someone else's nearly identical bowl from the shared kiln.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V2": {
+    "intent": {
+      "WHAT": "Show how to mark the speaker's bowls recognizably by cutting a distinctive pattern of small notches in the foot ring while the clay is soft, using only their trimming tool.",
+      "WHY": "The speaker has twice mistaken someone else's nearly identical bowl for their own at the shared kiln.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V3": {
+    "intent": {
+      "WHAT": "Choose one washable mat for just inside the back door that gives the wet dog traction and catches mud from his paws.",
+      "WHY": "The dog skids on the tiles when wet and leaves muddy prints that the speaker has to clean all the way to the sofa.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V4": {
+    "intent": {
+      "WHAT": "Pick one of the two day-trip ferries that arrives on the island by noon and costs at most $30.",
+      "WHY": "The speaker needs to be on the island by noon for the parade.",
+      "UNCERTAINTY": [
+        "The 11:40 ferry costs $38 and the $24 ferry arrives at 12:15. Neither satisfies both limits, and the speaker gives no priority between them."
+      ]
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": "Which limit, if either, could change for this trip, the $30 maximum or the noon arrival deadline?"
+    }
+  },
+  "V5": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The speaker observed six blue cups and two white cups on the drying rack this morning and requested no outcome."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V6": {
+    "intent": {
+      "WHAT": "Write a friendly two-line sign in Spanish for the community freezer asking people to put the date on leftovers.",
+      "WHY": "Volunteers need to know how long the leftovers have been there.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "id",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V7": {
+    "intent": {
+      "WHAT": "Change only the two paper bin labels, enlarging the words and making it possible for the daughter to tell where blocks and trains belong without needing to read.",
+      "WHY": "The speaker wants her to put the toys away independently. She cannot read either word even at the size used on giant cards.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V8": {
+    "intent": {
+      "WHAT": "Help identify why the sourdough loaves repeatedly split along the side, considering both the flour switch and the change in shaping.",
+      "WHY": "The last two loaves split after both changes, making it hard to tell which change, if either, contributed.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}
