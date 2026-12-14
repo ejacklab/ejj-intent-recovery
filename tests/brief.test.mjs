@@ -98,3 +98,38 @@ test('copied skill accepts both packets and both summaries pass the archived che
     }
   }
 })
+
+import {existsSync,writeFileSync} from 'node:fs'
+import {spawn,spawnSync} from 'node:child_process'
+import {once} from 'node:events'
+import {setTimeout as sleep} from 'node:timers/promises'
+import {summarize} from '../tools/progress.mjs'
+
+test('the brief runner records malformed input and skips unpaired reviews',{timeout:10000},async t=>{
+  const root=mkdtempSync(join(tmpdir(),'brief-transport-'))
+  const out=join(root,'run'),stage=join(root,'private'),call=join(stage,'brief1')
+  const worker=spawn(process.execPath,['tools/brief-study.mjs','run',out,stage,'regression','base1'])
+  const exit=once(worker,'exit')
+  t.after(()=>{
+    if(worker.exitCode===null)worker.kill()
+    rmSync(root,{recursive:true,force:true})
+  })
+  async function wait(file){
+    for(let i=0;i<400&&!existsSync(join(call,file));i++){
+      assert.equal(worker.exitCode,null,'runner stopped early')
+      await sleep(10)
+    }
+    assert(existsSync(join(call,file)))
+  }
+  await wait('task.txt')
+  writeFileSync(join(call,'start'),'')
+  await wait('ready')
+  writeFileSync(join(call,'answer.json'),'{')
+  writeFileSync(join(call,'done'),'')
+  assert.equal((await exit)[0],1)
+  const log=summarize(join(out,'progress.jsonl'))
+  assert.deepEqual(log.finished,[{id:'brief1',status:'malformed'}])
+  assert.deepEqual(log.skipped,['base1','graph','summary'])
+  assert(!existsSync(join(out,'key.json')))
+  assert.notEqual(spawnSync(process.execPath,['tools/brief-study.mjs','report',out]).status,0)
+})
