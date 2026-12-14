@@ -13,9 +13,9 @@ references:
 
 This design adds decision framing to Value-Focused Thinking (VFT).
 First establish the situation in which the request makes sense. Then trace the objectives that matter in that situation.
-See the [runtime flow](intent-recovery-process-flow.md) and [nine-wave study](../../poc/framing/protocol.md).
+See the [runtime flow](intent-recovery-process-flow.md) and [original framing pilot](../../poc/framing/protocol.md).
 The [research note](../research/intent-framing.md) explains the basis and limits of this proposal.
-The [packaged skill](../../src/skills/ejj-intent-recovery/SKILL.md) remains the comparison baseline.
+The [supplied brief candidate](../../src/skills/ejj-intent-recovery/SKILL.md) implements this design. See the [release limits](../releases/supplied-brief.md).
 
 ## Establish the situation
 
@@ -257,9 +257,10 @@ Ask only if the user must settle a difference in the intended result.
 Keep open scope as a gap when there is a common request and no exclusive choice.
 Keep a limit on whether the means can succeed separate from a gap in intent.
 A missing execution fact can qualify a check without requiring a question.
-The summary may omit that check. Review both views separately.
+Use a `state` node to carry each material qualification into the summary. Check notes alone do not appear there.
+A `gap` identifies missing meaning. A change to the state alone does not require clarification.
 When the user requires a choice and every option violates a binding limit, keep the unresolved priority.
 Ask which limit can change, if any. A missing input alone does not establish a conflict.
 A bare observation or a missing reason alone needs no question.
 A short summary can omit the exact links between several means and ends.
-Keep the graph for review. This proposal makes no change to the JSON contract.
+Keep the graph for review. The optional v0.1 JSON shape is unchanged. The native graph adds a state role.

@@ -10,7 +10,7 @@ references:
 ---
 # Decision framing and intent recovery
 
-Proposed runtime flow for design review. See the [algorithm](vft-intent-loop.md) for the evidence rules.
+Runtime flow of the [supplied brief candidate](../releases/supplied-brief.md). See the [algorithm](vft-intent-loop.md) for the evidence rules.
 
 ## Trace the need before building the graph
 
@@ -22,7 +22,7 @@ flowchart TD
     C --> E["What could still fail after perfect completion?"]
     D --> F["Check scope, timing and binding requirements"]
     E --> F
-    F --> G{"New relevant evidence available for a material gap?"}
+    F --> G{"Can supplied evidence settle a material gap?"}
     G -->|Yes| H["Incorporate it and revise affected claims"]
     H --> B
     G -->|No| I["Map supported goals, means, parts and gaps"]
@@ -58,7 +58,7 @@ flowchart TD
     G -->|Yes| H["Ask one focused question"]
     G -->|No| I["Keep the gap"]
     E --> I
-    F --> J["Distinguish limits on success from gaps in intent"]
+    F --> J["Keep material conditions separate from intent gaps"]
     H --> K["Return the graph and evidence"]
     I --> K
     J --> K
@@ -72,4 +72,6 @@ Use `AMBIGUOUS` for incompatible supported readings and `UNRESOLVED` when no res
 Use `PARTIAL` for a known result with missing purpose, reason or another material intent gap.
 Use `RESOLVED` when result and reason are supported and no intent gap remains.
 A missing reason alone requires no question. A required choice with no admissible option can leave priority unresolved.
-The separate [proof of concept](../../poc/framing/protocol.md) measures how much of the interpretation reaches the summary.
+A `state` node carries a material condition. A `gap` node preserves missing meaning.
+The helper lists them by ID under `review.conditions` and `review.intentGaps`. Neither triggers retrieval.
+See the [matched study](../../results/brief/report.md) for the limits of the summary.

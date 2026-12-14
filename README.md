@@ -3,17 +3,13 @@
 Intent Recovery identifies the result that would satisfy the user, the evidence for that result and any uncertainty that matters.
 It stops at interpretation. It does not grant permission to act.
 
-This branch contains the [VFT skill candidate](src/skills/ejj-intent-recovery/SKILL.md).
-The candidate failed independent acceptance on uncertainty and clarification. Keep the accepted version in use.
-Read the [nine-wave plan](docs/implementation/nine-waves.md), [verification guide](docs/implementation/verification.md)
-and [measured results](results/vft.md) before adoption.
+## Supplied brief candidate
 
-## Decision framing under review
-
-Read the [proposed runtime flow](docs/design/intent-recovery-process-flow.md), [updated design](docs/design/vft-intent-loop.md),
-[nine waves](poc/framing/protocol.md) and [matched pilot](results/framing.md).
-The pilot changes one instruction in memory. The installable folder still contains the earlier graph candidate.
-Both versions scored 11/12 on full graphs. The framed summary gained one case. The study does not establish a release improvement.
+Read the [release notes and exclusions](docs/releases/supplied-brief.md), [nine-wave plan](docs/implementation/supplied-brief.md),
+[measured comparison](results/brief/report.md) and [verification guide](docs/implementation/brief-verification.md).
+This branch implements decision framing in the [packaged skill](src/skills/ejj-intent-recovery/SKILL.md).
+It operates on supplied material. It has no history retrieval or persistent memory.
+One independent summary had a scope classification error. See the release notes before adoption.
 
 ## Install in a project
 
@@ -33,7 +29,8 @@ $ejj-intent-recovery Interpret this request only. "Fit a ramp at the entrance. I
 ```
 
 The result should keep the ramp request, the goal of reaching the room and the remaining barrier.
-The AI returns the evidence graph. Request a v0.1 projection for older consumers.
+You can also give the skill a brief followed by the requested action. For a structured example, see the
+[caption brief](src/skills/ejj-intent-recovery/brief.json). The AI returns the evidence graph. Request a v0.1 projection for older consumers.
 Node.js 24 runs the optional checks and displays. To inspect a prepared packet from the repository root, run
 
 ```sh
@@ -50,7 +47,8 @@ Each link carries its evidence. Trees and forests show selected paths through th
 
 | Start here | What to look for |
 | --- | --- |
-| [Decision framing proposal](docs/design/vft-intent-loop.md) | How the agent follows evidence, challenges a proposed solution and stops when support runs out. |
+| [Decision framing algorithm](docs/design/vft-intent-loop.md) | How the agent follows evidence, challenges a proposed solution and stops when support runs out. |
+| [Runtime flow](docs/design/intent-recovery-process-flow.md) | How the skill separates current conditions from missing intent. |
 | [Worked examples](docs/design/vft-case-traces.md) | Why a working bridge can still leave patients without timely care, and how to retain a request when its purpose is unclear. |
 | [Structure comparison](docs/design/vft-structure-comparison.md) | Which links a tree, forest, graph or hybrid can preserve. |
 
@@ -59,6 +57,8 @@ The study used manually interpreted examples. It did not measure how accurately 
 
 ## Earlier release and evidence
 
+The [earlier graph comparison](results/vft.md) and [framing pilot](results/framing.md) describe their own tested revisions.
+For the original pilot runner, use the [pilot checkout](https://github.com/ejacklab/ejj-intent-recovery/tree/de1de40d74cacdd5e56cd34f0f526348a17a1835).
 The [accepted v0.1 skill](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/src/skills/ejj-intent-recovery/SKILL.md) remains available at its release commit.
 The [recorded results](results/README.md) apply only to the versions tested in those runs.
 
