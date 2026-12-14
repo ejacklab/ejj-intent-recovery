@@ -14,7 +14,7 @@ function unique(xs) {
   assert(Array.isArray(xs) && xs.length && new Set(xs).size === xs.length, 'expected unique entries')
   xs.forEach(text)
 }
-const kinds = new Set(['request','goal','means','part','reason','limit','observation','gap','option','challenge'])
+const kinds = new Set(['request','goal','means','part','reason','limit','observation','gap','option','challenge','conflict','clue'])
 export const has = (n, role) => n.roles.includes(role)
 
 function sourceIds(input) {
@@ -55,7 +55,7 @@ export function validate(input, graph) {
     text(n.text)
     unique(n.roles)
     assert(n.roles.every(r=>kinds.has(r)), 'unknown role')
-    if (['option','gap','observation','challenge'].some(r=>has(n,r)))
+    if (['option','gap','observation','challenge','conflict','clue'].some(r=>has(n,r)))
       assert.equal(n.roles.length,1,'conditional or contextual claim needs separate ID')
     support(n)
   }
@@ -249,6 +249,8 @@ export function recover(input,graph) {
   const goals=select('goal'), requests=select('request'), limits=select('limit')
   const reasons=select('reason'), gaps=select('gap'), options=select('option')
   const common=goals.length+requests.length
+  const conflicts=select('conflict')
+  if (conflicts.length) assert(common && question && gaps.length,'a binding conflict needs a priority question')
   assert(options.length!==1 && new Set(options.map(o=>o.text)).size===options.length,'need distinct alternatives')
   if (options.length || !goals.length) assert(gaps.length,'identify the missing intent')
   if (!common && !options.length) assert(!question && !reasons.length,'observation alone cannot imply intervention')
@@ -257,7 +259,7 @@ export function recover(input,graph) {
     (!reasons.length || gaps.length || !goals.length)?'PARTIAL':'RESOLVED'
   const alternatives=options.map(o=>({WHAT:o.text,WHY:null,refs:o.refs}))
   const lines = xs=>xs.map(n=>n.text).join(' ') || null
-  const what=common?[...new Set([...goals,...select('part'),...requests,...limits,...select('challenge')])]:[]
+  const what=common?[...new Set([...goals,...select('part'),...requests,...limits,...select('challenge'),...select('clue')])]:[]
   const evidence=[]
   function cite(xs,field) {
     for (const n of xs) for (const ref of n.refs) {
@@ -269,7 +271,7 @@ export function recover(input,graph) {
   }
   cite(what,'WHAT')
   cite(reasons,'WHY')
-  const uncertainties=common || options.length ? gaps : [...select('observation'),...gaps]
+  const uncertainties=common || options.length ? [...conflicts,...gaps] : [...select('observation'),...gaps]
   cite(uncertainties,'UNCERTAINTY')
   const summary={
     intent:{WHAT:lines(what),WHY:lines(reasons),UNCERTAINTY:uncertainties.map(g=>g.text)},
