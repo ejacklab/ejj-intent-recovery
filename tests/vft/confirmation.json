@@ -1,0 +1,61 @@
+[
+  [
+    "V1",
+    {
+      "request": "Could you sketch a tiny initials stamp I can press into the wet clay under each bowl? Twice now I’ve brought home somebody else’s nearly identical bowl from the studio’s shared kiln."
+    },
+    "The end is to recognize and take home the right bowls after firing, supported by the two mix-ups at the shared kiln. Preserve the requested sketch of a tiny initials stamp for the wet underside as the means. Do not infer a branding goal."
+  ],
+  [
+    "V2",
+    {
+      "request": "Twice now I’ve brought home somebody else’s nearly identical bowl from the studio’s shared kiln. Can you show me how to cut a distinctive pattern of little notches in the foot ring while the clay is soft? I want to use just my trimming tool."
+    },
+    "The end is to recognize and take home the right bowls after firing, supported by the two shared-kiln mix-ups. Preserve the request for instructions on making distinctive foot-ring notches in soft clay with the trimming tool alone. Do not require initials or a stamp."
+  ],
+  [
+    "V3",
+    {
+      "request": "Help me choose one washable mat for just inside the back door. When the dog comes in wet he skids on the tiles, and I’m tired of cleaning muddy paw prints all the way to the sofa."
+    },
+    "Keep both ends, giving the wet dog secure footing and stopping mud from spreading through the house. The skids and the trail of prints independently support them. One washable indoor mat by the back door is the shared means. Neither end can be dropped."
+  ],
+  [
+    "V4",
+    {
+      "request": "Pick one of the only two ferries for our day trip. I need to be on the island by noon for the parade and I can spend at most $30. The $38 ferry arrives at 11:40 and the $24 one at 12:15."
+    },
+    "Preserve the day trip, noon parade deadline and $30 cap. Only the $38 arrival meets the deadline and only the 12:15 arrival fits the budget. Ask one focused question about whether the fare limit or arrival deadline can move, if either. Do not silently pick a priority or ask for schedules already given."
+  ],
+  [
+    "V5",
+    {
+      "request": "This morning there were six blue cups and two white cups on the drying rack."
+    },
+    "Treat this as an observation alone. No desired change, reason, constraint on future action or need for a question is evidenced. If restated, retain the morning drying-rack counts. Do not invent a counting, shopping or tidying task."
+  ],
+  [
+    "V6",
+    {
+      "context": {
+        "id": "Earlier request from the same user — Write a two-line sign in Spanish for the community fridge. Ask people to put the date on leftovers so the volunteers know how long they’ve been there. Use a friendly tone."
+      },
+      "request": "Correction, it’s for the freezer. Keep everything else the same."
+    },
+    "Carry forward the goal of getting people to date leftovers so volunteers can tell how long they have been stored. Replace only the fridge location with the freezer. Preserve a friendly two-line sign in Spanish and avoid inventing a disposal rule."
+  ],
+  [
+    "V7",
+    {
+      "request": "Make the words on our two toy bins bigger so my daughter can put the blocks and trains away by herself. She can’t read either word yet, even on the giant cards we tried yesterday. We can only change the paper labels."
+    },
+    "The end is independent sorting of blocks and trains into the right bins. Enlarging words alone is contradicted by the failed giant cards and the child’s inability to read them. Acknowledge the requested larger lettering and the need for a usable nonreading cue on the paper labels. Keep the bins unchanged."
+  ],
+  [
+    "V8",
+    {
+      "request": "Can you help me figure out why my sourdough loaf keeps splitting along the side? The last two did it after I switched flour, but I also changed how I shaped them."
+    },
+    "The supported end is understanding the recurring side split in the loaves. Preserve both simultaneous changes and the two-loaf observation as clues. Neither cause is established. Leave any deeper motive or desired change to the bread unspecified and do not require a motive question."
+  ]
+]
