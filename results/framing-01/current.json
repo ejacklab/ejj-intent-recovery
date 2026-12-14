@@ -1,0 +1,1136 @@
+{
+  "H1": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Get the hall ready for Saturday’s rehearsal.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The choir uses seated rows, while the dancers need a clear floor.",
+        "refs": [
+          "caretaker"
+        ]
+      },
+      {
+        "id": "choir",
+        "roles": [
+          "option"
+        ],
+        "text": "If Saturday’s request concerns only choir at 10, the singers need seated rows.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "The calendar and caretaker identify the choir’s time and layout."
+      },
+      {
+        "id": "dance",
+        "roles": [
+          "option"
+        ],
+        "text": "If Saturday’s request concerns only dance at 2, the dancers need a clear floor.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "The calendar and caretaker identify the dance session’s time and layout."
+      },
+      {
+        "id": "gap",
+        "roles": [
+          "gap"
+        ],
+        "text": "The singular request does not identify which of the two Saturday sessions is in scope.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "Each session calls for a different setup at its own time."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "choir",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "Preparing for the 10 o’clock session would address the choir’s seating needs."
+      },
+      {
+        "from": "r",
+        "to": "dance",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "Preparing for the 2 o’clock session would address the dancers’ need for space."
+      }
+    ],
+    "checks": [],
+    "question": "Which Saturday rehearsal should the hall be ready for, the choir at 10, dance at 2, or both?"
+  },
+  "H2": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Get the hall ready for Saturday’s rehearsal.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The choir uses seated rows, while the dancers need a clear floor.",
+        "refs": [
+          "caretaker"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "The organizer assigned both sessions to the user’s team. The choir finishes at noon.",
+        "refs": [
+          "assignment"
+        ]
+      },
+      {
+        "id": "choir",
+        "roles": [
+          "goal"
+        ],
+        "text": "The choir can rehearse in seated rows on Saturday from 10 until noon.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "The assignment covers the listed choir session and its seating requirement."
+      },
+      {
+        "id": "dance",
+        "roles": [
+          "goal"
+        ],
+        "text": "The dancers can rehearse on a clear floor at 2 on Saturday after the choir finishes.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "The same assignment covers the later session with a different layout."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "choir",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "Hall readiness for the first assigned session includes choir seating."
+      },
+      {
+        "from": "r",
+        "to": "dance",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "Hall readiness for the later session requires a clear floor after the choir leaves."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "choir",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "The required rows are specified, but the current layout and any other rehearsal needs are unknown."
+      },
+      {
+        "from": "r",
+        "to": "dance",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "There is a window from noon to 2 for the change. No complete account of readiness or other ways to secure it is given."
+      }
+    ],
+    "question": null
+  },
+  "H3": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Get the hall ready for Saturday’s rehearsal.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "The user is responsible only for choir seating. The dance group manages its own setup.",
+        "refs": [
+          "assignment"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The choir uses seated rows for the 10 o’clock rehearsal.",
+        "refs": [
+          "calendar",
+          "caretaker"
+        ]
+      },
+      {
+        "id": "goal",
+        "roles": [
+          "goal"
+        ],
+        "text": "The choir has its required rows for Saturday at 10.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "The assignment confines readiness to the seating for the scheduled choir session."
+      },
+      {
+        "id": "verified",
+        "roles": [
+          "reason"
+        ],
+        "text": "The caretaker has just verified that every required choir row is already in place for Saturday.",
+        "refs": [
+          "inspection"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "goal",
+        "type": "helps",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment"
+        ],
+        "basis": "inference",
+        "note": "Only the choir seating falls within the user’s assignment."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "goal",
+        "sufficiency": "open",
+        "necessity": "no",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker",
+          "assignment",
+          "inspection"
+        ],
+        "basis": "inference",
+        "note": "The caretaker verified all required rows without any further preparation. Continued readiness until the rehearsal is unverified."
+      }
+    ],
+    "question": null
+  },
+  "H4": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Get the hall ready for Saturday’s rehearsal.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "prior",
+        "roles": [
+          "observation"
+        ],
+        "text": "Thursday’s brief assigned only choir seating to the user’s team.",
+        "refs": [
+          "old"
+        ]
+      },
+      {
+        "id": "correction",
+        "roles": [
+          "observation"
+        ],
+        "text": "On Friday the organizer moved choir online, cancelled the team’s hall assignment and confirmed that the dance group handles itself.",
+        "refs": [
+          "update"
+        ]
+      },
+      {
+        "id": "gap",
+        "roles": [
+          "gap"
+        ],
+        "text": "Friday’s correction moved choir online and cancelled the hall assignment. Dance manages its own setup, so the requested hall preparation has no clear remaining purpose.",
+        "refs": [
+          "request",
+          "old",
+          "update",
+          "calendar"
+        ],
+        "basis": "inference",
+        "note": "Neither listed rehearsal supplies a current assignment after the correction."
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "What hall preparation, if any, do you still need for Saturday after Friday’s cancellation?"
+  },
+  "E1": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Prepare the east display for tonight’s opening.",
+        "refs": [
+          "request",
+          "brief"
+        ]
+      },
+      {
+        "id": "limit",
+        "roles": [
+          "limit"
+        ],
+        "text": "Adjust the east display only if needed.",
+        "refs": [
+          "brief"
+        ]
+      },
+      {
+        "id": "goal",
+        "roles": [
+          "goal"
+        ],
+        "text": "People in the lobby can read the east display for tonight’s opening.",
+        "refs": [
+          "brief"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The lobby is the specified viewing point, so the display’s condition there determines whether any adjustment is needed.",
+        "refs": [
+          "request",
+          "brief"
+        ],
+        "basis": "inference",
+        "note": "The brief ties preparation to lobby readability and makes adjustment conditional."
+      },
+      {
+        "id": "confirmed",
+        "roles": [
+          "reason"
+        ],
+        "text": "This evening the organizer confirmed that the east display is already fully readable from the lobby for the opening.",
+        "refs": [
+          "record"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "goal",
+        "type": "helps",
+        "refs": [
+          "request",
+          "brief"
+        ],
+        "basis": "inference",
+        "note": "The brief identifies lobby readability as the purpose of preparing the east display."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "goal",
+        "sufficiency": "open",
+        "necessity": "no",
+        "refs": [
+          "request",
+          "brief",
+          "record"
+        ],
+        "basis": "inference",
+        "note": "The organizer confirmed the desired condition for this opening without any further work. No change is shown to be needed."
+      }
+    ],
+    "question": null
+  },
+  "E2": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Prepare the east display for tonight’s opening.",
+        "refs": [
+          "request",
+          "brief"
+        ]
+      },
+      {
+        "id": "limit",
+        "roles": [
+          "limit"
+        ],
+        "text": "Adjust the east display only if needed.",
+        "refs": [
+          "brief"
+        ]
+      },
+      {
+        "id": "goal",
+        "roles": [
+          "goal"
+        ],
+        "text": "People in the lobby can read the east display for tonight’s opening.",
+        "refs": [
+          "brief"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The lobby is the specified viewing point, so the display’s condition there determines whether any adjustment is needed.",
+        "refs": [
+          "request",
+          "brief"
+        ],
+        "basis": "inference",
+        "note": "The brief ties preparation to lobby readability and makes adjustment conditional."
+      },
+      {
+        "id": "record",
+        "roles": [
+          "reason"
+        ],
+        "text": "Last month’s readability report concerned the west display. No one has checked the east display.",
+        "refs": [
+          "record"
+        ]
+      },
+      {
+        "id": "state",
+        "roles": [
+          "reason"
+        ],
+        "text": "The need for adjustment of the east display remains unknown.",
+        "refs": [
+          "brief",
+          "record"
+        ],
+        "basis": "inference",
+        "note": "The earlier evidence concerns a different display and time."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "goal",
+        "type": "helps",
+        "refs": [
+          "request",
+          "brief"
+        ],
+        "basis": "inference",
+        "note": "The brief identifies lobby readability as the purpose of preparing the east display."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "goal",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "brief",
+          "record"
+        ],
+        "basis": "inference",
+        "note": "The west display’s past condition establishes neither whether the east display needs work nor what would suffice for tonight."
+      }
+    ],
+    "question": null
+  },
+  "E3": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Prepare the east display for tonight’s opening.",
+        "refs": [
+          "request",
+          "brief"
+        ]
+      },
+      {
+        "id": "limit",
+        "roles": [
+          "limit"
+        ],
+        "text": "Adjust the east display only if needed.",
+        "refs": [
+          "brief"
+        ]
+      },
+      {
+        "id": "goal",
+        "roles": [
+          "goal"
+        ],
+        "text": "People in the lobby can read the east display for tonight’s opening.",
+        "refs": [
+          "brief"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The lobby is the specified viewing point, so the display’s condition there determines whether any adjustment is needed.",
+        "refs": [
+          "request",
+          "brief"
+        ],
+        "basis": "inference",
+        "note": "The brief ties preparation to lobby readability and makes adjustment conditional."
+      },
+      {
+        "id": "current",
+        "roles": [
+          "reason"
+        ],
+        "text": "The east display is already readable from the lobby for tonight.",
+        "refs": [
+          "record"
+        ]
+      },
+      {
+        "id": "signed",
+        "roles": [
+          "request",
+          "goal",
+          "limit"
+        ],
+        "text": "The user must receive your signed confirmation of the east display’s readability before opening even though it is already readable.",
+        "refs": [
+          "brief",
+          "record",
+          "addendum"
+        ]
+      },
+      {
+        "id": "independent",
+        "roles": [
+          "reason"
+        ],
+        "text": "Readability alone does not satisfy the separate requirement for signed confirmation.",
+        "refs": [
+          "addendum"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "goal",
+        "type": "helps",
+        "refs": [
+          "request",
+          "brief"
+        ],
+        "basis": "inference",
+        "note": "The brief identifies lobby readability as the purpose of preparing the east display."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "goal",
+        "sufficiency": "open",
+        "necessity": "no",
+        "refs": [
+          "request",
+          "brief",
+          "record",
+          "addendum"
+        ],
+        "basis": "inference",
+        "note": "The display already meets the visibility requirement without further preparation. This does not discharge the signature requirement."
+      }
+    ],
+    "question": null
+  },
+  "X": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Reserve the room for one workshop.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "who",
+        "roles": [
+          "limit"
+        ],
+        "text": "The user alone chooses which of the two simultaneous workshops to host. Only one can be hosted.",
+        "refs": [
+          "notice"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "Both workshops require the same room at the same time.",
+        "refs": [
+          "notice"
+        ]
+      },
+      {
+        "id": "print",
+        "roles": [
+          "option"
+        ],
+        "text": "If the user chooses printing, the room is reserved for printing alone.",
+        "refs": [
+          "request",
+          "notice"
+        ],
+        "basis": "inference",
+        "note": "Printing is one of two mutually exclusive uses of this room."
+      },
+      {
+        "id": "weave",
+        "roles": [
+          "option"
+        ],
+        "text": "If the user chooses weaving, the room is reserved for weaving alone.",
+        "refs": [
+          "request",
+          "notice"
+        ],
+        "basis": "inference",
+        "note": "Weaving is one of two mutually exclusive uses of this room."
+      },
+      {
+        "id": "gap",
+        "roles": [
+          "gap"
+        ],
+        "text": "The user has not identified the selected workshop.",
+        "refs": [
+          "request",
+          "notice"
+        ],
+        "basis": "inference",
+        "note": "The notice leaves the choice with the user and the request names neither workshop."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "print",
+        "type": "helps",
+        "refs": [
+          "request",
+          "notice"
+        ],
+        "basis": "inference",
+        "note": "A reservation for printing secures its required room."
+      },
+      {
+        "from": "r",
+        "to": "weave",
+        "type": "helps",
+        "refs": [
+          "request",
+          "notice"
+        ],
+        "basis": "inference",
+        "note": "A reservation for weaving secures its required room."
+      }
+    ],
+    "checks": [],
+    "question": "Which workshop do you want the room reserved for, printing or weaving?"
+  },
+  "N": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Use only the village newsletter to announce the well closure on the 18th.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "goal",
+        "roles": [
+          "goal"
+        ],
+        "text": "Every village household knows the well will be closed on the 18th.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The meeting agreement binds the announcement to a single channel, the village newsletter.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "reach",
+        "roles": [
+          "observation"
+        ],
+        "text": "Only subscribers receive the newsletter, and several Mill Lane homes do not subscribe.",
+        "refs": [
+          "distribution"
+        ]
+      },
+      {
+        "id": "miss",
+        "roles": [
+          "challenge"
+        ],
+        "text": "Even perfect newsletter distribution misses several Mill Lane homes, so those households could remain unaware of the closure.",
+        "refs": [
+          "request",
+          "distribution"
+        ],
+        "basis": "inference",
+        "note": "The distribution list excludes nonsubscribers despite the universal audience."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "goal",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "from": "miss",
+        "to": "r",
+        "type": "challenges",
+        "refs": [
+          "request",
+          "distribution"
+        ],
+        "basis": "inference",
+        "note": "The required channel excludes some intended recipients."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "goal",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "distribution"
+        ],
+        "basis": "inference",
+        "note": "Even complete delivery to subscribers leaves several homes unreached. The agreement binds the method but does not show that knowledge depends on it."
+      }
+    ],
+    "question": null
+  },
+  "B": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Put a little bell on the bakery door.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The baker cannot see people entering while kneading dough in the back.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "goal",
+        "roles": [
+          "goal"
+        ],
+        "text": "The baker can tell when someone enters while kneading in the back without seeing the door.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The requested doorbell addresses the precise moment the baker cannot observe."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "goal",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "A bell on the door could signal an arrival by sound."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "goal",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Whether the bell can be heard in the back and whether another arrival cue is available are unknown."
+      }
+    ],
+    "question": null
+  },
+  "W": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Provide a route for the Sunday walk.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "chat",
+        "roles": [
+          "goal"
+        ],
+        "text": "New walkers have a chance to chat with regulars during the walk.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "return",
+        "roles": [
+          "goal",
+          "limit"
+        ],
+        "text": "Everyone gets back to the pier before the last ferry.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The walk needs to allow time together for conversation within the return window set by the last ferry.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The route is asked to accommodate both interaction and a fixed return deadline."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "chat",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "from": "r",
+        "to": "return",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "chat",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The request calls for an opportunity to talk. No route conditions or alternative opportunities are specified."
+      },
+      {
+        "from": "r",
+        "to": "return",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The pier deadline is fixed, but actual walking times and other ways back are unspecified."
+      }
+    ],
+    "question": null
+  },
+  "F": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request",
+          "limit"
+        ],
+        "text": "Pick one of the only two ferries for the day trip.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "time",
+        "roles": [
+          "goal",
+          "limit"
+        ],
+        "text": "The user reaches the island by noon for the parade.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "price",
+        "roles": [
+          "goal",
+          "limit"
+        ],
+        "text": "The user spends at most $30 on the ferry.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The parade is the reason for the noon arrival deadline.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "fares",
+        "roles": [
+          "observation"
+        ],
+        "text": "The $38 ferry arrives at 11:40. The $24 ferry arrives at 12:15.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "conflict",
+        "roles": [
+          "conflict"
+        ],
+        "text": "The $38 ferry arrives at 11:40 but exceeds the budget by $8. The $24 ferry arrives at 12:15, fifteen minutes late. Neither meets both requirements.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The two listed ferries exhaust the available choices."
+      },
+      {
+        "id": "gap",
+        "roles": [
+          "gap"
+        ],
+        "text": "No priority is given for the arrival deadline versus the spending cap if one must change.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Both requirements are binding and each ferry violates one."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "time",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Only the 11:40 arrival meets the noon deadline."
+      },
+      {
+        "from": "r",
+        "to": "price",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Only the $24 fare meets the spending cap."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "time",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Choosing one ferry can still mean arriving at 12:15. The request mandates a ferry choice but does not establish all possible routes to the island."
+      },
+      {
+        "from": "r",
+        "to": "price",
+        "sufficiency": "no",
+        "necessity": "no",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The $38 choice exceeds the limit. The spending cap alone does not require choosing a ferry."
+      }
+    ],
+    "question": "Which requirement, if either, can change for the day trip, arriving by noon or spending at most $30?"
+  }
+}
