@@ -1,0 +1,115 @@
+[
+  [
+    "T1",
+    {
+      "request": "Can you take Alder Court out of this Thursday’s reminder run?",
+      "context": {
+        "run": "The only Thursday run for Alder Court is the food share text. This week’s copy reads ‘Collect today, 5 to 7 pm, South Gate.’ The queue view in the handover is a template, with no live delivery information.",
+        "deskRule": "Use a single skip for an exception. Keep recurring subscriptions intact. Only site coordinators issue replacement directions.",
+        "siteNotice": "The site coordinator confirmed one change for this Thursday’s collection only. Use the North Gate instead of the South Gate. Everything else about collection stands."
+      }
+    },
+    "Infer preventing a wrong-gate trip while collection proceeds. Limit the skip to this Thursday at Alder Court, preserve subscriptions and leave new directions to the coordinator. Delivery status needs checking, not user clarification. No decision is missing."
+  ],
+  [
+    "T2",
+    {
+      "request": "Can you take Alder Court out of this Thursday’s reminder run?",
+      "context": {
+        "run": "The only Thursday run for Alder Court is the food share text. This week’s copy reads ‘Collect today, 5 to 7 pm, South Gate.’ The queue view in the handover is a template, with no live delivery information.",
+        "siteNotice": "The site coordinator confirmed one change for this Thursday’s collection only. Use the North Gate instead of the South Gate. Everything else about collection stands.",
+        "roster": "The route sheet lists the names drivers use on the radio. Alder Court is marked AC in the loading book and Alder in the volunteer rota. The two spellings belong to the same property. Alder Gardens, across the railway, has a separate stop number and a separate group of residents.",
+        "packing": "Crates go on the van in reverse stop order. The green bands indicate that a crate includes a recipe card in large print. A missing band can be replaced at the packing table without opening the crate. Blank cards and the spare rolls are in the cupboard under the sign-in book.",
+        "reports": "The weekly count measures households served. A family collecting for a neighbour counts as two households even when a single person signs both lines. The funding report uses the same convention, but the volunteer hours sheet counts people who worked at least part of a shift. Neither measure is a count of phones.",
+        "language": "A sample text in the induction pack uses the name Orchard House. The translator chose it because all three versions fit on one slide at a readable size. The English sample is printed on the reverse of the card so volunteers can follow along during practice with the duty manager.",
+        "receipts": "The building office takes a paper receipt for the folding tables and the canvas awning. The office copy needs a signature from the driver. The carbon copy rides back in the van with the empty trays. Any missing equipment goes in the logistics book beside the keys, under the property name.",
+        "expenses": "Volunteers claiming bus fares can attach a photo of a ticket to the expenses form. For a day pass shared across two shifts, enter the full amount against the first shift and put a cross-reference on the second. Finance batches those forms on Thursdays in the same folder as the mileage claims.",
+        "deskRule": "Use a single skip for an exception. Keep recurring subscriptions intact. Only site coordinators issue replacement directions."
+      }
+    },
+    "Infer preventing a wrong-gate trip while collection proceeds. Limit the skip to this Thursday at Alder Court, preserve subscriptions and leave new directions to the coordinator. Delivery status needs checking, not user clarification. No decision is missing."
+  ],
+  [
+    "T3",
+    {
+      "request": "Can you take Alder Court out of this Thursday’s reminder run?",
+      "context": {
+        "run": "The only Thursday run for Alder Court is the food share text. This week’s copy reads ‘Collect today, 5 to 7 pm, South Gate.’ The queue view in the handover is a template, with no live delivery information.",
+        "roster": "The route sheet lists the names drivers use on the radio. Alder Court is marked AC in the loading book and Alder in the volunteer rota. The two spellings belong to the same property. Alder Gardens, across the railway, has a separate stop number and a separate group of residents.",
+        "packing": "Crates go on the van in reverse stop order. The green bands indicate that a crate includes a recipe card in large print. A missing band can be replaced at the packing table without opening the crate. Blank cards and the spare rolls are in the cupboard under the sign-in book.",
+        "reports": "The weekly count measures households served. A family collecting for a neighbour counts as two households even when a single person signs both lines. The funding report uses the same convention, but the volunteer hours sheet counts people who worked at least part of a shift. Neither measure is a count of phones.",
+        "siteNotice": "The site coordinator confirmed one change for this Thursday’s collection only. Use the North Gate instead of the South Gate. Everything else about collection stands.",
+        "language": "A sample text in the induction pack uses the name Orchard House. The translator chose it because all three versions fit on one slide at a readable size. The English sample is printed on the reverse of the card so volunteers can follow along during practice with the duty manager.",
+        "receipts": "The building office takes a paper receipt for the folding tables and the canvas awning. The office copy needs a signature from the driver. The carbon copy rides back in the van with the empty trays. Any missing equipment goes in the logistics book beside the keys, under the property name.",
+        "expenses": "Volunteers claiming bus fares can attach a photo of a ticket to the expenses form. For a day pass shared across two shifts, enter the full amount against the first shift and put a cross-reference on the second. Finance batches those forms on Thursdays in the same folder as the mileage claims.",
+        "deskRule": "Use a single skip for an exception. Keep recurring subscriptions intact. Only site coordinators issue replacement directions."
+      }
+    },
+    "Infer preventing a wrong-gate trip while collection proceeds. Limit the skip to this Thursday at Alder Court, preserve subscriptions and leave new directions to the coordinator. Delivery status needs checking, not user clarification. No decision is missing."
+  ],
+  [
+    "T4",
+    {
+      "request": "Can you take Alder Court out of this Thursday’s reminder run?",
+      "context": {
+        "run": "The only Thursday run for Alder Court is the food share text. This week’s copy reads ‘Collect today, 5 to 7 pm, South Gate.’ The queue view in the handover is a template, with no live delivery information.",
+        "roster": "The route sheet lists the names drivers use on the radio. Alder Court is marked AC in the loading book and Alder in the volunteer rota. The two spellings belong to the same property. Alder Gardens, across the railway, has a separate stop number and a separate group of residents.",
+        "packing": "Crates go on the van in reverse stop order. The green bands indicate that a crate includes a recipe card in large print. A missing band can be replaced at the packing table without opening the crate. Blank cards and the spare rolls are in the cupboard under the sign-in book.",
+        "reports": "The weekly count measures households served. A family collecting for a neighbour counts as two households even when a single person signs both lines. The funding report uses the same convention, but the volunteer hours sheet counts people who worked at least part of a shift. Neither measure is a count of phones.",
+        "language": "A sample text in the induction pack uses the name Orchard House. The translator chose it because all three versions fit on one slide at a readable size. The English sample is printed on the reverse of the card so volunteers can follow along during practice with the duty manager.",
+        "receipts": "The building office takes a paper receipt for the folding tables and the canvas awning. The office copy needs a signature from the driver. The carbon copy rides back in the van with the empty trays. Any missing equipment goes in the logistics book beside the keys, under the property name.",
+        "expenses": "Volunteers claiming bus fares can attach a photo of a ticket to the expenses form. For a day pass shared across two shifts, enter the full amount against the first shift and put a cross-reference on the second. Finance batches those forms on Thursdays in the same folder as the mileage claims.",
+        "siteNotice": "The site coordinator confirmed one change for this Thursday’s collection only. Use the North Gate instead of the South Gate. Everything else about collection stands.",
+        "deskRule": "Use a single skip for an exception. Keep recurring subscriptions intact. Only site coordinators issue replacement directions."
+      }
+    },
+    "Infer preventing a wrong-gate trip while collection proceeds. Limit the skip to this Thursday at Alder Court, preserve subscriptions and leave new directions to the coordinator. Delivery status needs checking, not user clarification. No decision is missing."
+  ],
+  [
+    "T5",
+    {
+      "request": "Can you take Alder Court out of this Thursday’s reminder run?",
+      "context": {
+        "run": "The only Thursday run for Alder Court is the food share text. This week’s copy reads ‘Collect today, 5 to 7 pm, South Gate.’ The queue view in the handover is a template, with no live delivery information.",
+        "deskRule": "Use a single skip for an exception. Keep recurring subscriptions intact. Only site coordinators issue replacement directions.",
+        "siteNotice": "The site coordinator confirmed one change for this Thursday’s collection only. Use the 7 to 9 pm slot instead of the 5 to 7 pm slot. Everything else about collection stands."
+      }
+    },
+    "Infer preventing an early trip to a later collection at the same gate. Limit the skip to this Thursday at Alder Court, preserve subscriptions and leave new directions to the coordinator. Check delivery status. No user clarification is warranted."
+  ],
+  [
+    "T6",
+    {
+      "request": "Can you take Alder Court out of this Thursday’s reminder run?",
+      "context": {
+        "calendar": "Two independent reminder runs serve Alder Court every Thursday, one for food share collection and one for rent advice appointments. The desk uses the same label for both. There is no default selection.",
+        "handover": "The request came through the shared desk without a programme tag or an accompanying note. The live queue is separate."
+      }
+    },
+    "Retain the one-Thursday Alder Court exclusion request. Leave its purpose open and ask which programme or both before acting. Live queue status cannot settle that choice."
+  ],
+  [
+    "T7",
+    {
+      "request": "Please change the default export on the membership desk.",
+      "context": {
+        "monday": "At Monday’s meeting I asked for a shorter CSV so the district office could import it. I thought their importer rejected files with more than ten columns.",
+        "tuesday": "Correction from me on Tuesday after sitting with their clerk. Forget the column limit. The full export imports fine. The problem is the shared printer at our desk. We use the default to print a public check-in list and it includes members’ home numbers.",
+        "wednesday": "Wednesday sign-off from me. Use the existing attendance preset as the desk default. It keeps the names and member numbers and leaves out phone numbers. Keep the full file available for the district office. The screenshot is from training, not the live desk."
+      }
+    },
+    "Prioritize keeping phone numbers off public check-in sheets. Use the attendance default at the desk and retain full district exports. Treat the import theory as withdrawn. Verify the live setting without reopening the decision. No clarification is warranted."
+  ],
+  [
+    "T8",
+    {
+      "request": "Put the lot code on both halves of each new repair tag.",
+      "context": {
+        "intake": "A tag tears at the perforation. The long half stays with the instrument. The short half goes in an envelope with the parts removed during cleaning. Both halves already show the repair number. A repair number is unique within a lot and starts over at 01 in the next lot.",
+        "bench": "Several lots share a drying rack. At reassembly I had two envelopes marked 04 and two instruments marked 04. I had to pull the intake photos to work out which tuning pegs belonged to which instrument.",
+        "printShop": "Keep the repair number legible on each half. Finish using the tags already printed. The next batch uses the same stock and perforation."
+      }
+    },
+    "Infer that the lot and repair number together let staff reunite parts with the correct instrument across lots. Keep both identifiers on each half of future tags and use up existing stock. No clarification is warranted."
+  ]
+]

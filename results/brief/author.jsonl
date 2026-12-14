@@ -1,0 +1,3 @@
+{"at":"2026-12-14T02:30:31.402Z","event":"plan","commit":"8ee84141626ecaf59b0f4267752537cdb24f79d7","ids":["case-author"]}
+{"at":"2026-12-14T02:30:31.403Z","event":"start","id":"case-author"}
+{"at":"2026-12-14T02:32:11.608Z","event":"result","id":"case-author","status":"valid"}
