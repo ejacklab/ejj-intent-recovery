@@ -120,3 +120,26 @@ test('projection distinguishes inferred goals from explicit requirements',()=>{
   assert.equal(s.intent.WHY,null)
   assert.deepEqual(s.disambiguation.evidence.map(e=>e.basis),['inference','explicit'])
 })
+
+import {mkdtempSync,cpSync,readFileSync,rmSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+test('standalone project copy processes graph, projection and correction, rejects bad packets',t=>{
+  const project=mkdtempSync(join(tmpdir(),'vft-'))
+  t.after(()=>rmSync(project,{recursive:true,force:true}))
+  const cwd=join(project,'.agents/skills/ejj-intent-recovery')
+  cpSync('src/skills/ejj-intent-recovery',cwd,{recursive:true})
+  assert.match(readFileSync(join(cwd,'SKILL.md'),'utf8'),/^---\nname: ejj-intent-recovery\ndescription: .+\n---/)
+  const packet=JSON.parse(readFileSync(join(cwd,'example.json')))
+  const call=(mode,p)=>spawnSync(process.execPath,['run.mjs',mode],{cwd,input:JSON.stringify(p),encoding:'utf8'})
+  const full=JSON.parse(call('--graph',packet).stdout)
+  assert.deepEqual(full.input,packet.input)
+  assert.deepEqual(full.review.purposes.roots,['g'])
+  assert.deepEqual(JSON.parse(call('--v01',packet).stdout),full.summary)
+  const changed=call('--revise',{...packet,next:{request:'Correction.'}})
+  assert.deepEqual(JSON.parse(changed.stdout).draft.nodes,[])
+  const bad=call('--graph',{...packet,authorized:true})
+  assert.equal(bad.status,1)
+  assert.equal(bad.stdout,'')
+})
