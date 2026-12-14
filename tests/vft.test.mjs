@@ -64,3 +64,25 @@ test('merge only declared equivalents, retaining sources and deduplicating edges
   assert.deepEqual(x.edges,[{...edge('fix','a'),refs:['request','prior']}])
   assert.throws(()=>consolidate(input,g,{a:'b',b:'a'}))
 })
+
+import {inspect} from '../src/skills/ejj-intent-recovery/graph.mjs'
+const check=(from,to)=>({from,to,sufficiency:'open',necessity:'open',note:'No guarantee supplied.',refs:['request']})
+test('crossing and requested bridge each need checks against care',()=>{
+  const g=plan([node('bridge','request','limit'),node('cross','means'),node('care','goal'),node('flood','challenge')],
+    [edge('bridge','cross'),edge('cross','care'),edge('flood','bridge','challenges')],[check('cross','care')])
+  assert.throws(()=>inspect(input,g),/missing checks bridge:care/)
+  const c=check('bridge','care')
+  g.checks.push(c)
+  c.sufficiency='yes'
+  assert.throws(()=>inspect(input,g),/challenge/)
+  c.sufficiency='no'
+  c.note='The flooded road can still delay care.'
+  inspect(input,g)
+  assert.equal(c.necessity,'open')
+})
+test('a valued means retains both roles and a cycle supplies no goal',()=>{
+  const g=plan([node('map','request','goal'),node('home','goal')],[edge('map','home')],[check('map','home')])
+  assert.deepEqual(inspect(input,g).purposes.roots,['home'])
+  const loop=plan([node('a','means'),node('b','means')],[edge('a','b'),edge('b','a')])
+  assert.deepEqual(inspect(input,loop).purposes.cycles,[['a','b']])
+})

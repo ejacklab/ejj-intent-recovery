@@ -196,3 +196,27 @@ export function consolidate(input, graph, aliases) {
   validate(input,draft)
   return draft
 }
+
+export function inspect(input,graph) {
+  const ids=validate(input,graph)
+  const {nodes,edges,checks}=graph
+  const select=type=>edges.filter(e=>e.type===type)
+  const map=adjacency([...ids.keys()],select('helps').map(e=>[e.from,e.to]))
+  const required=new Set()
+  for (const n of nodes) {
+    if (has(n,'part')) assert(edges.some(e=>e.type==='includes' && e.to===n.id),'unattached part')
+    if (has(n,'challenge')) assert(edges.some(e=>e.type==='challenges' && e.from===n.id),'unattached challenge')
+    if (has(n,'means')) assert(map.get(n.id).length,'means without purpose')
+    for (const id of walk(n.id,map))
+      if (id!==n.id && has(ids.get(id),'goal')) required.add(n.id+':'+id)
+  }
+  for (const c of checks) {
+    assert(required.delete(c.from+':'+c.to),'unexpected or duplicate satisfaction check')
+    if (select('challenges').some(e=>e.to===c.from))
+      assert(c.sufficiency!=='yes','resolve challenge before asserting sufficiency')
+  }
+  assert(!required.size,'missing checks '+[...required].join(','))
+  const view=views(graph)
+  assert(!view.parts.cycles.length,'circular part definition')
+  return view
+}
