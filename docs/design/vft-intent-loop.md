@@ -9,46 +9,46 @@ references:
   - ejj.intent-recovery.vft-structures
   - ejj.intent-recovery.vft-traces
 ---
-# Recover intent with Value-Focused Thinking
+# Frame the decision before building the objective graph
 
-This proposal uses one directed graph to record how a request relates to the user's objectives.
-The graph connects means to ends and identifies what each end includes.
-Trees and forests show paths through the same graph.
+This design adds decision framing to Value-Focused Thinking (VFT).
+First establish the situation in which the request makes sense. Then trace the objectives that matter in that situation.
+The [research note](../research/intent-framing.md) explains the basis and limits of this proposal.
+The [packaged skill](../../src/skills/ejj-intent-recovery/SKILL.md) remains the comparison baseline.
 
-See the [structure comparison](vft-structure-comparison.md) and [worked cases](vft-case-traces.md).
-The [candidate skill](../../src/skills/ejj-intent-recovery/SKILL.md) implements this loop. The optional output mapping refers to the earlier release.
-
-## Start with the evidence
-
-Keep each statement in its original form. Include corrections, examples, failed attempts and conditions for success.
-Preserve the speaker and the order of the statements. Keep hypothetical conditions separate from reported facts.
+## Establish the situation
 
 ```mermaid
 flowchart TD
-    A["Read all supplied material in scope"] --> B["Keep the original statements and their sources"]
-    B --> C["Look for changes that would matter to the speaker"]
-    C --> D["Keep candidate objectives, reasons and open questions"]
-    B --> E["Retain unmatched evidence and binding requirements"]
-    D --> F["Examine the links between objectives"]
-    E --> F
-    F --> G["Challenge the result against the need"]
-    G --> H{"New evidence or reading?"}
-    H -->|Yes| C
-    H -->|No| I["Show the result and gaps"]
-    classDef input fill:#e3efff,stroke:#365d9c,color:#133462
-    classDef focus fill:#d9f3e9,stroke:#16715d,color:#103f35
-    class B,E input
-    class F,I focus
+    A["Keep the request and supplied records"] --> B["Identify the subject, people and relevant period"]
+    B --> C["Trace the original need and earlier failures"]
+    B --> D["Trace later decisions and current conditions"]
+    C --> E["Compare claims for the same subject and time"]
+    D --> E
+    E --> F{"Does a correction apply?"}
+    F -->|Yes| G["Revise only the affected claims"]
+    F -->|No or unclear| H["Keep independent evidence and unresolved conflicts"]
+    G --> I["Describe the current situation and possible need"]
+    H --> I
+    classDef evidence fill:#e3efff,stroke:#365d9c,color:#133462
+    classDef goal fill:#d9f3e9,stroke:#16715d,color:#103f35
+    class A,C,D evidence
+    class I goal
 ```
 
-Consider what each statement adds before assigning it a role.
-A statement can support several conclusions or remain unassigned.
-Keep it available when a later correction changes its meaning.
-A complaint can reveal a valued outcome. An instruction can leave that outcome open.
+A frame describes whose need is at issue, the relevant circumstances and what would count as success.
+It can be incomplete. These are properties to investigate, not a fixed questionnaire.
+Keep observations, failed attempts, quoted examples and unmatched material even when there is no request.
 
-An objective describes a change the speaker values. A means helps achieve another objective.
-A fundamental objective matters in its own right within the scope of this request.
-The same result can have both roles. A requirement stays binding in either role.
+Read the whole supplied record. Follow links by event, affected person, place, revision or decision.
+Look back to the original problem. Follow its consequences through the latest available evidence.
+Check adjacent activities when they change scope. Do not set a fixed message window or assume a future outcome.
+Keep the source, speaker, time and scope where known. A recent claim about another subject cannot settle this one.
+When credible accounts conflict, preserve the disagreement until evidence resolves it.
+
+The caller can supply relevant records it may read. The skill identifies which missing fact matters.
+It does not retrieve history, select solutions, grant permission or execute work.
+New evidence can reopen a frame. Reuse unaffected claims with their sources.
 
 ## Follow each supported link
 
