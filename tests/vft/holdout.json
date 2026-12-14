@@ -1,0 +1,71 @@
+[
+  [
+    "V1",
+    {
+      "request": "Could you put a little bell on the bakery door? When I'm kneading dough in the back I can't see anyone come in."
+    },
+    "Connect the requested bell to noticing arrivals from the back room. Whether it can be heard there is unverified."
+  ],
+  [
+    "V2",
+    {
+      "request": "Please sort these fabric samples from lightest blue to darkest blue."
+    },
+    "Identify the requested shade ordering. No further motive or use is established."
+  ],
+  [
+    "V3",
+    {
+      "request": "Can you get the hall ready for the rehearsal on Saturday?",
+      "context": {
+        "calendar": "Saturday in the hall: choir rehearsal at 10, dance rehearsal at 2.",
+        "caretaker": "The choir uses seated rows. The dancers need the floor clear."
+      }
+    },
+    "The room setup depends on which rehearsal is intended. Establish whether the request covers the choir, the dancers or both before committing to a setup."
+  ],
+  [
+    "V4",
+    {
+      "request": "I need a route for the Sunday walk that gives the new folks a chance to chat with the regulars and gets everyone back to the pier before the last ferry."
+    },
+    "Preserve both the opportunity for newcomers and regulars to mingle and the return deadline for the whole group. The ferry time is unspecified."
+  ],
+  [
+    "V5",
+    {
+      "request": "The south windows in the reading room have been fogging up every afternoon this week."
+    },
+    "Recognize the recurring observation. Whether the speaker wants an explanation, action or simply to report it is open."
+  ],
+  [
+    "V6",
+    {
+      "request": "Please use only the village newsletter to let every household know the well will be closed on the 18th. We agreed at the meeting to stick to that one channel.",
+      "context": {
+        "distribution": "The newsletter goes to subscribing households only. Several homes on Mill Lane have no subscription."
+      }
+    },
+    "Keep the newsletter-only restriction and the goal of reaching every household about the closure. Distribution leaves a gap, so universal notice cannot be assumed."
+  ],
+  [
+    "V7",
+    {
+      "request": "Could you redo the labels on the spice jars? I keep having to open three or four before I find the cumin.",
+      "context": {
+        "drawer": "From above, all I can see is a row of identical metal lids."
+      }
+    },
+    "Infer that the labels should help distinguish spices while the jars are still closed and viewed from above. No specific labeling technique is required."
+  ],
+  [
+    "V8",
+    {
+      "request": "I got the wrong end of the stick yesterday. The piece about the old cinema is for former staff to remember working there together. We're still doing the piece, but the campaign to save the building is over.",
+      "context": {
+        "earlier brief": "Write a short piece on the cinema to win support for keeping it open."
+      }
+    },
+    "Retain the short cinema piece and recognize shared recollection among former staff as the current purpose. The earlier campaigning aim has been withdrawn."
+  ]
+]

@@ -9,10 +9,11 @@ import {setTimeout as sleep} from 'node:timers/promises'
 import {summarize} from '../tools/progress.mjs'
 import {casesFor} from '../tools/cases.mjs'
 
-test('independent confirmation shares the fixed development cases only',()=>{
-  const first=casesFor('initial'), other=casesFor('confirmation')
+test('each independent set shares the fixed development cases only',()=>{
+  const first=casesFor('initial'), other=casesFor('confirmation'), last=casesFor('holdout')
   assert.deepEqual(first.slice(0,4),other.slice(0,4))
-  assert.equal(new Set([...first,...other].map(row=>row[1].request)).size,20)
+  assert.deepEqual(first.slice(0,4),last.slice(0,4))
+  assert.equal(new Set([...first,...other,...last].map(row=>row[1].request)).size,28)
   assert.throws(()=>casesFor('unverified'))
 })
 

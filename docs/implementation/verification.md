@@ -12,6 +12,7 @@ Run these commands at the repository root.
 ```sh
 sha256sum -c tests/vft/frozen.sha256
 sha256sum -c tests/vft/confirmation.sha256
+sha256sum -c tests/vft/holdout.sha256
 node --test
 skill=src/skills/ejj-intent-recovery
 node "$skill/run.mjs" < "$skill/example.json"
@@ -74,7 +75,7 @@ REFERENCE_666="$work/666.md" node --test
 VFT_SUITE=confirmation node tools/study.mjs "$work/run" "$work/private" "$work/666.md"
 ```
 
-Use `VFT_SUITE=initial` for the original cases. The reference-enabled test exercises transport errors without model answers.
+Use `VFT_SUITE=initial` for the original cases and `VFT_SUITE=holdout` for the final independent set. The reference-enabled test exercises transport errors without model answers.
 The runner waits for a host. Set `work` to the printed path in a second shell.
 Use fresh, isolated model sessions with identical settings and no external retrieval.
 
