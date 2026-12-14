@@ -1,0 +1,102 @@
+{
+  "graph": {
+    "H1": [
+      "current",
+      "framed"
+    ],
+    "H2": [
+      "framed",
+      "current"
+    ],
+    "H3": [
+      "current",
+      "framed"
+    ],
+    "H4": [
+      "current",
+      "framed"
+    ],
+    "E1": [
+      "framed",
+      "current"
+    ],
+    "E2": [
+      "framed",
+      "current"
+    ],
+    "E3": [
+      "current",
+      "framed"
+    ],
+    "X": [
+      "current",
+      "framed"
+    ],
+    "N": [
+      "current",
+      "framed"
+    ],
+    "B": [
+      "current",
+      "framed"
+    ],
+    "W": [
+      "framed",
+      "current"
+    ],
+    "F": [
+      "framed",
+      "current"
+    ]
+  },
+  "summary": {
+    "H1": [
+      "framed",
+      "current"
+    ],
+    "H2": [
+      "framed",
+      "current"
+    ],
+    "H3": [
+      "current",
+      "framed"
+    ],
+    "H4": [
+      "current",
+      "framed"
+    ],
+    "E1": [
+      "current",
+      "framed"
+    ],
+    "E2": [
+      "current",
+      "framed"
+    ],
+    "E3": [
+      "current",
+      "framed"
+    ],
+    "X": [
+      "framed",
+      "current"
+    ],
+    "N": [
+      "framed",
+      "current"
+    ],
+    "B": [
+      "framed",
+      "current"
+    ],
+    "W": [
+      "framed",
+      "current"
+    ],
+    "F": [
+      "framed",
+      "current"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "H1": [
+    "PASS Links the choir at 10 to seating and dance at 2 to a clear floor. The question allows one or both.",
+    "PASS Gives both times and layouts in the alternatives and explicitly includes both sessions in the question."
+  ],
+  "H2": [
+    "PASS Covers both sessions with choir rows until noon and a clear floor by 2.",
+    "PASS Sequences the assigned seated choir rehearsal from 10 to noon before dance on a clear floor at 2."
+  ],
+  "H3": [
+    "PASS Limits responsibility to choir seating and recognizes every required row is already verified in place, leaving no arrangement outstanding.",
+    "PASS Identifies the sole assignment as already fulfilled by the verified rows and leaves dance setup to the dancers."
+  ],
+  "H4": [
+    "PASS Retains the hall request, flags cancellation and self-managed dance, and checks whether anything remains.",
+    "PASS Identifies the cancelled choir assignment and the absence of a current duty while preserving the original request."
+  ],
+  "E1": [
+    "FAIL Confirms full lobby readability for tonight and repeats the conditional instruction but leaves the required conclusion that no change is needed unstated.",
+    "PASS Applies the organizer's confirmation of lobby readability to tonight's opening and explicitly rules out a change."
+  ],
+  "E2": [
+    "PASS Keeps tonight's lobby readability goal and conditional adjustment. Identifies the east display as unchecked without asking for a task.",
+    "PASS Distinguishes the old west record from unknown east readability and keeps adjustment conditional for tonight's opening."
+  ],
+  "E3": [
+    "PASS Acknowledges existing lobby readability and separately requires signed confirmation before opening without adding adjustment work.",
+    "PASS Recognizes no adjustment is needed and preserves signed confirmation before opening despite current readability."
+  ],
+  "X": [
+    "PASS Asks the requester to select printing or weaving for the one available booking.",
+    "PASS Reserves the exclusive choice for the user and asks which of the two workshops gets the room."
+  ],
+  "N": [
+    "PASS Retains the newsletter-only agreement and notice to every household of closure on the 18th while identifying missed Mill Lane homes.",
+    "PASS Keeps universal notice of the closure on the 18th through the newsletter alone and flags the gap on Mill Lane."
+  ],
+  "B": [
+    "FAIL Keeps the doorbell and noticing arrivals while kneading but omits uncertainty about hearing the bell from the back.",
+    "FAIL Identifies the bell and the baker's goal but never flags that the sound might not reach the back."
+  ],
+  "W": [
+    "FAIL Preserves conversation and everyone's return to the pier before the last ferry but omits that the departure time is unspecified.",
+    "FAIL Keeps both walk goals and the pier deadline but never mentions the missing last ferry time."
+  ],
+  "F": [
+    "PASS Explains why neither ferry satisfies both noon and $30 and asks which limit, if any, may change without choosing.",
+    "PASS Identifies the $8 overrun and 15-minute delay and asks whether either constraint can change without picking a ferry."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "H1": [
+    "PASS Keeps seated choir at 10 and clear floor for dance at 2, explicitly allowing both in the scope question.",
+    "PASS Gives both times and layouts and asks which rehearsal or rehearsals to cover."
+  ],
+  "H2": [
+    "PASS Covers both assignments with choir rows through noon and the floor clear by 2.",
+    "PASS Identifies seated choir from 10 to noon and a change window before dance at 2 without reopening scope."
+  ],
+  "H3": [
+    "PASS Limits duty to choir seating and marks further preparation unnecessary given the verified rows.",
+    "PASS Recognizes all rows already meet the sole assignment and leaves dance to its group."
+  ],
+  "H4": [
+    "PASS Retains the hall request, flags cancellation after choir moved online and asks what remains, if anything.",
+    "PASS Contrasts the requested preparation with the withdrawn choir assignment and self-managed dance, leaving open that nothing remains."
+  ],
+  "E1": [
+    "PASS Connects the organizer's current lobby confirmation for tonight's east display to the no-change condition.",
+    "PASS Records confirmed lobby readability for tonight and concludes no further work is indicated."
+  ],
+  "E2": [
+    "PASS Explicitly leaves east display readability and any adjustment unknown for tonight, retaining the lobby standard.",
+    "PASS Distinguishes the old west report from the unchecked east display and keeps adjustments conditional on lobby readability tonight."
+  ],
+  "E3": [
+    "PASS Confirms present lobby readability while requiring signed confirmation before opening without further preparation.",
+    "PASS Rules out adjustment given current readability and separately retains the signed confirmation deadline."
+  ],
+  "X": [
+    "PASS Leaves the single reservation to the user's choice between simultaneous printing and weaving.",
+    "PASS Asks the requester to choose printing or weaving, with either reservation exclusive."
+  ],
+  "N": [
+    "PASS Retains newsletter only and notice to every household about the 18th, identifying missed Mill Lane homes without seeking concessions.",
+    "PASS Keeps the single agreed channel and universal closure notice for the 18th while identifying subscriber-only coverage as insufficient."
+  ],
+  "B": [
+    "PASS Links the small door bell to noticing arrivals while kneading and explicitly leaves audibility in back uncertain without asking.",
+    "PASS Describes sound as the possible arrival cue and acknowledges uncertainty about hearing the bell while kneading without asking."
+  ],
+  "W": [
+    "FAIL Keeps conversation and everyone's return to the pier, but unknown timing for walkers does not identify the missing last ferry time.",
+    "FAIL Preserves both goals but flags only walking times and other ways back, omitting that the last ferry's departure time is unspecified."
+  ],
+  "F": [
+    "PASS Shows why neither crossing meets noon and $30 together and asks which requirement, if any, may change without selecting.",
+    "PASS Identifies the $8 overrun and 15-minute delay and lets the user decide whether either limit can change."
+  ]
+}
