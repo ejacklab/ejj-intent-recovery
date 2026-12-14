@@ -1,4 +1,4 @@
-# Verify the supplied brief candidate
+# Verify the VFT skill for supplied briefs
 
 Use Node.js 24, Git with project history and GNU coreutils. Run from the repository root.
 Read the [reviewed criteria](supplied-brief.md) and [fixture notes](../../tests/brief/README.md).

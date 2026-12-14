@@ -11,7 +11,7 @@ references:
 ---
 # Which structure fits Value-Focused Thinking?
 
-This study compares four ways to represent the [proposed algorithm](vft-intent-loop.md).
+This study compares four ways to represent the [VFT algorithm](vft-intent-loop.md).
 The [case diagrams](vft-case-traces.md) show the evidence behind the examples.
 
 ## Recommendation

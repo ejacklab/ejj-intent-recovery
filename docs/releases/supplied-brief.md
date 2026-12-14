@@ -1,10 +1,10 @@
 # EJJ Intent Recovery for supplied briefs
 
-Review candidate · 14 December 2026 · Branch `feat/supplied-brief-intent`
+Value-Focused Thinking (VFT) · 14 December 2026 · [Evaluated skill](https://github.com/ejacklab/ejj-intent-recovery/tree/4895695418ad954eb86997257b72d64bd6c9a40e/src/skills/ejj-intent-recovery)
 
 The skill recovers the practical goal from the user's request and supplied background.
 It can answer a self-contained request directly. A missing observation about the world need not trigger a question.
-This is a separate candidate. The [accepted v0.1 release](https://github.com/ejacklab/ejj-intent-recovery/tree/46be469c45af482540715a509d6bf9338517a110) remains unchanged.
+The evidence graph is the primary output. The [earlier v0.1 release](https://github.com/ejacklab/ejj-intent-recovery/tree/46be469c45af482540715a509d6bf9338517a110) remains available at its original commit.
 
 ## When to use it
 
@@ -28,7 +28,7 @@ If the check were missing, the requirement would stay clear and the present read
 
 ## What this release does not cover
 
-| Outside this candidate | Consequence for a caller |
+| Outside this release | Consequence for a caller |
 | --- | --- |
 | Context Discovery, automatic search and history retrieval | Supply the relevant conversation, records and decisions. A URL alone provides no evidence of its contents. |
 | Persistent memory and cross-session updates | Provide the applicable records again. The revision helper compares two supplied packets only. |

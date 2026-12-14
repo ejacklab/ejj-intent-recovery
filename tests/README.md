@@ -1,9 +1,10 @@
 # Verify the preserved evidence
 
-For the VFT candidate, use the [current verification guide](../docs/implementation/verification.md).
+For the VFT skill, use the [supplied brief verification guide](../docs/implementation/brief-verification.md).
+See the [original graph study guide](../docs/implementation/verification.md) for the earlier comparison.
 
 The frozen cases and [results](../results/README.md) document the earlier v0.1 evaluations.
-They do not establish the accuracy of the [proposed graph algorithm](../docs/design/vft-intent-loop.md).
+They do not establish the accuracy of the [VFT algorithm](../docs/design/vft-intent-loop.md).
 
 ## Check the fixtures and progress helper
 

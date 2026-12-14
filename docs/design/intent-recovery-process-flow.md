@@ -10,7 +10,7 @@ references:
 ---
 # Decision framing and intent recovery
 
-Runtime flow of the [supplied brief candidate](../releases/supplied-brief.md). See the [algorithm](vft-intent-loop.md) for the evidence rules.
+Runtime flow of the [VFT skill for supplied briefs](../releases/supplied-brief.md). See the [algorithm](vft-intent-loop.md) for the evidence rules.
 
 ## Trace the need before building the graph
 

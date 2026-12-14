@@ -1,8 +1,7 @@
 # Verify the graph candidate
 
 The [nine-wave plan](nine-waves.md) defines what to check.
-The graph skill is a candidate on a separate feature branch.
-The accepted version and its prior evidence remain available.
+This guide covers the original graph study. For the current skill, use the [supplied brief verification guide](brief-verification.md).
 
 ## Local checks
 

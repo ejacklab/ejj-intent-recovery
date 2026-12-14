@@ -12,7 +12,7 @@ references:
 # What changed when the evidence changed?
 
 Diagrams from the [structure comparison](vft-structure-comparison.md).
-The [proposed loop](vft-intent-loop.md) uses these cases to separate means, values and gaps.
+The [VFT loop](vft-intent-loop.md) uses these cases to separate means, values and gaps.
 
 ## The bridge in six stages
 
@@ -189,7 +189,7 @@ The run covered 15 cases and 27 cumulative stages.
 A stage includes the previous evidence in that case, with any explicit corrections.
 An annotation gives the source, its relation and the basis for an inference.
 The program checked references and followed the annotated relations.
-This replay measured structural preservation. The [model study](../../results/vft.md) evaluates the candidate separately.
+This replay measured structural preservation. See the [initial VFT study](../../results/vft.md) and the [supplied brief comparison](../../results/brief/report.md) for model results.
 
 | Cases | Stages | Structure of the final means network |
 | --- | ---: | --- |

@@ -14,8 +14,8 @@ references:
 This design adds decision framing to Value-Focused Thinking (VFT).
 First establish the situation in which the request makes sense. Then trace the objectives that matter in that situation.
 See the [runtime flow](intent-recovery-process-flow.md) and [original framing pilot](../../poc/framing/protocol.md).
-The [research note](../research/intent-framing.md) explains the basis and limits of this proposal.
-The [supplied brief candidate](../../src/skills/ejj-intent-recovery/SKILL.md) implements this design. See the [release limits](../releases/supplied-brief.md).
+The [research note](../research/intent-framing.md) explains the basis and limits of decision framing.
+The [packaged skill](../../src/skills/ejj-intent-recovery/SKILL.md) implements this design. See the [release limits](../releases/supplied-brief.md).
 
 ## Establish the situation
 

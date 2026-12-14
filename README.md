@@ -3,13 +3,13 @@
 Intent Recovery identifies the result that would satisfy the user, the evidence for that result and any uncertainty that matters.
 It stops at interpretation. It does not grant permission to act.
 
-## Supplied brief candidate
+## Intent recovery from a supplied brief
 
 Read the [release notes and exclusions](docs/releases/supplied-brief.md), [nine-wave plan](docs/implementation/supplied-brief.md),
 [measured comparison](results/brief/report.md) and [verification guide](docs/implementation/brief-verification.md).
-This branch implements decision framing in the [packaged skill](src/skills/ejj-intent-recovery/SKILL.md).
+The [packaged skill](src/skills/ejj-intent-recovery/SKILL.md) frames the decision before building the objective graph.
 It operates on supplied material. It has no history retrieval or persistent memory.
-One independent summary had a scope classification error. See the release notes before adoption.
+Use the graph for scope decisions. In [case T6](results/brief/report.md#known-miss-in-t6), the optional v0.1 summary returned `PARTIAL` with no alternatives even though two programs could be in scope.
 
 ## Install in a project
 
@@ -41,7 +41,7 @@ node --test
 
 ## Value-Focused Thinking
 
-The candidate uses Value-Focused Thinking (VFT) to trace a requested action to its purpose.
+The skill uses Value-Focused Thinking (VFT) to trace a requested action to its purpose.
 A directed graph connects actions, intermediate objectives and outcomes the user values.
 Each link carries its evidence. Trees and forests show selected paths through the graph.
 
@@ -62,5 +62,5 @@ For the original pilot runner, use the [pilot checkout](https://github.com/ejack
 The [accepted v0.1 skill](https://github.com/ejacklab/ejj-intent-recovery/blob/46be469c45af482540715a509d6bf9338517a110/src/skills/ejj-intent-recovery/SKILL.md) remains available at its release commit.
 The [recorded results](results/README.md) apply only to the versions tested in those runs.
 
-The [verification guide](tests/README.md) explains how to check the frozen cases, inspect the original progress logs
+The [historical verification guide](tests/README.md) explains how to check the frozen cases, inspect the original progress logs
 and reproduce the earlier scores. The [progress helper](tools/progress.mjs) is independent of the skill.
