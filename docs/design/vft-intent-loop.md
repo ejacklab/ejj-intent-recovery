@@ -13,6 +13,7 @@ references:
 
 This design adds decision framing to Value-Focused Thinking (VFT).
 First establish the situation in which the request makes sense. Then trace the objectives that matter in that situation.
+See the [runtime flow](intent-recovery-process-flow.md) and [nine-wave study](../../poc/framing/protocol.md).
 The [research note](../research/intent-framing.md) explains the basis and limits of this proposal.
 The [packaged skill](../../src/skills/ejj-intent-recovery/SKILL.md) remains the comparison baseline.
 
@@ -37,7 +38,7 @@ flowchart TD
 ```
 
 A frame describes whose need is at issue, the relevant circumstances and what would count as success.
-It can be incomplete. These are properties to investigate, not a fixed questionnaire.
+It can be incomplete. Use these properties to guide investigation. Set no fixed questionnaire.
 Keep observations, failed attempts, quoted examples and unmatched material even when there is no request.
 
 Read the whole supplied record. Follow links by event, affected person, place, revision or decision.
@@ -133,6 +134,11 @@ flowchart TD
     class I goal
 ```
 
+Before building the graph, check whether an available source could settle a material gap in the frame.
+If so, incorporate it and repeat the affected comparisons. Otherwise, preserve the gap and proceed.
+Build the graph from the reviewed frame. A new contradiction about the situation reopens the frame.
+Revisit only claims affected by a changed meaning or dependency. A known conflict alone cannot restart the loop.
+
 For an objective, look for evidence of what makes it important here.
 Follow every supported contribution that adds practical meaning.
 For a fundamental objective, identify its distinct parts. Keep those links separate from contributions.
@@ -170,7 +176,7 @@ flowchart TD
     class D,I open
 ```
 
-Apply this check to each result in the evidence loop.
+Repeat the early comparisons for each means and every goal it serves, including indirect paths.
 For each means, assume that it works perfectly. Check the original action again after the goal becomes clear.
 If the user gave no means, check the evidence for the goal directly.
 Check whether the goal could hold without the specified means. Preserve any required method in all cases.
@@ -231,7 +237,7 @@ flowchart TD
     class H result
 ```
 
-Use the graph to investigate the need. Use the v0.1 fields only to summarize the result for an existing consumer.
+Use the graph to check the framed interpretation. Use the v0.1 fields only to summarize the result for an existing consumer.
 Keep each source with the claim it supports. Distinguish explicit evidence from inference.
 
 | View | Content |
@@ -247,8 +253,12 @@ For a [v0.1 response](https://github.com/ejacklab/ejj-intent-recovery/blob/46be4
 3. `PARTIAL` applies when a result is known but its purpose or another material detail remains open.
 4. `RESOLVED` applies when the result and reason have support and no material gap remains.
 
-Ask only if the answer changes the intended result.
-When the user requires a choice and every option violates a binding limit, keep the conflict.
+Ask only if the user must settle a difference in the intended result.
+Keep open scope as a gap when there is a common request and no exclusive choice.
+Keep a limit on whether the means can succeed separate from a gap in intent.
+A missing execution fact can qualify a check without requiring a question.
+The summary may omit that check. Review both views separately.
+When the user requires a choice and every option violates a binding limit, keep the unresolved priority.
 Ask which limit can change, if any. A missing input alone does not establish a conflict.
 A bare observation or a missing reason alone needs no question.
 A short summary can omit the exact links between several means and ends.
