@@ -14,7 +14,7 @@ function unique(xs) {
   assert(Array.isArray(xs) && xs.length && new Set(xs).size === xs.length, 'expected unique entries')
   xs.forEach(text)
 }
-const kinds = new Set(['request','goal','means','part','reason','limit','observation','gap','option','challenge','conflict','clue'])
+const kinds = new Set(['request','goal','means','part','reason','limit','observation','gap','option','challenge','conflict','clue','state'])
 export const has = (n, role) => n.roles.includes(role)
 
 function sourceIds(input) {
@@ -28,6 +28,9 @@ function sourceIds(input) {
     for (const id of Object.keys(group)) {
       text(id)
       assert(!sources.has(id), 'duplicate source ' + id)
+      const value=group[id]
+      assert(value!=null && (typeof value!=='string' || value.trim()) &&
+        (typeof value!=='object' || Object.keys(value).length), 'empty source '+id)
       sources.add(id)
     }
   }
@@ -55,7 +58,7 @@ export function validate(input, graph) {
     text(n.text)
     unique(n.roles)
     assert(n.roles.every(r=>kinds.has(r)), 'unknown role')
-    if (['option','gap','observation','challenge','conflict','clue'].some(r=>has(n,r)))
+    if (['option','gap','observation','challenge','conflict','clue','state'].some(r=>has(n,r)))
       assert.equal(n.roles.length,1,'conditional or contextual claim needs separate ID')
     support(n)
   }
@@ -250,6 +253,10 @@ export function recover(input,graph) {
   const select=role=>nodes.filter(n=>has(n,role))
   const goals=select('goal'), requests=select('request'), limits=select('limit')
   const reasons=select('reason'), gaps=select('gap'), options=select('option')
+  const conditions=select('state')
+  // These IDs point back to the evidence-bearing graph. They trigger no retrieval.
+  review.conditions=conditions.map(n=>n.id)
+  review.intentGaps=gaps.map(n=>n.id)
   const common=goals.length+requests.length
   const conflicts=select('conflict')
   if (conflicts.length) assert(common && question && gaps.length,'a binding conflict needs a priority question')
