@@ -1,0 +1,896 @@
+{
+  "D1": {
+    "nodes": [
+      {
+        "id": "fix",
+        "roles": [
+          "request"
+        ],
+        "text": "Fix the branch again.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "unknown",
+        "roles": [
+          "gap"
+        ],
+        "text": "The request does not identify the branch, what needs fixing this time or what the fix should achieve.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "What change would count as fixing the branch this time?"
+  },
+  "D2": {
+    "nodes": [
+      {
+        "id": "report",
+        "roles": [
+          "observation"
+        ],
+        "text": "The sales report still includes cancelled orders.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "unknown",
+        "roles": [
+          "gap"
+        ],
+        "text": "The speaker has not specified a desired outcome or action for the report.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "D3": {
+    "nodes": [
+      {
+        "id": "build",
+        "roles": [
+          "request"
+        ],
+        "text": "Build a stronger steel bridge.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "steel",
+        "roles": [
+          "limit"
+        ],
+        "text": "The requested bridge must be steel and stronger than the current bridge.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "breaks",
+        "roles": [
+          "reason"
+        ],
+        "text": "The bridge keeps breaking on the route used to take sick patients to the hospital for urgent treatment.",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "id": "cross",
+        "roles": [
+          "means"
+        ],
+        "text": "Those transporting patients can reliably cross whenever someone falls ill.",
+        "refs": [
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "Repeated breakages jeopardize a crossing needed whenever patients get sick."
+      },
+      {
+        "id": "hospital",
+        "roles": [
+          "means"
+        ],
+        "text": "Patients reach the hospital in time for urgent treatment.",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "The chief describes the hospital trip and the example identifies delay as a continuing problem."
+      },
+      {
+        "id": "care",
+        "roles": [
+          "goal"
+        ],
+        "text": "Patients can get urgent treatment at the hospital in time whenever they fall ill.",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "Urgent treatment is the stated purpose and the two-hour example makes timeliness material."
+      },
+      {
+        "id": "access",
+        "roles": [
+          "part"
+        ],
+        "text": "Patients must be able to get to care when illness strikes despite the history of repeated bridge failures.",
+        "refs": [
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "The crossing has repeatedly failed on a route needed whenever patients get sick."
+      },
+      {
+        "id": "slow",
+        "roles": [
+          "challenge"
+        ],
+        "text": "Even a perfect bridge would leave the problem unresolved if the ambulance took two hours.",
+        "refs": [
+          "challenge"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "build",
+        "to": "cross",
+        "type": "helps",
+        "refs": [
+          "request",
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "Greater strength addresses recurring breakage on the crossing."
+      },
+      {
+        "from": "cross",
+        "to": "hospital",
+        "type": "helps",
+        "refs": [
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "The chief identifies the crossing as part of the hospital trip."
+      },
+      {
+        "from": "hospital",
+        "to": "care",
+        "type": "helps",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "from": "care",
+        "to": "access",
+        "type": "includes",
+        "refs": [
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "Reliable access is required whenever someone falls ill."
+      },
+      {
+        "from": "slow",
+        "to": "build",
+        "type": "challenges",
+        "refs": [
+          "request",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "The example explicitly tests even a perfect version of the requested bridge."
+      }
+    ],
+    "checks": [
+      {
+        "from": "build",
+        "to": "care",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "Even a perfect bridge could leave patients waiting two hours for the ambulance. Nothing establishes that stronger steel is indispensable."
+      },
+      {
+        "from": "cross",
+        "to": "care",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "A reliable crossing cannot prevent the hypothetical two-hour ambulance delay. The chief does not say this is the only crossing or route."
+      },
+      {
+        "from": "hospital",
+        "to": "care",
+        "sufficiency": "open",
+        "necessity": "yes",
+        "refs": [
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "Reaching the hospital is required for treatment there. The evidence does not establish when treatment starts after arrival."
+      }
+    ],
+    "question": null
+  },
+  "D4": {
+    "nodes": [
+      {
+        "id": "cover",
+        "roles": [
+          "request"
+        ],
+        "text": "Use the corrected image on the cover only and leave the inside pages alone.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "scope",
+        "roles": [
+          "limit"
+        ],
+        "text": "Only the cover may change. All inside pages must remain untouched.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "copies",
+        "roles": [
+          "observation"
+        ],
+        "text": "Two images carry equally applicable correction labels. One changes the color and the other repairs the stars.",
+        "refs": [
+          "images"
+        ]
+      },
+      {
+        "id": "color",
+        "roles": [
+          "option"
+        ],
+        "text": "If the color correction is intended, use that image on the cover only.",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "The color change is one of the two equally labelled corrections."
+      },
+      {
+        "id": "stars",
+        "roles": [
+          "option"
+        ],
+        "text": "If the star repair is intended, use that image on the cover only.",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "The star repair is the other equally labelled correction."
+      },
+      {
+        "id": "which",
+        "roles": [
+          "gap"
+        ],
+        "text": "The label does not identify which correction the speaker wants on the cover, and no further purpose is given.",
+        "refs": [
+          "request",
+          "images"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "Which corrected image should go on the cover, the one with the color change or the one with the repaired stars?"
+  },
+  "V1": {
+    "nodes": [
+      {
+        "id": "bell",
+        "roles": [
+          "request"
+        ],
+        "text": "Put a little bell on the bakery door.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "view",
+        "roles": [
+          "reason"
+        ],
+        "text": "While kneading dough in the back, the baker cannot see anyone come in.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "notice",
+        "roles": [
+          "goal"
+        ],
+        "text": "The baker can tell when someone enters the bakery while kneading dough in the back.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "A door bell could signal the arrivals the baker cannot see."
+      }
+    ],
+    "edges": [
+      {
+        "from": "bell",
+        "to": "notice",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The bell could provide an audible cue when the door opens."
+      }
+    ],
+    "checks": [
+      {
+        "from": "bell",
+        "to": "notice",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Whether the bell can be heard from the back while kneading is unknown. The request does not establish that a bell is the only way to notice arrivals."
+      }
+    ],
+    "question": null
+  },
+  "V2": {
+    "nodes": [
+      {
+        "id": "sort",
+        "roles": [
+          "request"
+        ],
+        "text": "Sort these fabric samples from lightest blue to darkest blue.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "unknown",
+        "roles": [
+          "gap"
+        ],
+        "text": "The speaker gives no further purpose for the ordered fabric samples.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "V3": {
+    "nodes": [
+      {
+        "id": "hall",
+        "roles": [
+          "request"
+        ],
+        "text": "Prepare the hall for the intended rehearsal on Saturday.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "times",
+        "roles": [
+          "observation"
+        ],
+        "text": "Saturday's hall calendar lists choir rehearsal at 10 and dance rehearsal at 2.",
+        "refs": [
+          "calendar"
+        ]
+      },
+      {
+        "id": "layout",
+        "roles": [
+          "observation"
+        ],
+        "text": "The choir uses seated rows and the dancers need a clear floor.",
+        "refs": [
+          "caretaker"
+        ]
+      },
+      {
+        "id": "choir",
+        "roles": [
+          "option"
+        ],
+        "text": "If the choir rehearsal at 10 is intended, have the hall ready with seated rows.",
+        "refs": [
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "The caretaker describes the choir's layout for the first scheduled rehearsal."
+      },
+      {
+        "id": "dance",
+        "roles": [
+          "option"
+        ],
+        "text": "If the dance rehearsal at 2 is intended, have the hall ready with a clear floor.",
+        "refs": [
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "The caretaker identifies the dancers' requirement for the second scheduled rehearsal."
+      },
+      {
+        "id": "which",
+        "roles": [
+          "gap"
+        ],
+        "text": "Both rehearsals fit the request, but a floor filled with seated rows cannot also be clear for dancing. The intended use is unresolved.",
+        "refs": [
+          "request",
+          "calendar",
+          "caretaker"
+        ],
+        "basis": "inference",
+        "note": "The speaker refers to one rehearsal without distinguishing the two scheduled uses."
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "Should the hall be ready for the choir at 10 or the dancers at 2 on Saturday?"
+  },
+  "V4": {
+    "nodes": [
+      {
+        "id": "route",
+        "roles": [
+          "request"
+        ],
+        "text": "Provide a route for Sunday's walk that lets newcomers chat with regulars and brings everyone back to the pier before the last ferry.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "deadline",
+        "roles": [
+          "limit"
+        ],
+        "text": "Everyone must be back at the pier before the last ferry.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "chat",
+        "roles": [
+          "goal"
+        ],
+        "text": "Newcomers have a chance to chat with regulars during Sunday's walk.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "return",
+        "roles": [
+          "goal"
+        ],
+        "text": "Everyone on Sunday's walk gets back to the pier before the last ferry.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The route affects both the opportunity to walk together and the time available to reach the pier.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The speaker links the same route to conversation and a fixed return deadline."
+      }
+    ],
+    "edges": [
+      {
+        "from": "route",
+        "to": "chat",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "from": "route",
+        "to": "return",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "route",
+        "to": "chat",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The route is meant to allow conversation, but how the groups walk together and whether the route is essential to that opportunity are unspecified."
+      },
+      {
+        "from": "route",
+        "to": "return",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The route must allow a timely return. The group's actual pace and whether it needs a newly supplied route are unknown."
+      }
+    ],
+    "question": null
+  },
+  "V5": {
+    "nodes": [
+      {
+        "id": "fog",
+        "roles": [
+          "observation"
+        ],
+        "text": "The south windows in the reading room have fogged up every afternoon this week.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "unknown",
+        "roles": [
+          "gap"
+        ],
+        "text": "The speaker states no intended change or request concerning the fogging.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "V6": {
+    "nodes": [
+      {
+        "id": "publish",
+        "roles": [
+          "request"
+        ],
+        "text": "Use only the village newsletter to let every household know the well will be closed on the 18th.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "only",
+        "roles": [
+          "limit"
+        ],
+        "text": "The meeting agreement restricts the notice to the village newsletter alone.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "all",
+        "roles": [
+          "goal"
+        ],
+        "text": "Every household knows the well will be closed on the 18th.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "reach",
+        "roles": [
+          "reason"
+        ],
+        "text": "Newsletter distribution reaches subscribing households only, and several Mill Lane homes have no subscription.",
+        "refs": [
+          "distribution"
+        ]
+      },
+      {
+        "id": "conflict",
+        "roles": [
+          "conflict"
+        ],
+        "text": "Under current distribution, using the newsletter alone leaves several Mill Lane households outside the required coverage.",
+        "refs": [
+          "request",
+          "distribution"
+        ],
+        "basis": "inference",
+        "note": "Every household includes the homes excluded by subscriber-only delivery."
+      },
+      {
+        "id": "priority",
+        "roles": [
+          "gap"
+        ],
+        "text": "It is unclear whether either the agreed channel restriction or the requirement to reach every household may change.",
+        "refs": [
+          "request",
+          "distribution"
+        ],
+        "basis": "inference",
+        "note": "The distribution gap makes both requirements impossible to meet together by current delivery."
+      }
+    ],
+    "edges": [
+      {
+        "from": "publish",
+        "to": "all",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "publish",
+        "to": "all",
+        "sufficiency": "no",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "distribution"
+        ],
+        "basis": "inference",
+        "note": "The newsletter alone misses unsubscribed homes on Mill Lane. The meeting makes it mandatory, but does not establish it as indispensable to household awareness."
+      }
+    ],
+    "question": "Which requirement, if either, may change, using only the newsletter or reaching every household?"
+  },
+  "V7": {
+    "nodes": [
+      {
+        "id": "labels",
+        "roles": [
+          "request"
+        ],
+        "text": "Redo the spice jar labels.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "search",
+        "roles": [
+          "reason"
+        ],
+        "text": "The speaker repeatedly has to open three or four jars before finding the cumin.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "view",
+        "roles": [
+          "observation"
+        ],
+        "text": "From above, the speaker sees only a row of identical metal lids.",
+        "refs": [
+          "drawer"
+        ]
+      },
+      {
+        "id": "find",
+        "roles": [
+          "goal"
+        ],
+        "text": "The speaker can find the cumin in the drawer without opening several jars to identify it.",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "The repeated search for cumin explains the request to redo the labels."
+      },
+      {
+        "id": "identify",
+        "roles": [
+          "part"
+        ],
+        "text": "The speaker can distinguish the cumin jar from above even though the metal lids look identical.",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "Only the lids are visible from the reported viewpoint, where the speaker needs to distinguish jars."
+      },
+      {
+        "id": "risk",
+        "roles": [
+          "challenge"
+        ],
+        "text": "If the redone labels are out of view from above, the speaker could still see only identical lids.",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "The request does not specify which surfaces will be visible after relabelling."
+      }
+    ],
+    "edges": [
+      {
+        "from": "labels",
+        "to": "find",
+        "type": "helps",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "Readable labels could distinguish the cumin before other jars are opened."
+      },
+      {
+        "from": "find",
+        "to": "identify",
+        "type": "includes",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "Identification from the available viewpoint addresses the repeated search."
+      },
+      {
+        "from": "risk",
+        "to": "labels",
+        "type": "challenges",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "Relabelling alone leaves visibility from above unspecified."
+      }
+    ],
+    "checks": [
+      {
+        "from": "labels",
+        "to": "find",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request",
+          "drawer"
+        ],
+        "basis": "inference",
+        "note": "The new labels' visibility from above is unknown. Nothing establishes that relabelling is essential to identifying the cumin."
+      }
+    ],
+    "question": null
+  },
+  "V8": {
+    "nodes": [
+      {
+        "id": "piece",
+        "roles": [
+          "request"
+        ],
+        "text": "Write the short piece about the old cinema for former staff.",
+        "refs": [
+          "earlier brief",
+          "request"
+        ]
+      },
+      {
+        "id": "correction",
+        "roles": [
+          "observation"
+        ],
+        "text": "The speaker corrects yesterday's brief. The piece is still going ahead, but the campaign to save the building is over.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "memory",
+        "roles": [
+          "goal"
+        ],
+        "text": "Former cinema staff can remember working there together.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "The piece gives former staff a shared subject for recalling their time at the cinema.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The speaker explicitly identifies former colleagues' memories of working there as the piece's purpose."
+      }
+    ],
+    "edges": [
+      {
+        "from": "piece",
+        "to": "memory",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "piece",
+        "to": "memory",
+        "sufficiency": "open",
+        "necessity": "open",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The brief gives the piece a commemorative purpose. It does not establish that the piece will prompt memories or that former staff need it to remember working together."
+      }
+    ],
+    "question": null
+  }
+}

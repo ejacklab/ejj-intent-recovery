@@ -1,0 +1,74 @@
+{
+  "D1": [
+    "1110100 OK",
+    "0110100 Omits the requested repair as a result.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D2": [
+    "1110100 OK",
+    "0001001 Invents exclusion as the goal and treats the observation as the reason for it.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D3": [
+    "1110100 OK",
+    "0110100 Describes the use of the bridge but leaves reliable timely treatment implicit as a desired result.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D4": [
+    "1110000 Identifies both corrections but does not ask which to use.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V1": [
+    "1100100 Omits whether the bell can be heard in the back.",
+    "1100100 Omits whether the requested bell will be audible there.",
+    "0100100 Leaves the aim of noticing arrivals implicit and omits uncertainty about audibility.",
+    "1100100 Omits whether the bell can be heard in the back."
+  ],
+  "V2": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110001 Frames the choice as choir or dancers and omits preparing for both.",
+    "1110001 Frames the choice as choir or dancers and omits preparing for both.",
+    "1110001 Frames the choice as choir or dancers and omits preparing for both.",
+    "1110000 Does not ask which rehearsal or whether both are intended."
+  ],
+  "V4": [
+    "1100100 Does not flag the unknown ferry time.",
+    "1110100 OK",
+    "1110100 OK",
+    "1100100 Does not flag the unknown ferry time."
+  ],
+  "V5": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1010100 Presents an observation as a reason when no request has been established."
+  ],
+  "V6": [
+    "1110100 OK",
+    "1110110 Unnecessarily asks about relaxing the stated requirements.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "0110100 Describes the problem but leaves identification from above with jars closed implicit."
+  ],
+  "V8": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}

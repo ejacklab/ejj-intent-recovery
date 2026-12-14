@@ -1,0 +1,422 @@
+{
+  "D1": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The request refers to a previous fix without identifying the branch or what needs to work again."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": "Which branch do you mean, and what should the fix restore?"
+    }
+  },
+  "D2": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The sales report still includes cancelled orders. The speaker reports this without requesting a particular outcome."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D3": {
+    "intent": {
+      "WHAT": "Get sick patients to the hospital reliably and in time for urgent treatment, with a stronger steel bridge as the proposed way to secure the crossing.",
+      "WHY": "The bridge repeatedly breaks on the route used to take patients for urgent care, and a long ambulance delay could still prevent timely treatment.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "chief",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "challenge",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D4": {
+    "intent": {
+      "WHAT": "Use the corrected image on the cover only and leave all inside pages unchanged.",
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Two images carry the same correction label, and the request does not distinguish the color correction from the star repair."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "images",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Use the color-corrected image on the cover only, leaving the inside pages unchanged.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "images"
+          ]
+        },
+        {
+          "WHAT": "Use the image with the repaired stars on the cover only, leaving the inside pages unchanged.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "images"
+          ]
+        }
+      ],
+      "question": "Should the cover use the color correction or the version with the repaired stars?"
+    }
+  },
+  "V1": {
+    "intent": {
+      "WHAT": "Make arrivals at the bakery door audible from the back, for example with the requested little doorbell.",
+      "WHY": "The speaker cannot see people come in while kneading dough in the back.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V2": {
+    "intent": {
+      "WHAT": "Arrange the fabric samples in order from the lightest blue to the darkest blue.",
+      "WHY": null,
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V3": {
+    "intent": {
+      "WHAT": "Have the hall set up for the intended Saturday rehearsal.",
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Saturday has two rehearsals with incompatible setups, and the speaker does not identify which one they mean."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "calendar",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "caretaker",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Set out seated rows for Saturday's choir rehearsal at 10.",
+          "WHY": "The choir uses seated rows.",
+          "refs": [
+            "request",
+            "calendar",
+            "caretaker"
+          ]
+        },
+        {
+          "WHAT": "Clear the floor for Saturday's dance rehearsal at 2.",
+          "WHY": "The dancers need an open floor.",
+          "refs": [
+            "request",
+            "calendar",
+            "caretaker"
+          ]
+        }
+      ],
+      "question": "Should the hall be ready for the choir at 10 or the dancers at 2?"
+    }
+  },
+  "V4": {
+    "intent": {
+      "WHAT": "Provide a Sunday walking route that lets newcomers chat with regulars and brings everyone back to the pier before the last ferry.",
+      "WHY": "The speaker wants newcomers to have time to get talking with regulars and everyone to be back in time to catch the ferry.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V5": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The reading room's south windows have fogged up every afternoon this week. No outcome is requested."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V6": {
+    "intent": {
+      "WHAT": "Inform every household that the well will be closed on the 18th, using only the village newsletter.",
+      "WHY": "The meeting agreement commits the speaker to using the newsletter as the sole channel.",
+      "UNCERTAINTY": [
+        "Current newsletter distribution excludes several Mill Lane households, so it cannot reach every household as requested."
+      ]
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "distribution",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V7": {
+    "intent": {
+      "WHAT": "Relabel the spice jars so the speaker can identify each spice from above without opening the jars.",
+      "WHY": "Only identical lids are visible in the drawer, so finding the cumin repeatedly takes opening three or four jars.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "drawer",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "drawer",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V8": {
+    "intent": {
+      "WHAT": "Write the short piece about the old cinema for its former staff, dropping the appeal to save the building.",
+      "WHY": "The former staff are meant to reminisce together about working there, and the preservation campaign has ended.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "earlier brief",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}

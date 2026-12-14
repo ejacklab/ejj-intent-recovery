@@ -4,6 +4,7 @@ Intent Recovery identifies the result that would satisfy the user, the evidence 
 It stops at interpretation. It does not grant permission to act.
 
 This branch contains the [VFT skill candidate](src/skills/ejj-intent-recovery/SKILL.md).
+The candidate failed independent acceptance on uncertainty and clarification. Keep the accepted version in use.
 Read the [nine-wave plan](docs/implementation/nine-waves.md), [verification guide](docs/implementation/verification.md)
 and [measured results](results/vft.md) before adoption.
 

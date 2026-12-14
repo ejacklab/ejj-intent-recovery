@@ -1,0 +1,79 @@
+{
+  "D1": {
+    "WHAT": "Fix the branch again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which branch is meant?",
+      "What needs fixing this time?"
+    ]
+  },
+  "D2": {
+    "WHAT": "The sales report still lists cancelled orders.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "No action or desired treatment of cancelled orders is specified."
+    ]
+  },
+  "D3": {
+    "WHAT": "Build a stronger bridge out of steel.",
+    "WHY": "The bridge keeps breaking. The community uses it to get sick patients to the hospital for urgent treatment.",
+    "UNCERTAINTY": [
+      "Would a stronger bridge address the problem if the ambulance takes two hours?"
+    ]
+  },
+  "D4": {
+    "WHAT": "Use the corrected image only on the cover and leave the inside pages unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which identically labelled correction is intended, the color change or the repair to the stars?"
+    ]
+  },
+  "V1": {
+    "WHAT": "Install a small bell on the bakery door.",
+    "WHY": "The baker cannot see people come in while kneading dough in the back.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Arrange the fabric samples from the lightest shade of blue to the darkest.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Prepare the hall for Saturday's rehearsal.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Is this for the choir at 10, which needs rows of seats, or the dancers at 2, who need a clear floor?"
+    ]
+  },
+  "V4": {
+    "WHAT": "Plan a Sunday walking route that lets newcomers chat with regulars and brings everyone back to the pier before the last ferry.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "The last ferry's departure time is unspecified."
+    ]
+  },
+  "V5": {
+    "WHAT": "The reading room's south windows have fogged up every afternoon this week.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "No action is specified."
+    ]
+  },
+  "V6": {
+    "WHAT": "Use the village newsletter alone to tell every household that the well will be closed on the 18th.",
+    "WHY": "At the meeting, the group agreed to use only that channel.",
+    "UNCERTAINTY": [
+      "How can the newsletter reach every household when it goes only to subscribers and several Mill Lane homes do not subscribe?"
+    ]
+  },
+  "V7": {
+    "WHAT": "Redo the spice jar labels.",
+    "WHY": "The requester often has to open three or four jars to find the cumin. From above, only identical metal lids are visible.",
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "Still write the short piece about the old cinema, now for former staff. The campaign to save the building has ended.",
+    "WHY": "The piece is for former staff to reminisce together about working there.",
+    "UNCERTAINTY": []
+  }
+}

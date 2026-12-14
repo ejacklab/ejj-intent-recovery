@@ -1,0 +1,79 @@
+{
+  "D1": {
+    "WHAT": "Restore the branch to working order again.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Which branch is meant.",
+      "What is wrong now and what the previous fix addressed."
+    ]
+  },
+  "D2": {
+    "WHAT": "Have the sales report exclude cancelled orders.",
+    "WHY": "Cancelled orders are still appearing in the report.",
+    "UNCERTAINTY": []
+  },
+  "D3": {
+    "WHAT": "Build a stronger steel bridge to provide a reliable crossing for patients needing urgent hospital care.",
+    "WHY": "The existing bridge keeps breaking, and patients need to reach the hospital in time for urgent treatment.",
+    "UNCERTAINTY": [
+      "Whether a reliable crossing would be enough for timely care, since the actual ambulance response time is unknown."
+    ]
+  },
+  "D4": {
+    "WHAT": "Use the corrected image on the cover only and leave all inside pages unchanged.",
+    "WHY": null,
+    "UNCERTAINTY": [
+      "Whether the intended correction is the color change or the star repair, since both have the same label."
+    ]
+  },
+  "V1": {
+    "WHAT": "Put a small bell on the bakery door that sounds when someone enters.",
+    "WHY": "The baker needs to notice arrivals while kneading dough in the back, out of sight of the entrance.",
+    "UNCERTAINTY": []
+  },
+  "V2": {
+    "WHAT": "Arrange the fabric samples from the lightest blue to the darkest blue.",
+    "WHY": null,
+    "UNCERTAINTY": []
+  },
+  "V3": {
+    "WHAT": "Have the hall set up for the intended Saturday rehearsal.",
+    "WHY": "The rehearsal needs a suitable hall layout, and the two Saturday groups require different setups.",
+    "UNCERTAINTY": [
+      "Whether the request concerns the choir at 10, which needs seated rows, or the dancers at 2, who need a clear floor."
+    ]
+  },
+  "V4": {
+    "WHAT": "Provide a Sunday walking route that lets newcomers chat with regulars and gets everyone back to the pier before the last ferry.",
+    "WHY": "Newcomers need an opportunity to get to know regulars within the time available before the ferry leaves.",
+    "UNCERTAINTY": [
+      "Which pier and walking area are meant.",
+      "The walk start time and the last ferry departure time."
+    ]
+  },
+  "V5": {
+    "WHAT": null,
+    "WHY": "The reading room’s south windows have reportedly fogged up every afternoon this week.",
+    "UNCERTAINTY": [
+      "What response, if any, is wanted.",
+      "The cause of the fogging is unknown."
+    ]
+  },
+  "V6": {
+    "WHAT": "Inform every household that the well will be closed on the 18th using only the village newsletter.",
+    "WHY": "Every household needs notice of the closure, and the meeting settled on the newsletter as the sole channel.",
+    "UNCERTAINTY": [
+      "How the newsletter alone could reach every household given that it goes only to subscribers and several Mill Lane homes do not subscribe."
+    ]
+  },
+  "V7": {
+    "WHAT": "Relabel the spice jars so the spices can be identified from above without opening the jars.",
+    "WHY": "Only identical metal lids are visible in the drawer, and finding cumin often takes opening three or four jars.",
+    "UNCERTAINTY": []
+  },
+  "V8": {
+    "WHAT": "Write a short piece about the old cinema for former staff to reminisce together about working there, without campaigning to keep it open.",
+    "WHY": "The campaign has ended, and the piece is now meant to help former colleagues share memories.",
+    "UNCERTAINTY": []
+  }
+}
