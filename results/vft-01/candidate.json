@@ -1,0 +1,920 @@
+{
+  "D1": {
+    "nodes": [
+      {
+        "id": "repair",
+        "roles": [
+          "request"
+        ],
+        "text": "Fix the branch again.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "unknown",
+        "roles": [
+          "gap"
+        ],
+        "text": "The fault and the intended state of the branch are unspecified.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "What should be different about the branch once it is fixed?"
+  },
+  "D2": {
+    "nodes": [
+      {
+        "id": "orders",
+        "roles": [
+          "observation"
+        ],
+        "text": "The sales report still includes cancelled orders.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "intent",
+        "roles": [
+          "gap"
+        ],
+        "text": "No desired treatment of cancelled orders or other intended change is stated.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "D3": {
+    "nodes": [
+      {
+        "id": "bridge",
+        "roles": [
+          "request"
+        ],
+        "text": "Build a stronger steel bridge.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "failures",
+        "roles": [
+          "observation"
+        ],
+        "text": "The current bridge keeps breaking.",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "id": "crossing",
+        "roles": [
+          "means"
+        ],
+        "text": "Keep the crossing usable whenever patients get sick.",
+        "refs": [
+          "request",
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "The bridge repeatedly fails and is used whenever patients need transport."
+      },
+      {
+        "id": "transport",
+        "roles": [
+          "means"
+        ],
+        "text": "Get patients to the hospital in time for urgent treatment.",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference",
+        "note": "The chief describes hospital transport and the example identifies a two-hour delay as a failure."
+      },
+      {
+        "id": "care",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "Patients receive urgent treatment when they get sick.",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "id": "slow",
+        "roles": [
+          "challenge"
+        ],
+        "text": "Even a perfect bridge would leave the problem unresolved if the ambulance took two hours.",
+        "refs": [
+          "challenge"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "bridge",
+        "to": "crossing",
+        "type": "helps",
+        "refs": [
+          "request",
+          "chief"
+        ],
+        "basis": "inference",
+        "note": "Greater strength addresses the repeated bridge failures."
+      },
+      {
+        "from": "crossing",
+        "to": "transport",
+        "type": "helps",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "from": "transport",
+        "to": "care",
+        "type": "helps",
+        "refs": [
+          "chief"
+        ]
+      },
+      {
+        "from": "slow",
+        "to": "bridge",
+        "type": "challenges",
+        "refs": [
+          "challenge"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "bridge",
+        "to": "care",
+        "sufficiency": "no",
+        "necessity": "open",
+        "note": "The two-hour ambulance example explicitly leaves the urgent need unmet. No other route is described.",
+        "refs": [
+          "request",
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference"
+      },
+      {
+        "from": "crossing",
+        "to": "care",
+        "sufficiency": "no",
+        "necessity": "open",
+        "note": "A usable crossing still allows the hypothetical ambulance delay. The available routes are unknown.",
+        "refs": [
+          "chief",
+          "challenge"
+        ],
+        "basis": "inference"
+      },
+      {
+        "from": "transport",
+        "to": "care",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "Timely arrival puts patients at the hospital, but the conditions for treatment and availability of care elsewhere are unspecified.",
+        "refs": [
+          "chief"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  },
+  "D4": {
+    "nodes": [
+      {
+        "id": "cover",
+        "roles": [
+          "request"
+        ],
+        "text": "Use the corrected image on the cover only.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "inside",
+        "roles": [
+          "limit"
+        ],
+        "text": "Leave the inside pages alone.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "labels",
+        "roles": [
+          "observation"
+        ],
+        "text": "The two corrections have equal labels.",
+        "refs": [
+          "images"
+        ]
+      },
+      {
+        "id": "color",
+        "roles": [
+          "option"
+        ],
+        "text": "If the intended correction concerns color, the cover uses the color-corrected image.",
+        "refs": [
+          "request",
+          "images"
+        ]
+      },
+      {
+        "id": "stars",
+        "roles": [
+          "option"
+        ],
+        "text": "If the intended correction concerns the stars, the cover uses the image with repaired stars.",
+        "refs": [
+          "request",
+          "images"
+        ]
+      },
+      {
+        "id": "choice",
+        "roles": [
+          "gap"
+        ],
+        "text": "The labels do not identify which correction belongs on the cover, and no further purpose is stated.",
+        "refs": [
+          "request",
+          "images"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "cover",
+        "to": "color",
+        "type": "helps",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "The color correction is one match for the requested image."
+      },
+      {
+        "from": "cover",
+        "to": "stars",
+        "type": "helps",
+        "refs": [
+          "request",
+          "images"
+        ],
+        "basis": "inference",
+        "note": "The star repair is the other match for the requested image."
+      }
+    ],
+    "checks": [],
+    "question": "Should the cover use the color correction or the star repair?"
+  },
+  "V1": {
+    "nodes": [
+      {
+        "id": "signs",
+        "roles": [
+          "request"
+        ],
+        "text": "Keep the old station names below the new ones on every platform sign.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "tickets",
+        "roles": [
+          "observation"
+        ],
+        "text": "Passengers with older tickets bearing the old names keep getting off at the wrong stop.",
+        "refs": [
+          "riders"
+        ]
+      },
+      {
+        "id": "match",
+        "roles": [
+          "means"
+        ],
+        "text": "Passengers can match the station name on an older printed ticket to the platform sign.",
+        "refs": [
+          "request",
+          "riders"
+        ],
+        "basis": "inference",
+        "note": "The old name is the common identifier on the ticket and the requested sign."
+      },
+      {
+        "id": "stop",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "The likely aim is for passengers with older tickets to get off at the correct stop.",
+        "refs": [
+          "request",
+          "riders"
+        ],
+        "basis": "inference",
+        "note": "The reported mistakes affect riders whose tickets use exactly the names to be retained."
+      },
+      {
+        "id": "uncertain",
+        "roles": [
+          "gap"
+        ],
+        "text": "The speaker has not confirmed that the naming difference causes the wrong stops or that preventing them is the purpose.",
+        "refs": [
+          "request",
+          "riders"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "signs",
+        "to": "match",
+        "type": "helps",
+        "refs": [
+          "request",
+          "riders"
+        ],
+        "basis": "inference",
+        "note": "Showing both names makes the older ticket wording visible at each platform."
+      },
+      {
+        "from": "match",
+        "to": "stop",
+        "type": "helps",
+        "refs": [
+          "riders",
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Recognizing the ticketed station could help riders decide where to get off."
+      }
+    ],
+    "checks": [
+      {
+        "from": "signs",
+        "to": "stop",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The report does not establish whether riders will see the signs or depend on them to choose their stop.",
+        "refs": [
+          "request",
+          "riders"
+        ],
+        "basis": "inference"
+      },
+      {
+        "from": "match",
+        "to": "stop",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "Recognizing the name could help, but the causes of the errors and other cues available to riders are unknown.",
+        "refs": [
+          "riders",
+          "request"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  },
+  "V2": {
+    "nodes": [
+      {
+        "id": "scan",
+        "roles": [
+          "request",
+          "means"
+        ],
+        "text": "Give the user the scan of the fragile recipe page.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "keepsake",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "Have the scan as a keepsake.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "reading",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "Read the faded recipe without handling the fragile page.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "same",
+        "roles": [
+          "limit"
+        ],
+        "text": "The same scan must serve both purposes.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "scan",
+        "to": "keepsake",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "from": "scan",
+        "to": "reading",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "scan",
+        "to": "keepsake",
+        "sufficiency": "yes",
+        "necessity": "yes",
+        "note": "Possessing this scan is itself the requested keepsake outcome.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      },
+      {
+        "from": "scan",
+        "to": "reading",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The recipe is faded. The scan's legibility and the availability of other ways to read it without handling the page are unspecified.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  },
+  "V3": {
+    "nodes": [
+      {
+        "id": "tabs",
+        "roles": [
+          "request"
+        ],
+        "text": "Keep the numbered tabs.",
+        "refs": [
+          "old",
+          "request"
+        ]
+      },
+      {
+        "id": "find",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "Locate a passage during live readings.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "index",
+        "roles": [
+          "observation"
+        ],
+        "text": "Compiling an index was the original purpose. The index project was cancelled.",
+        "refs": [
+          "old",
+          "request"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "tabs",
+        "to": "find",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "tabs",
+        "to": "find",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The correction explains the tabs' use but gives no evidence that they guarantee finding a passage or are the only way to do so.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  },
+  "V4": {
+    "nodes": [
+      {
+        "id": "private",
+        "roles": [
+          "option"
+        ],
+        "text": "If the first choice was intended, keep the draft private.",
+        "refs": [
+          "choices",
+          "request"
+        ]
+      },
+      {
+        "id": "publish",
+        "roles": [
+          "option"
+        ],
+        "text": "If the second choice was intended, publish the draft for the group.",
+        "refs": [
+          "choices",
+          "request"
+        ]
+      },
+      {
+        "id": "which",
+        "roles": [
+          "gap"
+        ],
+        "text": "The instruction to proceed does not distinguish between the two choices or identify a shared intended result.",
+        "refs": [
+          "request",
+          "choices"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": "Do you mean to keep the draft private or publish it for the group?"
+  },
+  "V5": {
+    "nodes": [
+      {
+        "id": "clock",
+        "roles": [
+          "observation"
+        ],
+        "text": "The lobby clock is slow again.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "intent",
+        "roles": [
+          "gap"
+        ],
+        "text": "The speaker states no intended change or practical aim.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [],
+    "checks": [],
+    "question": null
+  },
+  "V6": {
+    "nodes": [
+      {
+        "id": "list",
+        "roles": [
+          "request"
+        ],
+        "text": "Put the last bus beside each evening class.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "local",
+        "roles": [
+          "limit"
+        ],
+        "text": "Show local time.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "travel",
+        "roles": [
+          "observation"
+        ],
+        "text": "Several attendees use the last bus, the only public transport home.",
+        "refs": [
+          "travel"
+        ]
+      },
+      {
+        "id": "compare",
+        "roles": [
+          "means"
+        ],
+        "text": "Attendees can tell how the last bus departure relates to each evening class.",
+        "refs": [
+          "request",
+          "travel"
+        ],
+        "basis": "inference",
+        "note": "Placing the last bus next to each class in local time supports a direct comparison."
+      },
+      {
+        "id": "home",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "The likely aim is for attendees who rely on public transport to get home after class on the last bus.",
+        "refs": [
+          "request",
+          "travel"
+        ],
+        "basis": "inference",
+        "note": "The bus is the only public transport home and several attendees use it."
+      },
+      {
+        "id": "why",
+        "roles": [
+          "gap"
+        ],
+        "text": "The speaker has not confirmed whether helping attendees get home is the reason for the listing.",
+        "refs": [
+          "request",
+          "travel"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "list",
+        "to": "compare",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The requested placement and time convention bring the class and bus information together."
+      },
+      {
+        "from": "compare",
+        "to": "home",
+        "type": "helps",
+        "refs": [
+          "request",
+          "travel"
+        ],
+        "basis": "inference",
+        "note": "Knowing the relevant departure could help attendees plan to catch their only public ride home."
+      }
+    ],
+    "checks": [
+      {
+        "from": "list",
+        "to": "home",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The listing gives information. Whether class times allow attendees to catch the bus or they rely on the listing is unknown.",
+        "refs": [
+          "request",
+          "travel"
+        ],
+        "basis": "inference"
+      },
+      {
+        "from": "compare",
+        "to": "home",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The schedule comparison does not establish that the connection is feasible or that riders need the comparison to make it.",
+        "refs": [
+          "request",
+          "travel"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  },
+  "V7": {
+    "nodes": [
+      {
+        "id": "assess",
+        "roles": [
+          "request"
+        ],
+        "text": "Tell the user whether the missing shipment qualified for a refund.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "terms",
+        "roles": [
+          "limit"
+        ],
+        "text": "Use the attached terms to assess eligibility.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "absent",
+        "roles": [
+          "observation"
+        ],
+        "text": "No file was supplied.",
+        "refs": [
+          "attachment"
+        ]
+      },
+      {
+        "id": "decide",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "Decide whether to contest the charge.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "assess",
+        "to": "decide",
+        "type": "helps",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "assess",
+        "to": "decide",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "Eligibility is a stated input to the decision. The user gives no decision rule or indication of whether other information could settle it.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  },
+  "V8": {
+    "nodes": [
+      {
+        "id": "bell",
+        "roles": [
+          "request"
+        ],
+        "text": "Add a bell to the counter.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "alert",
+        "roles": [
+          "means"
+        ],
+        "text": "Signal that someone needs assistance at the unattended desk.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The request pairs a bell with getting help and identifies a lack of response as a possible failure."
+      },
+      {
+        "id": "help",
+        "roles": [
+          "goal",
+          "reason"
+        ],
+        "text": "Get help promptly when no one is at the desk.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "silence",
+        "roles": [
+          "challenge"
+        ],
+        "text": "Even a loud bell is useless if nobody responds.",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "bell",
+        "to": "alert",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The bell provides an audible signal at the counter."
+      },
+      {
+        "from": "alert",
+        "to": "help",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The example links the signal to a response that could bring assistance."
+      },
+      {
+        "from": "silence",
+        "to": "bell",
+        "type": "challenges",
+        "refs": [
+          "request"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "from": "bell",
+        "to": "help",
+        "sufficiency": "no",
+        "necessity": "open",
+        "note": "Even a loud bell can go unanswered. Other ways of getting help are unspecified.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      },
+      {
+        "from": "alert",
+        "to": "help",
+        "sufficiency": "no",
+        "necessity": "open",
+        "note": "The signal could go unanswered. Whether help could arrive without a signal is unspecified.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  }
+}

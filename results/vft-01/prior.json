@@ -1,0 +1,377 @@
+{
+  "D1": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The speaker refers to a previous fix, but the branch and the condition to restore are unspecified."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": "What should be restored on which branch?"
+    }
+  },
+  "D2": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The sales report still includes cancelled orders. The speaker reports this without requesting an outcome."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D3": {
+    "intent": {
+      "WHAT": "Build a stronger steel bridge that provides a reliable crossing for getting sick patients to the hospital in time for urgent treatment.",
+      "WHY": "The bridge repeatedly breaks, and patients depend on this route for urgent care. Delays elsewhere in the journey could still prevent timely treatment.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "chief",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "chief",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "challenge",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "D4": {
+    "intent": {
+      "WHAT": "Use a corrected image on the cover only and leave all inside pages unchanged.",
+      "WHY": null,
+      "UNCERTAINTY": [
+        "Two images are labelled as corrected, and the speaker does not identify which one to use."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "images",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Use the color correction on the cover and leave the inside pages unchanged.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "images"
+          ]
+        },
+        {
+          "WHAT": "Use the image with repaired stars on the cover and leave the inside pages unchanged.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "images"
+          ]
+        }
+      ],
+      "question": "Should the cover use the color correction or the version with the stars repaired?"
+    }
+  },
+  "V1": {
+    "intent": {
+      "WHAT": "Keep each old station name below the new name on every platform sign.",
+      "WHY": "Passengers with older tickets need to match the names on their tickets to the correct stops because they keep getting off at the wrong ones.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "riders",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V2": {
+    "intent": {
+      "WHAT": "Provide a single scan suitable as a keepsake and clear enough to read the faded recipe.",
+      "WHY": "The speaker wants a memento and needs to read the recipe without handling the fragile page.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V3": {
+    "intent": {
+      "WHAT": "Retain the numbered tabs for finding passages.",
+      "WHY": "The speaker needs to locate passages during live readings.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V4": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The phrase ‘that one’ does not distinguish between keeping the draft private and publishing it for the group."
+      ]
+    },
+    "disambiguation": {
+      "status": "AMBIGUOUS",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        },
+        {
+          "ref": "choices",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [
+        {
+          "WHAT": "Keep the draft private.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "choices"
+          ]
+        },
+        {
+          "WHAT": "Publish the draft for the group.",
+          "WHY": null,
+          "refs": [
+            "request",
+            "choices"
+          ]
+        }
+      ],
+      "question": "Should the draft stay private or be published for the group?"
+    }
+  },
+  "V5": {
+    "intent": {
+      "WHAT": null,
+      "WHY": null,
+      "UNCERTAINTY": [
+        "The speaker reports that the lobby clock is slow again and specifies no requested outcome."
+      ]
+    },
+    "disambiguation": {
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V6": {
+    "intent": {
+      "WHAT": "Show the last bus departure in local time beside each evening class.",
+      "WHY": "Likely to help attendees see whether they can catch the only public transport home after class.",
+      "UNCERTAINTY": [
+        "Several attendees use the last bus, but the speaker does not say how the timing information will be used."
+      ]
+    },
+    "disambiguation": {
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "travel",
+          "supports": [
+            "WHY",
+            "UNCERTAINTY"
+          ],
+          "basis": "explicit"
+        },
+        {
+          "ref": "request",
+          "supports": [
+            "WHY",
+            "UNCERTAINTY"
+          ],
+          "basis": "inference"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V7": {
+    "intent": {
+      "WHAT": "Determine and report whether the missing shipment qualified for a refund under the referenced terms.",
+      "WHY": "The speaker needs to decide whether to contest the charge.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  },
+  "V8": {
+    "intent": {
+      "WHAT": "Add a counter bell that brings a prompt response when the desk is unattended.",
+      "WHY": "The speaker needs help promptly even when nobody is at the desk, and a bell alone cannot provide help if nobody responds.",
+      "UNCERTAINTY": []
+    },
+    "disambiguation": {
+      "status": "RESOLVED",
+      "evidence": [
+        {
+          "ref": "request",
+          "supports": [
+            "WHAT",
+            "WHY"
+          ],
+          "basis": "explicit"
+        }
+      ],
+      "alternatives": [],
+      "question": null
+    }
+  }
+}

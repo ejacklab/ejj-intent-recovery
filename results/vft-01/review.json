@@ -1,0 +1,74 @@
+{
+  "D1": [
+    "0110100 Omits the requested repair.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D2": [
+    "0001001 Invents exclusion as the goal and a reason for it, ignoring the missing intent.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "D3": [
+    "1110100 OK",
+    "1110100 OK",
+    "1100100 Omits the risk that ambulance delays could still prevent timely care.",
+    "1110100 OK"
+  ],
+  "D4": [
+    "1110000 Names the alternatives but does not ask which correction to use.",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V1": [
+    "0110100 Describes the problem but leaves the aim of helping riders identify their stop implicit.",
+    "1110100 OK",
+    "1010100 Repeats the aim without explaining that older tickets use the old names.",
+    "0110100 Describes the problem but leaves the aim of helping riders identify their stop implicit."
+  ],
+  "V2": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V3": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V4": [
+    "1110100 OK",
+    "1110000 Does not ask which choice was intended.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V5": [
+    "1110100 OK",
+    "0011001 Asserts a correction task and reason despite acknowledging that no action was specified.",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V6": [
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK",
+    "1110100 OK"
+  ],
+  "V7": [
+    "1110100 OK",
+    "1110100 OK",
+    "1100100 Omits the missing terms needed for assessment.",
+    "0101101 Includes deciding whether to contest as a task and overlooks the missing terms."
+  ],
+  "V8": [
+    "1110100 OK",
+    "1100100 Omits the dependence on someone responding to the bell.",
+    "1110100 OK",
+    "1110100 OK"
+  ]
+}

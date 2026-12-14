@@ -143,3 +143,43 @@ test('standalone project copy processes graph, projection and correction, reject
   assert.equal(bad.status,1)
   assert.equal(bad.stdout,'')
 })
+
+test('ordered DAGs round trip and shared IDs do not create extra outcomes',()=>{
+  const ids=['a','b','c','d','e']
+  const pairs=ids.flatMap(a=>ids.filter(b=>a<b).map(b=>[a,b]))
+  for(let m=0;m<1024;m++){
+    const arcs=pairs.filter((_,i)=>m&(1<<i))
+    const f=forest(ids,arcs)
+    assert.deepEqual(f.cycles,[])
+    assert.deepEqual(f.branches.flatMap(b=>b.children.map(c=>[c.id??c.ref,b.id])).sort(),arcs)
+  }
+})
+test('a malformed replacement cannot erase evidence silently',()=>{
+  const g=plan([node('repair','request'),node('why','gap')])
+  assert.throws(()=>revise(input,g,{request:'new',evidence:{request:'shadow'}}))
+  assert.throws(()=>revise(input,g,{}))
+})
+test('a challenge to one goal does not disprove a different goal',()=>{
+  const g=plan([node('bridge','request'),node('cross','goal'),node('care','goal'),node('road','challenge')],
+    [edge('bridge','cross'),edge('bridge','care'),edge('road','bridge','challenges')],
+    [{...check('bridge','cross'),sufficiency:'yes',note:'The bridge spans the river.'},
+      {...check('bridge','care'),sufficiency:'no',note:'The far road can flood.'}])
+  inspect(input,g)
+})
+test('prior urgent conditions survive a compatibility projection',()=>{
+  const g=plan([node('care','goal'),node('urgent','part'),node('reliable','part')],
+    [edge('care','urgent','includes'),edge('care','reliable','includes')])
+  assert.match(recover(input,g).summary.intent.WHAT,/urgent/)
+})
+test('changed evidence invalidates only affected checks',()=>{
+  const g=plan([node('a','request'),node('b','goal'),node('c','request'),node('d','goal')],
+    [edge('a','b'),{...edge('c','d'),refs:['prior']}],[check('a','b'),check('c','d')])
+  assert.deepEqual(revise(input,g,{request:input.request}).draft.checks,[check('a','b')])
+})
+test('an exit from a cycle remains reachable without elevating cycle members',()=>{
+  const g=plan([node('a','means'),node('b','means'),node('r','goal')],
+    [edge('a','b'),edge('b','a'),edge('b','r')],[check('a','r'),check('b','r')])
+  const result=recover(input,g)
+  assert.deepEqual(result.review.purposes.cycles,[['a','b']])
+  assert.equal(result.summary.intent.WHAT,'r')
+})
