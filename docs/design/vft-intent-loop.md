@@ -82,6 +82,34 @@ A possible future remains conditional. A present measurement alone cannot establ
 For example, a display can already be readable while a signed confirmation is still due.
 If the brief says to adjust it only when necessary, the evidence can settle the adjustment and leave confirmation outstanding.
 
+## Establish which outcomes can coexist
+
+```mermaid
+flowchart TD
+    A["Compare purpose, time, subject and obligations"] --> B{"Does evidence settle the scope?"}
+    B -->|Yes| C["Keep all applicable outcomes"]
+    B -->|No| D{"Does the same scope rule out coexistence?"}
+    D -->|Yes| E["Keep the supported exclusive readings"]
+    D -->|No or unknown| F["Keep scope open without forcing a choice"]
+    C --> G["Retain common facts and limits"]
+    E --> G
+    F --> G
+    classDef open fill:#fff1d6,stroke:#a16311,color:#603808
+    class F open
+```
+
+Test the premise shared by the apparent choices. A physical conflict at one instant does not establish a conflict across time.
+Keep compatible goals together only when the evidence supports joint scope.
+Do not enumerate every possible combination or assume the initial list is exhaustive.
+If only the extent of a common request is unknown, keep that request with a scope gap.
+If the user requires one exclusive result, retain the actual alternatives.
+
+A choir needs rows at 10. Dancers need a clear floor at 2. The times permit consideration of separate uses.
+The times alone establish neither the assigned sessions nor the ability to change the layout.
+If no assignment resolves scope, ask which rehearsals need preparation.
+A current assignment covering both removes that question.
+An explicit limit of one simultaneous booking requires a choice if the user has not made it.
+
 ## Follow each supported link
 
 ```mermaid
