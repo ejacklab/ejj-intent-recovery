@@ -160,13 +160,15 @@ export function revise(input, graph, next, withdrawn = []) {
   // Recheck a pair when a removed link lies on its old path or challenges its means.
   const removed = graph.edges.filter(e=>!connected(e))
   const arcs = graph.edges.filter(e=>e.type==='helps').map(e=>[e.from,e.to])
-  const before = adjacency(graph.nodes.map(n=>n.id),arcs)
+  const allIds = graph.nodes.map(n=>n.id)
+  const before = adjacency(allIds,arcs)
+  const components = adjacency(allIds,graph.edges.filter(e=>e.type==='includes').map(e=>[e.from,e.to]))
   const checks = graph.checks.filter(c=>{
     if (!connected(c)) return false
-    const reached = walk(c.from,before)
+    const reached = walk(c.from,before), parts = walk(c.to,components)
     return !removed.some(e=>{
-      if (e.type==='challenges') return e.to===c.from
-      if (e.type==='includes') return e.from===c.to
+      if (e.type==='challenges') return e.to!==c.to && reached.has(e.to) && walk(e.to,before).has(c.to)
+      if (e.type==='includes') return parts.has(e.from)
       return reached.has(e.from) && walk(e.to,before).has(c.to)
     })
   })

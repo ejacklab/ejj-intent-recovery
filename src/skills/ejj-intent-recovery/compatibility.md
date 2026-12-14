@@ -2,7 +2,7 @@
 
 Return exactly `intent` and `disambiguation`. Use the original graph for evidence review.
 
-- `intent.WHAT` combines the supported goals, their parts, requests, binding limits material counterexamples and relevant clues. Use null without a common request or goal.
+- `intent.WHAT` combines the supported goals, their parts, requests, binding limits, material counterexamples and relevant clues. Use null without a common request or goal.
 - `intent.WHY` gives the practical reasons, or null when unsupported.
 - `intent.UNCERTAINTY` lists conflicts and gap texts. Include the observation when there is no supported intent. Use an empty array when there are none.
 - `disambiguation.status` is `AMBIGUOUS` for incompatible alternatives. Otherwise use `UNRESOLVED` without WHAT, `PARTIAL` with a gap or missing WHY, and `RESOLVED` otherwise.

@@ -116,6 +116,8 @@ If the user gave no means, check the evidence for the goal directly.
 Check whether the goal could hold without the specified means. Preserve any required method in all cases.
 This check does not select a solution.
 
+If an attempt failed, identify the capability that the user still needs.
+Keep evidence about possible causes as clues. Do not assert a cause without support.
 A counterexample can disprove sufficiency. It cannot establish a new motive.
 A path can end because evidence ran out. Require positive evidence before calling its last node fundamental.
 Keep an earlier objective if the evidence shows that it also matters in its own right.
@@ -186,6 +188,8 @@ For a [v0.1 response](https://github.com/ejacklab/ejj-intent-recovery/blob/46be4
 4. `RESOLVED` applies when the result and reason have support and no material gap remains.
 
 Ask only if the answer changes the intended result.
+When the user requires a choice and every option violates a binding limit, keep the conflict.
+Ask which limit can change, if any. A missing input alone does not establish a conflict.
 A bare observation or a missing reason alone needs no question.
 A short summary can omit the exact links between several means and ends.
 Keep the graph for review. This proposal makes no change to the JSON contract.
