@@ -49,6 +49,8 @@ Preserve an explicit counterexample as a challenge node with its link. State why
 - Only when the speaker requires a choice and the supplied facts rule out every choice under the stated limits, record a `conflict` and a `gap` about priority. Ask which requirement, if any, may change. Keep every limit. Do not choose for the speaker. A settled method that cannot ensure success calls for a challenge, without a priority question.
 - When a prior attempt failed, identify the missing capability that success requires. Express the capability as a `part` of the goal with an `includes` edge. State how the user must be able to succeed despite the demonstrated barrier. Do not prescribe a replacement solution.
 - For a request to understand a cause, keep each relevant reported circumstance, comparison, count and change as a `clue`. Write it as an observation. State that possible explanations remain unproven. Do not turn a clue into a cause, a motive or a proposed repair.
+- For a conditional action, state explicitly whether a change is needed, unnecessary or unverified. Preserve a separately requested deliverable. When success depends on a specific threshold, signal, deadline or reference event, name any material unknown precisely. Do not equate an unmeasured condition with an unknown purpose.
+- The short summary omits check notes. Put each material qualification in a `state` node with refs, even if a check also mentions it. Preserve the difference between a possibility and a fact.
 - Read the projected answer back against every supplied statement. Ensure that the important evidence, the obstacle, the success conditions and the binding limits survive the summary.
 
 ## Encode the result

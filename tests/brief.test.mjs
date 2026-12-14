@@ -46,3 +46,28 @@ test('withdrawn evidence removes the state without erasing the independent oblig
   assert.deepEqual(change.draft.nodes.map(n=>n.id),['adjust','read','why'])
   assert.deepEqual(recover(change.input,change.draft).review.conditions,[])
 })
+
+test('material state and its evidence survive the v0.1 projection',()=>{
+  const {summary}=recover(input,graph)
+  assert.match(summary.intent.WHAT,/Visibility of the match board is unverified/)
+  assert.deepEqual(summary.disambiguation.evidence.find(row=>row.ref==='old'),
+    {ref:'old',basis:'inference',supports:['WHAT']})
+  assert.equal(summary.disambiguation.question,null)
+})
+test('a satisfied condition preserves the separate required deliverable',()=>{
+  const next={...input,context:{...input.context,report:'Visibility is adequate. I still require a signed report.'}}
+  const g={...graph,nodes:[...graph.nodes.slice(0,-1),
+    claim('now','state','No adjustment is needed.','report'),
+    claim('signed','request','Supply a signed report.','report')]}
+  const result=recover(next,g)
+  assert.match(result.summary.intent.WHAT,/No adjustment is needed/)
+  assert.match(result.summary.intent.WHAT,/signed report/)
+  assert.equal(result.summary.disambiguation.status,'RESOLVED')
+})
+test('state alone cannot supply a missing goal or imply a request',()=>{
+  const g={nodes:[state,claim('unknown','gap','Purpose not established.','request')],edges:[],checks:[],question:null}
+  const {summary}=recover(input,g)
+  assert.equal(summary.intent.WHAT,null)
+  assert.equal(summary.disambiguation.status,'UNRESOLVED')
+  assert(summary.intent.UNCERTAINTY.includes(state.text))
+})

@@ -268,7 +268,7 @@ export function recover(input,graph) {
     (!reasons.length || gaps.length || !goals.length)?'PARTIAL':'RESOLVED'
   const alternatives=options.map(o=>({WHAT:o.text,WHY:null,refs:o.refs}))
   const lines = xs=>xs.map(n=>n.text).join(' ') || null
-  const what=common?[...new Set([...goals,...select('part'),...requests,...limits,...select('challenge'),...select('clue')])]:[]
+  const what=common?[...new Set([...goals,...select('part'),...requests,...limits,...select('challenge'),...select('clue'),...conditions])]:[]
   const evidence=[]
   function cite(xs,field) {
     for (const n of xs) for (const ref of n.refs) {
@@ -280,10 +280,11 @@ export function recover(input,graph) {
   }
   cite(what,'WHAT')
   cite(reasons,'WHY')
-  const uncertainties=common || options.length ? [...conflicts,...gaps] : [...select('observation'),...gaps]
+  const uncertainties=common ? [...conflicts,...gaps] :
+    [...select('observation'),...conditions,...gaps]
   cite(uncertainties,'UNCERTAINTY')
   const summary={
-    intent:{WHAT:lines(what),WHY:lines(reasons),UNCERTAINTY:uncertainties.map(g=>g.text)},
+    intent:{WHAT:lines(what),WHY:lines(reasons),UNCERTAINTY:[...new Set(uncertainties.map(g=>g.text))]},
     disambiguation:{status,evidence,alternatives,question}
   }
   return {input,graph,review,summary}
