@@ -1,0 +1,14 @@
+interface:
+  display_name: EJJ Intent Recovery 2.0
+  short_description: Recover the goal and check only evidence that can change it
+  default_prompt: Use $ejj-intent-recovery-v2 to recover the intended result, purpose
+    and constraints, checking original evidence only where it matters.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

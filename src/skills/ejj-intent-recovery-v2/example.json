@@ -1,0 +1,101 @@
+{
+  "input": {
+    "request": "Fit a ramp at the library entrance. I need to reach the reading room in my wheelchair. There is another flight of stairs inside."
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "r",
+        "roles": [
+          "request"
+        ],
+        "text": "Fit a ramp at the library entrance.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "g",
+        "roles": [
+          "goal"
+        ],
+        "text": "Reach the reading room in a wheelchair.",
+        "refs": [
+          "request"
+        ]
+      },
+      {
+        "id": "why",
+        "roles": [
+          "reason"
+        ],
+        "text": "Wheelchair access at the entrance is one step toward reaching the reading room.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The user connects the entrance ramp with reaching the reading room."
+      },
+      {
+        "id": "inside",
+        "roles": [
+          "state"
+        ],
+        "text": "There are stairs inside. Whether a wheelchair-accessible route bypasses them is unknown.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The stairs are reported, but no alternative route is described."
+      },
+      {
+        "id": "c",
+        "roles": [
+          "challenge"
+        ],
+        "text": "The inner stairs may still block access.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The entrance ramp does not cover the inner flight."
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "g",
+        "type": "helps",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "The ramp addresses wheelchair access at the entrance."
+      },
+      {
+        "from": "c",
+        "to": "r",
+        "type": "challenges",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference",
+        "note": "Another obstacle could remain after completion."
+      }
+    ],
+    "checks": [
+      {
+        "from": "r",
+        "to": "g",
+        "sufficiency": "open",
+        "necessity": "open",
+        "note": "The user reports more stairs. Other access routes are unknown.",
+        "refs": [
+          "request"
+        ],
+        "basis": "inference"
+      }
+    ],
+    "question": null
+  }
+}
