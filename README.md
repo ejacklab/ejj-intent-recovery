@@ -3,6 +3,37 @@
 Intent Recovery identifies the result that would satisfy the user, the evidence for that result and any uncertainty that matters.
 It stops at interpretation. It does not grant permission to act.
 
+## EJJ Intent Recovery 2.0
+
+Use [the 2.0 skill](src/skills/ejj-intent-recovery-v2/SKILL.md) for follow-ups that may depend on a prior decision.
+It starts with [Value-Focused Thinking](src/skills/ejj-intent-recovery-v2/references/vft-concept.md).
+When a missing fact could change the result, scope or binding terms, it applies the
+[Context Discovery procedure](src/skills/ejj-intent-recovery-v2/references/discovery.md)
+to permitted originals and reassesses the request. Clear requests need no project lookup.
+[Evidence selection](src/skills/ejj-intent-recovery-v2/references/context-concept.md) and
+[a worked handoff](src/skills/ejj-intent-recovery-v2/references/handoff.md) are included.
+
+From the root of this checkout, install a fresh copy into the project.
+
+```sh
+name=ejj-intent-recovery-v2
+mkdir -p .agents/skills && mkdir ".agents/skills/$name" && cp -R "src/skills/$name/." ".agents/skills/$name/"
+```
+
+Invoke `$ejj-intent-recovery-v2` with a request. For example, ask it to interpret “Keep the approved timeout”
+with a reference to the relevant decision. It uses up to five project lookups by default, respects a smaller
+limit or a no-search instruction and asks one focused question if a material decision remains open.
+Ordinary chat returns a concise interpretation. Structured packets retain the evidence graph.
+The optional Node.js 24 helper validates a prepared graph. The agent handles discovery and interpretation.
+
+```sh
+skill=src/skills/ejj-intent-recovery-v2
+node "$skill/run.mjs" < "$skill/example.json"
+node --test
+```
+
+The earlier supplied-brief skill remains available below. Its historical evaluations apply only to the versions tested.
+
 ## Intent recovery from a supplied brief
 
 Read the [release notes and exclusions](docs/releases/supplied-brief.md), [nine-wave plan](docs/implementation/supplied-brief.md),
@@ -11,7 +42,7 @@ The [packaged skill](src/skills/ejj-intent-recovery/SKILL.md) frames the decisio
 It operates on supplied material. It has no history retrieval or persistent memory.
 Use the graph for scope decisions. In [case T6](results/brief/report.md#known-miss-in-t6), the optional v0.1 summary returned `PARTIAL` with no alternatives even though two programs could be in scope.
 
-## Install in a project
+## Install the supplied-brief skill in a project
 
 In the destination Codex project, set `repo` to the absolute path of this checkout.
 Copy the complete folder. The commands stop before copying if the destination directory already exists.
